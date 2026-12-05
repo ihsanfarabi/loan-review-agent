@@ -343,3 +343,19 @@ Hasilnya ditulis di bagian akhir dokumen ini.
 - Gaya HTML, selama tetap polos dan bisa dibaca.
 - Cara mendeteksi debit cicilan, selama mencakup `ANGSURAN`, `CICILAN`, dan `KREDIT` dan dites.
 - Struktur folder `evals/`, selama keluarannya mengikuti pola wallet dan pph21.
+
+## Hasil spike
+
+1. **Structured output:** DeepSeek lewat OpenRouter mematuhi `output_config={"format": {"type": "json_schema", "schema": ...}}` (bentuk yang sama dengan `wallet-support-agent/evals/judge.py`). Satu panggilan menghasilkan JSON valid yang lolos `PayslipFields.model_validate_json`. Tool call yang dipaksa tidak diperlukan. Respons berisi blok `thinking` sebelum blok `text`, jadi ambil blok `text` dengan `next(b.text for b in content if b.type == "text")`. `usage.cost` ada: US$0,000312 untuk satu panggilan (364 token masuk, 345 keluar). Catatan: variabel shell `ANTHROPIC_BASE_URL` menimpa isi `--env-file` (uv tidak menimpa env yang sudah ada), jadi jalankan dengan `env -u ANTHROPIC_BASE_URL uv run --env-file ...`; kalau tidak, panggilan salah arah dan gagal 401.
+2. **pypdf:** mode default `extract_text()` sudah memberi satu baris per baris `drawString` dengan nilai berurutan, untuk tabel slip (3 baris) dan mutasi (6 baris). Mode `layout` juga benar dan menjaga kolom, tetapi tidak perlu. Pakai mode default.
+3. **reportlab** 5.1.3 terpasang di Python 3.14.7; `fpdf2` tidak perlu.
+4. **LangGraph resume** (`SqliteSaver` pada file):
+   - Proses mati di dalam node `b` (`os._exit(1)`): `graph.invoke(None, config)` dari proses baru melanjutkan dan menjalankan `b` lagi dari awal (tabel samping mencatat `b-start` dua kali), lalu `c`. Ini benar juga bila proses mati sebelum checkpoint setelah `a` tertulis: resume tetap berjalan sampai selesai.
+   - `invoke(None, config)` pada thread yang sudah selesai tidak berbahaya: mengembalikan nilai akhir tanpa menjalankan ulang node.
+   - `interrupt()`: `invoke(Command(resume="yes"), config)` dari proses baru membuat `interrupt` mengembalikan `"yes"`, dan kode sebelum `interrupt` berjalan dua kali (`before-interrupt` dua kali). `invoke(None, config)` pada thread yang sedang interrupt hanya berhenti lagi di interrupt yang sama, tidak melanjutkan.
+   - Bentuk `get_state(config)`:
+     - Thread berhenti di interrupt: `.next == ('b',)`, `.interrupts == (Interrupt(value=..., id=...),)`, `.tasks[0].interrupts` berisi interrupt yang sama.
+     - Thread yang mati di tengah node: `.next == ()` dan `.interrupts == ()` (tidak bisa diandalkan), tetapi `.tasks` tidak kosong (mis. `[('a', (), None)]` atau `[('__start__', ...)]`) dan `.values` berisi keadaan terakhir yang tersimpan. Isi `.tasks` bergantung pada saat proses mati.
+     - Thread yang selesai: `.next == ()`, `.tasks == []`. Thread yang tidak ada: `.next == ()`, `.tasks == []`, `.values == {}`.
+   - Konsekuensi untuk `resume_stalled`: tentukan thread macet dari status di tabel aplikasi sendiri (belum selesai dan `.interrupts` kosong), lalu panggil `invoke(None, config)`. Jangan mengandalkan `.next` untuk mendeteksi crash. Node harus idempoten karena diulang dari awal.
+5. **Versi terpasang** (dipin dengan `>=` di `pyproject.toml`, dikunci di `uv.lock`): anthropic 2.17.0, fastapi 0.165.1, langgraph 1.2.25, langgraph-checkpoint-sqlite 3.1.3, pydantic 2.14.4, pypdf 7.2.0, python-multipart 0.0.34, pyyaml 6.0.4, reportlab 5.1.3, uvicorn 0.55.0; dev: httpx 0.29.0, pytest 9.2.0.
