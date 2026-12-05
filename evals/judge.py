@@ -1,10 +1,14 @@
 """A second model answers the two questions about a memo that code can't check."""
 
 import json
+import os
 from dataclasses import dataclass, field
 from pathlib import Path
 
+import anthropic
+
 import loan_agent
+from loan_agent import opencode
 
 JUDGE_MODEL = "qwen/qwen3.8-flash"  # An OpenRouter model name.
 
@@ -59,20 +63,31 @@ class Verdict:
     usage: dict = field(default_factory=dict)
 
 
-def judge_memo(client, facts: dict, sentences: list[str]) -> Verdict:
+def live_judge() -> tuple[anthropic.Anthropic, str] | None:
+    """A grading client and its model name, picked like default_model(); None without credentials."""
+    if key := os.environ.get("OPENCODE_API_KEY"):
+        return opencode.judge_client(key), opencode.GO_JUDGE_MODEL
+    if os.environ.get("ANTHROPIC_AUTH_TOKEN"):
+        return anthropic.Anthropic(), JUDGE_MODEL
+    return None
+
+
+def judge_memo(client, facts: dict, sentences: list[str], *, model: str = JUDGE_MODEL) -> Verdict:
     """Ask the grading model; one retry if its answer is not valid, then raise JudgeError."""
     material = {"facts": facts, "memo": sentences}
     cost = 0.0
     problem = "no answer"
     for _ in range(2):
         response = client.messages.create(
-            model=JUDGE_MODEL,
+            model=model,
             max_tokens=16000,
             output_config={"format": {"type": "json_schema", "schema": SCHEMA}},
             system=INSTRUCTIONS,
             messages=[{"role": "user", "content": json.dumps(material, indent=1)}],
         )
-        cost += getattr(response.usage, "cost", None) or 0.0
+        cost += getattr(response.usage, "cost", None) or opencode.list_cost(
+            model, response.usage.input_tokens or 0, response.usage.output_tokens or 0
+        )
         if response.stop_reason != "end_turn":
             raise JudgeError(f"The grading model stopped early ({response.stop_reason}).")
         try:

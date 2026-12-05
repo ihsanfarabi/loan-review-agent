@@ -23,7 +23,7 @@ from loan_agent import synth
 from loan_agent.model import RECORDINGS, default_model, text_key, facts_key
 
 from .grade import WRONG_AUTO, Grade, grade, memo_of, play, prepare
-from .judge import JUDGE_MODEL, judge_memo
+from .judge import JUDGE_MODEL, judge_memo, live_judge
 
 HERE = Path(__file__).parent
 
@@ -48,7 +48,8 @@ class Recording:
         return memo, usage
 
 
-def run_case(truth: synth.Truth, rep: int, make_model, judge_client=None) -> dict:
+def run_case(truth: synth.Truth, rep: int, make_model, judge=None) -> dict:
+    """`judge` is (client, model name) from live_judge(), or None to skip grading the memo."""
     """One case on a fresh database and checkpoint, until its first interrupt or its end."""
     with tempfile.TemporaryDirectory(prefix="loan-eval-") as tmp:
         workdir = Path(tmp)
@@ -77,9 +78,9 @@ def run_case(truth: synth.Truth, rep: int, make_model, judge_client=None) -> dic
                     "select result_json from checks where application_id = ?", (app_id,)
                 ).fetchone()
                 route = json.loads(route_row[0])["route"] if route_row else None
-                found = memo_of(conn, app_id) if judge_client is not None and error is None else None
+                found = memo_of(conn, app_id) if judge is not None and error is None else None
                 if found is not None and found[1]:
-                    verdict = judge_memo(judge_client, *found)
+                    verdict = judge_memo(judge[0], *found, model=judge[1])
                     g.cost_usd += verdict.usage.get("cost_usd", 0.0)
                     if not verdict.faithful:
                         g.failures.append(f"memo is not faithful: {verdict.reason}")
@@ -235,17 +236,11 @@ def main(argv: list[str] | None = None) -> dict:
         from tests.fakes import FakeModel  # imported here: the fake lives with the tests
 
         make_model = lambda truth, docs: FakeModel.from_truth(truth, docs)  # noqa: E731
-        client, workers, judge_note, mode = None, 1, "not run (fake)", "fake model"
+        judge, workers, judge_note, mode = None, 1, "not run (fake)", "fake model"
     else:
-        model = default_model()  # the recorded model unless ANTHROPIC_AUTH_TOKEN is set
+        model = default_model()  # the recorded model unless OPENCODE_API_KEY or ANTHROPIC_AUTH_TOKEN is set
         make_model = lambda truth, docs: model  # noqa: E731
-        live = bool(os.environ.get("ANTHROPIC_AUTH_TOKEN"))
-        if live:
-            import anthropic
-
-            client = anthropic.Anthropic()
-        else:
-            client = None
+        judge = live_judge()
         workers, judge_note, mode = 4, "not run (no credentials)", model.name
     jobs = [(t, rep) for t in truths for rep in range(1, args.reps + 1)]
     print(f"Running {len(jobs)} applications with {mode}.")
@@ -255,7 +250,7 @@ def main(argv: list[str] | None = None) -> dict:
     log_path.parent.mkdir(parents=True, exist_ok=True)
     runs = []
     with open(log_path, "w") as log, ThreadPoolExecutor(max_workers=workers) as pool:
-        for run in pool.map(lambda job: run_case(job[0], job[1], make_model, client), jobs):
+        for run in pool.map(lambda job: run_case(job[0], job[1], make_model, judge), jobs):
             run["mode"] = kind
             runs.append(run)
             log.write(json.dumps(run) + "\n")  # saved right away, so stopping early keeps paid results
@@ -269,7 +264,7 @@ def main(argv: list[str] | None = None) -> dict:
         "name": name,
         "mode": kind,
         "model": mode,
-        "judge_model": JUDGE_MODEL,
+        "judge_model": judge[1] if judge else JUDGE_MODEL,
         "reps": args.reps,
         "cases": [t.case_id for t in truths],
         "runs_total": len(runs),

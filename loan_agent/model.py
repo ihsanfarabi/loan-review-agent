@@ -16,7 +16,7 @@ from loan_agent.synth import MONTHS_ID
 
 EXTRACT_MODEL = "deepseek/deepseek-v4.1-flash-1017"  # An OpenRouter model name; also writes the memo.
 RECORDINGS = Path(__file__).parent / "recordings.json"
-NOT_RECORDED = "This document needs a live model. Set ANTHROPIC_AUTH_TOKEN."
+NOT_RECORDED = "This document needs a live model. Set OPENCODE_API_KEY or ANTHROPIC_AUTH_TOKEN."
 
 
 # --- Schemas -----------------------------------------------------------------------------------
@@ -134,16 +134,21 @@ class NotRecorded(ModelUnavailable):
     pass
 
 
+CREDENTIALS = "API credentials are missing or invalid. See the README."
+NEEDS_CREDIT = "The API account needs credit before the assistant can reply."
+UNAVAILABLE = "The assistant is unavailable right now. Please try again."
+
+
 def explain_error(error: Exception) -> str | None:
     """What to tell the person using the app, or None if this is not a problem with the model API."""
     # The SDK raises TypeError when no credentials are configured.
     no_credentials = isinstance(error, TypeError) and "authentication" in str(error)
     if no_credentials or isinstance(error, (anthropic.AuthenticationError, anthropic.CredentialsError)):
-        return "API credentials are missing or invalid. See the README."
+        return CREDENTIALS
     if isinstance(error, anthropic.PaymentRequiredError):
-        return "The API account needs credit before the assistant can reply."
+        return NEEDS_CREDIT
     if isinstance(error, anthropic.AnthropicError):
-        return "The assistant is unavailable right now. Please try again."
+        return UNAVAILABLE
     return None
 
 
@@ -205,6 +210,21 @@ def _add(a: dict, b: dict) -> dict:
     return {k: a[k] + b[k] for k in a}
 
 
+def ask_twice[M: BaseModel](call, schema: type[M]) -> tuple[M, dict]:
+    """Try `call() -> (answer text or None, usage)` up to twice; sum the usage of every try."""
+    total = {"cost_usd": 0.0, "input_tokens": 0, "output_tokens": 0}
+    for _ in range(2):
+        answer, usage = call()
+        total = _add(total, usage)
+        try:
+            if answer is None:
+                continue
+            return schema.model_validate_json(answer), total
+        except ValidationError:
+            continue
+    raise InvalidOutput(f"The model gave no valid {schema.__name__} after 2 tries.", total)
+
+
 class OpenRouterModel:
     name = EXTRACT_MODEL
 
@@ -214,8 +234,7 @@ class OpenRouterModel:
         self.name = model
 
     def _ask[M: BaseModel](self, system: str, content: str, schema: type[M]) -> tuple[M, dict]:
-        total = {"cost_usd": 0.0, "input_tokens": 0, "output_tokens": 0}
-        for attempt in range(2):
+        def call() -> tuple[str | None, dict]:
             try:
                 response = self.client.messages.create(
                     model=self.model,
@@ -229,13 +248,10 @@ class OpenRouterModel:
                 if message is None:
                     raise
                 raise ModelUnavailable(message) from error
-            total = _add(total, _usage(response.usage))
-            try:
-                answer = next(b.text for b in response.content if b.type == "text")
-                return schema.model_validate_json(answer), total
-            except (StopIteration, ValidationError):
-                continue
-        raise InvalidOutput(f"The model gave no valid {schema.__name__} after 2 tries.", total)
+            answer = next((b.text for b in response.content if b.type == "text"), None)
+            return answer, _usage(response.usage)
+
+        return ask_twice(call, schema)
 
     def extract(self, kind, text):
         return self._ask(EXTRACT_SYSTEM, f"Document kind: {kind}\n\n<document>\n{text}\n</document>", SCHEMAS[kind])
@@ -268,6 +284,10 @@ class RecordedModel:
 
 
 def default_model() -> Model:
+    if key := os.environ.get("OPENCODE_API_KEY"):
+        from loan_agent.opencode import ChatCompletionsModel  # imported here: opencode imports this module
+
+        return ChatCompletionsModel(key)
     if os.environ.get("ANTHROPIC_AUTH_TOKEN"):
         return OpenRouterModel(anthropic.Anthropic())
     return RecordedModel(RECORDINGS)
