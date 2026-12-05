@@ -109,6 +109,19 @@ def test_judge_memo_reads_the_structured_answer():
     assert "Rp1." in call["messages"][0]["content"]
 
 
+def test_judge_memo_gives_the_policy_to_the_judge_as_reference():
+    from pathlib import Path
+
+    import loan_agent
+
+    policy = (Path(loan_agent.__file__).parent / "policy.md").read_text()
+    client = FakeAnthropic(answer(True, True))
+    judge_memo(client, {}, ["s"])
+    system = client.calls[0]["system"]
+    assert policy in system
+    assert "35%" in system and "Rp10,000,000" in system
+
+
 def test_judge_memo_rejects_unusable_answers():
     stopped = answer(True, True)
     stopped.stop_reason = "max_tokens"
