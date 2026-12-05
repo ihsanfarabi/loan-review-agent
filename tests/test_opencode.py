@@ -1,4 +1,5 @@
 import json
+import os
 
 import httpx
 import httpx2
@@ -94,6 +95,12 @@ def test_go_transport_error_is_unavailable():
         chat.extract("payslip", TEXT)
 
 
+def test_go_non_object_json_is_unavailable():
+    chat, _ = go([1, 2])
+    with pytest.raises(ModelUnavailable, match="unavailable"):
+        chat.extract("payslip", TEXT)
+
+
 def test_list_cost():
     assert opencode.list_cost("qwen3.8-flash", 1_000_000, 1_000_000) == pytest.approx(0.62)
     assert opencode.list_cost("unknown", 5, 5) == 0.0
@@ -118,6 +125,7 @@ def test_not_recorded_message_names_both_variables():
 
 def test_judge_client_sends_bearer_and_session_but_never_x_api_key(monkeypatch):
     monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-ant-real")
+    monkeypatch.setenv("ANTHROPIC_CUSTOM_HEADERS", "X-Secret: s")
     seen = []
 
     def handler(request):
@@ -140,6 +148,8 @@ def test_judge_client_sends_bearer_and_session_but_never_x_api_key(monkeypatch):
     assert request.headers["user-agent"] == "loan-review-agent/0.1"
     assert "x-api-key" not in request.headers
     assert "sk-ant-real" not in str(request.headers)
+    assert "x-secret" not in request.headers
+    assert os.environ["ANTHROPIC_CUSTOM_HEADERS"] == "X-Secret: s"  # restored for the rest of the process
 
 
 def _verdict_reply(tokens=(1_000_000, 1_000_000)):

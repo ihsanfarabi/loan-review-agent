@@ -1,6 +1,7 @@
 """OpenCode Go: a subscription that serves the extractor over Chat Completions and the judge over Anthropic Messages."""
 
 import json
+import os
 from uuid import uuid4
 
 import anthropic
@@ -73,6 +74,8 @@ class ChatCompletionsModel:
                     },
                 }
             )
+            if not isinstance(data, dict):
+                raise ModelUnavailable(UNAVAILABLE)
             usage = data.get("usage") or {}
             input_tokens, output_tokens = usage.get("prompt_tokens") or 0, usage.get("completion_tokens") or 0
             cost = usage.get("cost") or list_cost(self.model, input_tokens, output_tokens)
@@ -94,10 +97,17 @@ class ChatCompletionsModel:
 def judge_client(key: str, http_client=None) -> anthropic.Anthropic:
     """Go's Anthropic endpoint. Bearer auth only: auth_token is set, so no x-api-key is ever sent, even when
     ANTHROPIC_API_KEY is in the environment (that is a real Anthropic key and must not go to a third party)."""
-    return anthropic.Anthropic(
-        base_url=f"{GO_BASE}/anthropic",
-        api_key=None,
-        auth_token=key,
-        default_headers=headers(key),
-        http_client=http_client,
-    )
+    # The SDK merges ANTHROPIC_CUSTOM_HEADERS (a user's own gateway headers) into every request;
+    # hide it while the client is built so none of them reach opencode.ai.
+    custom = os.environ.pop("ANTHROPIC_CUSTOM_HEADERS", None)
+    try:
+        return anthropic.Anthropic(
+            base_url=f"{GO_BASE}/anthropic",
+            api_key=None,
+            auth_token=key,
+            default_headers=headers(key),
+            http_client=http_client,
+        )
+    finally:
+        if custom is not None:
+            os.environ["ANTHROPIC_CUSTOM_HEADERS"] = custom

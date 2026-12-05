@@ -11,7 +11,6 @@ uv run python -m evals.run --export-recordings                 no model calls: r
 import argparse
 import json
 import math
-import os
 import tempfile
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -49,8 +48,9 @@ class Recording:
 
 
 def run_case(truth: synth.Truth, rep: int, make_model, judge=None) -> dict:
-    """`judge` is (client, model name) from live_judge(), or None to skip grading the memo."""
-    """One case on a fresh database and checkpoint, until its first interrupt or its end."""
+    """One case on a fresh database and checkpoint, until its first interrupt or its end.
+
+    `judge` is (client, model name) from live_judge(), or None to skip grading the memo."""
     with tempfile.TemporaryDirectory(prefix="loan-eval-") as tmp:
         workdir = Path(tmp)
         conn, app_id, docs = prepare(truth, workdir)
