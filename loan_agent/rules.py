@@ -141,13 +141,17 @@ def run_checks(
     if len(payslips) < 3:
         missing.append(f"payslips for 3 consecutive months (got {len(payslips)})")
 
-    for i, p in enumerate(payslips):
+    for i, p in enumerate(payslips, 1):
         name = f"payslip:{i}:period"
         if p.period is None and name not in failed:
             failed.append(name)
     stmt_period_ok = statement is not None and statement.period_start and statement.period_end
-    if statement is not None and not stmt_period_ok and "statement:period" not in failed:
-        failed.append("statement:period")
+    if (
+        statement is not None
+        and not stmt_period_ok
+        and not any(f.startswith("statement:1:period") for f in failed)
+    ):
+        failed.append("statement:1:period")
 
     periods_ok = bool(payslips) and all(p.period is not None for p in payslips)
     idxs = sorted(_month_index(p.period) for p in payslips if p.period) if periods_ok else []

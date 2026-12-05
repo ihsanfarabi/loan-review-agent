@@ -135,18 +135,24 @@ def test_unreadable_waits_for_documents():
 def test_failed_period_goes_to_analyst():
     p = slips()
     p[1] = Payslip(None, EMPLOYER, HIRE, 7_500_000)
-    r = run(p=p, failed=["payslip:1:period"])
+    r = run(p=p, failed=["payslip:2:period"])
     assert r.route == "analyst"
-    assert "payslip:1:period" in r.extraction_failed
+    assert r.extraction_failed == ("payslip:2:period",)
     assert r.missing == ()
+    # derived name is 1-based by list position when the caller gives none
+    assert run(p=p).extraction_failed == ("payslip:2:period",)
+    stmt_failed = Statement(None, None, stmt().salary_credits, ())
+    assert run(s=stmt_failed, failed=["statement:1:period_start"]).extraction_failed == (
+        "statement:1:period_start",
+    )
 
 
 def test_failed_period_with_independent_missing_statement():
     p = slips()
     p[1] = Payslip(None, EMPLOYER, HIRE, 7_500_000)
-    r = run_checks(app(), p, None, [], ["payslip:1:period"])
+    r = run_checks(app(), p, None, [], ["payslip:2:period"])
     assert r.route == "await_documents"
-    assert "payslip:1:period" in r.extraction_failed
+    assert r.extraction_failed == ("payslip:2:period",)
 
 
 def test_no_salary_credits_goes_to_analyst():
