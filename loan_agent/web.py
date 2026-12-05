@@ -144,6 +144,8 @@ def create_app(
     app = FastAPI(title="KTA loan review", lifespan=lifespan)
     app.state.model = model or default_model()
     app.state.lock_for = lock_for
+    app.state.demos = {}  # case_id -> application id of the latest demo started for it
+    demos_guard = threading.Lock()
 
     @app.middleware("http")
     async def mark_model_mode(request, call_next):
@@ -212,16 +214,23 @@ def create_app(
         if truth is None:
             raise HTTPException(404, "Unknown demo case.")
         application, *_ = synth.truth_inputs(truth)  # dated like the case: every date rule starts from applied_on
-        with closing(connect()) as conn:
-            _begin(conn)
-            try:
-                app_id = db.create_application(conn, application, truth.name, now())
-                for kind, path in synth.render(truth, upload_dir / app_id):
-                    db.add_document(conn, app_id, kind, path)
-                conn.execute("commit")
-            except BaseException:
-                conn.execute("rollback")
-                raise
+        with demos_guard:  # check and update together, so two requests cannot both pass
+            with closing(connect()) as conn:
+                previous = app.state.demos.get(case_id)
+                if previous is not None:
+                    row = conn.execute("select status from applications where id = ?", (previous,)).fetchone()
+                    if row is not None and row["status"] == "processing":
+                        raise HTTPException(409, "This demo is already running.")
+                _begin(conn)
+                try:
+                    app_id = db.create_application(conn, application, truth.name, now())
+                    for kind, path in synth.render(truth, upload_dir / app_id):
+                        db.add_document(conn, app_id, kind, path)
+                    conn.execute("commit")
+                except BaseException:
+                    conn.execute("rollback")
+                    raise
+            app.state.demos[case_id] = app_id
         lock_for(app_id).acquire()
         submit(app_id, lambda g, c: graph.start(g, app_id))
         return {"id": app_id}

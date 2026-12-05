@@ -28,6 +28,14 @@ class SyncExecutor(Executor):
         return future
 
 
+class IdleExecutor(SyncExecutor):
+    """Counts jobs but never runs them, so applications stay in processing."""
+
+    def submit(self, fn, /, *args, **kwargs):
+        self.submitted += 1
+        return Future()
+
+
 def merged(dataset, *case_ids) -> FakeModel:
     by_text = {}
     for case_id in case_ids:
@@ -248,3 +256,23 @@ def test_pages_are_served(tmp_path):
     assert client.get("/api/queue").headers["X-Model-Mode"] == "recorded"
     assert "innerHTML" not in (Path(__file__).parents[1] / "loan_agent/static/apply.html").read_text()
     assert "innerHTML" not in (Path(__file__).parents[1] / "loan_agent/static/review.html").read_text()
+
+
+def test_repeated_demo_409_while_processing(tmp_path, dataset):
+    app, client, executor = make(tmp_path, merged(dataset, "clean_small-1"), IdleExecutor())
+    first = client.post("/api/demo/clean_small-1")
+    assert first.status_code == 202 and status(client, first.json()["id"])["status"] == "processing"
+    assert executor.submitted == 1
+    assert client.post("/api/demo/clean_small-1").status_code == 409
+    assert executor.submitted == 1
+    conn = db.connect(tmp_path / "loan.db")
+    assert conn.execute("select count(*) from applications").fetchone()[0] == 1
+    assert client.post("/api/demo/clean_large-1").status_code == 202  # another case is independent
+
+
+def test_demo_again_after_final_status(tmp_path, dataset):
+    app, client, _ = make(tmp_path, merged(dataset, "clean_small-1"))
+    first = client.post("/api/demo/clean_small-1").json()["id"]
+    assert status(client, first)["status"] == "disbursed"
+    second = client.post("/api/demo/clean_small-1")
+    assert second.status_code == 202 and second.json()["id"] != first
