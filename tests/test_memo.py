@@ -103,3 +103,58 @@ def test_fake_model_memo_is_fully_supported(facts_b):
     memo, _ = FakeModel({}).write_memo(facts_b)
     assert filter_memo(memo, facts_b) == (memo.sentences, [])
     assert "39.97%" in memo.sentences[1] and "dsr" in memo.sentences[2]
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Income is Rp 7.123.456,50 monthly.",
+        "Income is Rp7,5 juta monthly.",
+        "Income is 7,5 jt monthly.",
+        "Income is 7 million monthly.",
+        "Debit on 5 Oct 2020.",
+        "Debit on 05/10/20.",
+        "Debit on 2020-10-05T00:00.",
+        "DSR is 41 persen.",
+        "DSR is 41 percent.",
+        "The applicant has 17 days left.",
+        "Rp24 was seen.",
+        "Debit on 2026-10-3.",
+    ],
+)
+def test_invented_forms_dropped(facts_b, text):
+    assert not supported(text, facts_b)
+
+
+def test_description_cannot_vouch_for_numbers(facts_b):
+    facts = {**facts_b, "installment_lines": [{**facts_b["installment_lines"][0], "description": "ANGSURAN Rp50.000.000"}]}
+    assert not supported("Installment of Rp50.000.000 found.", facts)
+    facts = {**facts_b, "employers": ["PT 77 Abadi"], "failed_checks": ["x 88%"]}
+    assert not supported("Employer 77 and 88%.", facts)
+
+
+def test_decimal_tail_and_scale_kept_when_known(facts_b):
+    facts = {**facts_b, "verified_income": 9_500_000}
+    assert supported("Income is Rp9.500.000,00.", facts)
+    assert supported("Income is Rp9,5 juta.", facts)
+    assert supported("Installment of Rp2,1 juta.", facts_b)
+    assert not supported("Income is Rp9.500.000,50.", facts)
+
+
+def test_bare_integers(facts_b):
+    assert supported(f"The tenor is {facts_b['tenor']} months.", facts_b)
+    assert supported("At least 12 months of tenure.", facts_b)
+    assert not supported("The tenor is 99 months.", facts_b)
+
+
+def test_abbreviated_payslip_month_kept(facts_b):
+    year, month = facts_b["months"][0].split("-")
+    abbr = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"][int(month) - 1]
+    assert supported(f"Payslip of {abbr} {year}.", facts_b)
+    assert supported(f"Payslip of {abbr} {int(year) - 1}.", facts_b) is False
+
+
+def test_extraction_failed_name_is_not_a_stray_digit(facts_b):
+    facts = {**facts_b, "extraction_failed": ["payslip:1:period"]}
+    assert supported("Field payslip:1:period could not be verified.", facts)
+    assert not supported("Field payslip:2:period could not be verified.", facts)
