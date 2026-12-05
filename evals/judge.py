@@ -16,8 +16,14 @@ JSON, and the memo's sentences.
 
 Answer two questions:
 - faithful: Is every statement in the memo true according to the facts? A number, date, name or claim that the \
-facts do not give or contradict makes it not faithful.
-- covers_failed_checks: Does the memo name every check listed in failed_checks, and say why it matters?
+facts do not give or contradict makes it not faithful. A statement that follows from a failed check plus the \
+policy's meaning of that check is supported: if employer_match failed, "the payslip employer is not the employer \
+on the application" is faithful even though the application's employer is not in the facts. A specific value \
+that is not in the facts, such as naming a different employer or quoting a number, is still unsupported.
+- covers_failed_checks: Does the memo name every check listed in failed_checks, and say why it matters? \
+Saying what the failed check found, or which policy rule it breaks, counts as saying why it matters; the memo \
+need not repeat that failed checks send the case to the analyst. A memo that does not name a failed check at \
+all does not cover it.
 
 The lender's credit policy is below. It is true. The memo may state its rules, limits and what a failed check \
 means (for example, that employer_match failing means the employers on the form, payslips and salary transfers \

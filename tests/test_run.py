@@ -120,6 +120,8 @@ def test_judge_memo_gives_the_policy_to_the_judge_as_reference():
     system = client.calls[0]["system"]
     assert policy in system
     assert "35%" in system and "Rp10,000,000" in system
+    assert "follows from a failed check" in system  # faithful: policy meaning of a failed check
+    assert "counts as saying why it matters" in system  # coverage: what the check found is enough
 
 
 def test_judge_memo_rejects_unusable_answers():
