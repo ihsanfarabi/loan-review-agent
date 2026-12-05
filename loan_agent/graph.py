@@ -361,15 +361,28 @@ def resume_decision(graph: CompiledStateGraph, application_id: str) -> None:
     _invoke(graph, Command(resume={"decided": True}), application_id)
 
 
-def resume_stalled(graph_factory: Callable[[], CompiledStateGraph], conn: sqlite3.Connection) -> list[str]:
+def retry(graph: CompiledStateGraph, application_id: str) -> None:
+    """Run an application again from where it stopped, or from the beginning if it never got a checkpoint."""
+    if graph.get_state(config_for(application_id)).created_at is None:
+        start(graph, application_id)
+    else:
+        _invoke(graph, None, application_id)
+
+
+def resume_stalled(
+    graph_factory: Callable[[], CompiledStateGraph], conn: sqlite3.Connection, only: list[str] | None = None
+) -> list[str]:
     """Continue every thread that stopped where nothing will wake it. Returns the ids it continued.
 
     1. A thread that died or failed inside a node (no interrupt, but a pending task) is run again.
     2. A thread paused at await_analyst whose decision is already recorded is resumed with the decision.
     3. A thread paused at await_documents whose upload already set the status to processing is resumed.
     The application's own tables decide this; `.next` is not reliable after a crash.
+    `only` limits the check to those application ids.
     """
     ids = [r[0] for r in conn.execute("select id from applications order by created_at, id")]
+    if only is not None:
+        ids = [i for i in ids if i in only]
     if not ids:
         return []
     graph = graph_factory()

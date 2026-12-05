@@ -1,0 +1,250 @@
+from concurrent.futures import Executor, Future
+from pathlib import Path
+
+import pytest
+from fastapi.testclient import TestClient
+
+from loan_agent import db, graph, rules, synth
+from loan_agent.model import NOT_RECORDED, RecordedModel
+from loan_agent.web import create_app
+from tests.conftest import NOW
+from tests.fakes import FakeModel
+from tests.test_graph import CASES, fake_for, files
+
+
+class SyncExecutor(Executor):
+    """Runs every job in the calling thread so tests see the finished state."""
+
+    def __init__(self):
+        self.submitted = 0
+
+    def submit(self, fn, /, *args, **kwargs):
+        self.submitted += 1
+        future = Future()
+        try:
+            future.set_result(fn(*args, **kwargs))
+        except BaseException as error:
+            future.set_exception(error)
+        return future
+
+
+def merged(dataset, *case_ids) -> FakeModel:
+    by_text = {}
+    for case_id in case_ids:
+        by_text.update(fake_for(CASES[case_id], dataset).by_text)
+    return FakeModel(by_text)
+
+
+def make(tmp_path, model, executor=None):
+    executor = executor or SyncExecutor()
+    app = create_app(tmp_path / "loan.db", tmp_path / "ckpt.db", tmp_path / "uploads", model, executor=executor, now=lambda: NOW)
+    return app, TestClient(app), executor
+
+
+def form(truth: synth.Truth) -> dict:
+    return {
+        "name": truth.name,
+        "employer": truth.employer_declared or truth.employer,
+        "amount": truth.amount,
+        "tenor": truth.tenor,
+        "declared_installments": truth.declared_installments,
+    }
+
+
+def pdfs(items: list[tuple[str, object]]) -> list[tuple[str, tuple[str, bytes, str]]]:
+    return [(field, (path.name, path.read_bytes(), "application/pdf")) for field, path in items]
+
+
+def upload_fields(dataset, truth, skip: tuple[int, ...] = ()) -> list:
+    out = []
+    for i, (kind, path) in enumerate(files(dataset, truth), 1):
+        if i not in skip:
+            out.append(("payslips" if kind == "payslip" else "statement", path))
+    return pdfs(out)
+
+
+def status(client, app_id) -> dict:
+    response = client.get(f"/api/applications/{app_id}")
+    assert response.status_code == 200
+    return response.json()
+
+
+def test_demo_example_a_disbursed(tmp_path, dataset):
+    app, client, _ = make(tmp_path, merged(dataset, "clean_small-1"))
+    response = client.post("/api/demo/clean_small-1")
+    assert response.status_code == 202
+    body = status(client, response.json()["id"])
+    assert body["status"] == "disbursed"
+    assert body["decision"]["by"] == "system" and body["model_mode"] == "live"
+    assert all(row["passed"] for row in body["checks"])
+    assert body["fields"] and all(f["quote"] for f in body["fields"] if f["value"] is not None)
+    assert client.get("/api/queue").json() == []
+    assert client.post("/api/demo/nope-1").status_code == 404
+
+
+def test_demo_example_b_in_queue_then_approve(tmp_path, dataset):
+    app, client, executor = make(tmp_path, merged(dataset, "clean_large-1"))
+    app_id = client.post("/api/demo/clean_large-1").json()["id"]
+    body = status(client, app_id)
+    assert body["status"] == "in_review" and body["memo"]["kept"]
+    assert [q["id"] for q in client.get("/api/queue").json()] == [app_id]
+    response = client.post(f"/api/applications/{app_id}/decision", json={"approve": True, "note": "ok"})
+    assert response.status_code == 200
+    body = status(client, app_id)
+    assert body["status"] == "disbursed" and body["decision"]["by"] == "analyst"
+    assert client.get("/api/queue").json() == []
+
+
+def test_second_decision_409(tmp_path, dataset):
+    app, client, executor = make(tmp_path, merged(dataset, "clean_large-1"))
+    app_id = client.post("/api/demo/clean_large-1").json()["id"]
+    url = f"/api/applications/{app_id}/decision"
+    assert client.post(url, json={"approve": True, "note": ""}).status_code == 200
+    submitted = executor.submitted
+    assert client.post(url, json={"approve": False, "note": ""}).status_code == 409
+    assert executor.submitted == submitted
+    conn = db.connect(tmp_path / "loan.db")
+    assert conn.execute("select count(*) from disbursements").fetchone()[0] == 1
+    assert conn.execute("select decision from decisions").fetchone()[0] == "approved"
+
+
+def test_decision_before_in_review_409(tmp_path, dataset):
+    app, client, executor = make(tmp_path, merged(dataset, "clean_small-1"))
+    truth = CASES["clean_small-1"]
+    app_id = client.post("/api/applications", data=form(truth), files=upload_fields(dataset, truth, skip=(3,))).json()["id"]
+    assert status(client, app_id)["status"] == "awaiting_documents"
+    submitted = executor.submitted
+    response = client.post(f"/api/applications/{app_id}/decision", json={"approve": True, "note": ""})
+    assert response.status_code == 409
+    assert executor.submitted == submitted
+    assert client.post("/api/applications/APP-NOPE/decision", json={"approve": True, "note": ""}).status_code == 404
+    conn = db.connect(tmp_path / "loan.db")
+    assert conn.execute("select count(*) from decisions").fetchone()[0] == 0
+
+
+def test_upload_when_not_awaiting_409(tmp_path, dataset):
+    app, client, executor = make(tmp_path, merged(dataset, "clean_small-1"))
+    truth = CASES["clean_small-1"]
+    app_id = client.post("/api/demo/clean_small-1").json()["id"]
+    submitted = executor.submitted
+    response = client.post(f"/api/applications/{app_id}/documents", files=upload_fields(dataset, truth, skip=(2, 3, 4)))
+    assert response.status_code == 409
+    assert executor.submitted == submitted
+    assert client.post(f"/api/applications/{app_id}/retry").status_code == 409
+    assert len(list((tmp_path / "uploads" / app_id).iterdir())) == 4  # nothing was stored by the rejected upload
+
+
+def test_upload_missing_docs_resumes(tmp_path, dataset):
+    app, client, _ = make(tmp_path, merged(dataset, "clean_small-1"))
+    truth = CASES["clean_small-1"]
+    response = client.post("/api/applications", data=form(truth), files=upload_fields(dataset, truth, skip=(3,)))
+    assert response.status_code == 202
+    app_id = response.json()["id"]
+    body = status(client, app_id)
+    assert body["status"] == "awaiting_documents" and body["missing"]
+    response = client.post(f"/api/applications/{app_id}/documents", files=pdfs([("payslips", files(dataset, truth)[2][1])]))
+    assert response.status_code == 202
+    assert status(client, app_id)["status"] == "disbursed"
+    stored = list((tmp_path / "uploads" / app_id).iterdir())
+    assert len(stored) == 4 and all(p.name.endswith(".pdf") and "clean_small" not in p.name for p in stored)
+
+
+def test_reupload_replaces_unreadable_document(tmp_path, dataset):
+    app, client, _ = make(tmp_path, merged(dataset, "clean_small-1"))
+    truth = CASES["clean_small-1"]
+    fields = upload_fields(dataset, truth, skip=(3,)) + [("payslips", ("../../evil.pdf", b"not a pdf", "application/pdf"))]
+    app_id = client.post("/api/applications", data=form(truth), files=fields).json()["id"]
+    assert status(client, app_id)["status"] == "awaiting_documents"
+    assert not (tmp_path / "evil.pdf").exists() and not any("evil" in p.name for p in (tmp_path / "uploads" / app_id).iterdir())
+    client.post(f"/api/applications/{app_id}/documents", files=pdfs([("payslips", files(dataset, truth)[2][1])]))
+    assert status(client, app_id)["status"] == "disbursed"
+    conn = db.connect(tmp_path / "loan.db")
+    assert conn.execute("select count(*) from documents where readable = 0").fetchone()[0] == 0
+
+
+def test_form_validation_and_file_limits(tmp_path, dataset):
+    app, client, _ = make(tmp_path, merged(dataset, "clean_small-1"))
+    truth = CASES["clean_small-1"]
+    ok = upload_fields(dataset, truth)
+    assert client.post("/api/applications", data={**form(truth), "amount": 4_999_999}, files=ok).status_code == 422
+    assert client.post("/api/applications", data={**form(truth), "amount": 50_000_001}, files=ok).status_code == 422
+    assert client.post("/api/applications", data={**form(truth), "tenor": 5}, files=ok).status_code == 422
+    assert client.post("/api/applications", data={**form(truth), "name": ""}, files=ok).status_code == 422
+    assert client.post("/api/applications", data={**form(truth), "employer": "x" * 101}, files=ok).status_code == 422
+    assert client.post("/api/applications", data={**form(truth), "declared_installments": -1}, files=ok).status_code == 422
+    pdf = files(dataset, truth)[0][1]
+    seven = pdfs([("payslips", pdf)] * 6 + [("statement", pdf)])
+    assert client.post("/api/applications", data=form(truth), files=seven).status_code == 422
+    big = [("payslips", ("big.pdf", b"%PDF" + b"0" * (2 * 1024 * 1024 - 3), "application/pdf"))]
+    assert client.post("/api/applications", data=form(truth), files=big).status_code in (413, 422)
+    txt = [("payslips", ("slip.txt", b"hello", "text/plain"))]
+    assert client.post("/api/applications", data=form(truth), files=txt).status_code == 422
+    exact = [("payslips", ("max.pdf", b"%PDF" + b"0" * (2 * 1024 * 1024 - 4), "application/pdf"))]
+    assert client.post("/api/applications", data=form(truth), files=exact).status_code == 202
+    conn = db.connect(tmp_path / "loan.db")
+    assert conn.execute("select count(*) from applications").fetchone()[0] == 1  # rejected requests stored nothing
+
+
+def test_busy_application_409(tmp_path, dataset):
+    app, client, executor = make(tmp_path, merged(dataset, "clean_small-1", "clean_large-1"))
+    truth = CASES["clean_small-1"]
+    waiting = client.post("/api/applications", data=form(truth), files=upload_fields(dataset, truth, skip=(3,))).json()["id"]
+    in_review = client.post("/api/demo/clean_large-1").json()["id"]
+    submitted = executor.submitted
+    lock = app.state.lock_for(waiting)
+    assert lock.acquire(blocking=False)
+    response = client.post(f"/api/applications/{waiting}/documents", files=pdfs([("payslips", files(dataset, truth)[2][1])]))
+    assert response.status_code == 409
+    assert status(client, waiting)["status"] == "awaiting_documents"
+    lock.release()
+    other = app.state.lock_for(in_review)
+    assert other.acquire(blocking=False)
+    body = {"approve": True, "note": ""}
+    assert client.post(f"/api/applications/{in_review}/decision", json=body).status_code == 409
+    other.release()
+    assert executor.submitted == submitted
+    # the lock is free again, so the same requests now work
+    assert client.post(f"/api/applications/{in_review}/decision", json=body).status_code == 200
+    assert not app.state.lock_for(in_review).locked()
+
+
+def test_recorded_mode_unknown_pdf_sets_error_message(tmp_path):
+    app, client, executor = make(tmp_path, RecordedModel(tmp_path / "missing.json"))
+    app_id = client.post("/api/demo/clean_small-1").json()["id"]
+    body = status(client, app_id)
+    assert body["status"] == "error" and body["error"] == NOT_RECORDED and body["model_mode"] == "recorded"
+    assert not app.state.lock_for(app_id).locked()
+    assert client.post(f"/api/applications/{app_id}/retry").status_code == 202  # runs again, fails the same way
+    assert status(client, app_id)["status"] == "error"
+
+
+def test_retry_continues_after_the_model_comes_back(tmp_path, dataset):
+    app, client, _ = make(tmp_path, RecordedModel(tmp_path / "missing.json"))
+    app_id = client.post("/api/demo/clean_small-1").json()["id"]
+    assert status(client, app_id)["status"] == "error"
+    app.state.model = merged(dataset, "clean_small-1")
+    assert client.post(f"/api/applications/{app_id}/retry").status_code == 202
+    assert status(client, app_id)["status"] == "disbursed"
+
+
+def test_startup_recovers_unstarted_application(tmp_path, dataset):
+    truth = CASES["clean_small-1"]
+    conn = db.connect(tmp_path / "loan.db")
+    app_obj, *_ = synth.truth_inputs(truth)
+    app_id = db.create_application(conn, app_obj, truth.name, NOW)
+    for kind, path in files(dataset, truth):
+        db.add_document(conn, app_id, kind, path)
+    conn.close()
+    app, client, _ = make(tmp_path, merged(dataset, "clean_small-1"))
+    with client:  # runs the startup recovery
+        assert status(client, app_id)["status"] == "disbursed"
+
+
+def test_pages_are_served(tmp_path):
+    app, client, _ = make(tmp_path, RecordedModel(tmp_path / "missing.json"))
+    assert "text/html" in client.get("/").headers["content-type"]
+    assert "text/html" in client.get("/review").headers["content-type"]
+    assert client.get("/api/applications/APP-NOPE").status_code == 404
+    assert client.get("/api/queue").headers["X-Model-Mode"] == "recorded"
+    assert "innerHTML" not in (Path(__file__).parents[1] / "loan_agent/static/apply.html").read_text()
+    assert "innerHTML" not in (Path(__file__).parents[1] / "loan_agent/static/review.html").read_text()

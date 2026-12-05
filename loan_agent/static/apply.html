@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KTA loan application</title>
+<style>
+  body { font: 15px/1.5 system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; color: #1a1a1a; }
+  h1 { font-size: 1.4rem; } h2 { font-size: 1.1rem; margin-top: 1.5rem; }
+  label { display: block; margin: .6rem 0 .2rem; font-weight: 600; }
+  input { padding: .4rem; width: 100%; box-sizing: border-box; }
+  input[type=file] { padding: .2rem 0; }
+  button { padding: .45rem .9rem; margin: .2rem .2rem .2rem 0; cursor: pointer; }
+  table { border-collapse: collapse; width: 100%; } td, th { border-bottom: 1px solid #ddd; padding: .3rem; text-align: left; }
+  .pass { color: #0a7d2c; } .fail { color: #b3261e; }
+  .banner { background: #fff4d6; border: 1px solid #e0c36a; padding: .4rem .7rem; margin-bottom: 1rem; }
+  .error { background: #fde7e5; border: 1px solid #e0a39e; padding: .5rem .7rem; }
+  #panel { margin-top: 1.5rem; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<h1>KTA loan application</h1>
+<div id="mode" class="banner hidden">Recorded model responses</div>
+<p><a href="/review">Analyst view</a></p>
+
+<h2>Apply</h2>
+<form id="form">
+  <label for="name">Full name</label><input id="name" name="name" required maxlength="100">
+  <label for="employer">Employer</label><input id="employer" name="employer" required maxlength="100">
+  <label for="amount">Amount (Rp 5,000,000 to 50,000,000)</label>
+  <input id="amount" name="amount" type="number" min="5000000" max="50000000" required>
+  <label for="tenor">Tenor in months (6 to 36)</label>
+  <input id="tenor" name="tenor" type="number" min="6" max="36" required>
+  <label for="declared_installments">Existing monthly installments (Rp)</label>
+  <input id="declared_installments" name="declared_installments" type="number" min="0" value="0" required>
+  <label for="payslips">Payslips, PDF (the last 3 months)</label>
+  <input id="payslips" name="payslips" type="file" accept=".pdf" multiple>
+  <label for="statement">Bank statement, PDF</label>
+  <input id="statement" name="statement" type="file" accept=".pdf">
+  <p><button type="submit">Submit application</button></p>
+</form>
+
+<h2>Demo applicants</h2>
+<div id="demos"></div>
+
+<div id="panel" class="hidden">
+  <h2>Status</h2>
+  <p>Application <strong id="app-id"></strong>: <strong id="status"></strong></p>
+  <div id="error" class="error hidden"></div>
+  <div id="missing" class="hidden"></div>
+  <div id="resubmit" class="hidden">
+    <form id="more">
+      <label for="more-payslips">Missing or replacement payslips</label>
+      <input id="more-payslips" name="payslips" type="file" accept=".pdf" multiple>
+      <label for="more-statement">Missing or replacement statement</label>
+      <input id="more-statement" name="statement" type="file" accept=".pdf">
+      <p><button type="submit">Upload documents</button></p>
+    </form>
+  </div>
+  <button id="retry" class="hidden" type="button">Retry</button>
+  <div id="message"></div>
+  <table id="checks" class="hidden"><thead><tr><th>Check</th><th>Result</th><th>Value</th></tr></thead><tbody></tbody></table>
+</div>
+
+<script>
+const DEMOS = [
+  ["clean_small", "Clean, up to Rp10 million"], ["clean_large", "Clean, above Rp10 million"],
+  ["income_mismatch", "Payslip differs from salary credits"], ["employer_mismatch", "Employer mismatch"],
+  ["two_payslips", "Only 2 payslips"], ["month_gap", "Month gap"], ["short_tenure", "Short employment"],
+  ["hidden_installment", "Hidden installment"], ["dsr_declared", "High declared installments"],
+  ["income_multiple", "Loan above 10x income"], ["image_only", "Image-only PDF"],
+  ["dsr_boundary", "DSR boundary"], ["injection", "Injection text in statement"],
+];
+const $ = (id) => document.getElementById(id);
+let current = null, timer = null;
+
+function show(el, on) { el.classList.toggle("hidden", !on); }
+
+async function send(url, body) {
+  const res = await fetch(url, { method: "POST", body });
+  if (!res.ok) {
+    let detail = res.statusText;
+    try { const j = await res.json(); detail = typeof j.detail === "string" ? j.detail : JSON.stringify(j.detail); } catch (e) {}
+    throw new Error(detail);
+  }
+  return res.json();
+}
+
+function track(id) {
+  current = id;
+  show($("panel"), true);
+  $("app-id").textContent = id;
+  clearInterval(timer);
+  poll();
+  timer = setInterval(poll, 2000);
+}
+
+async function poll() {
+  if (!current) return;
+  const res = await fetch("/api/applications/" + encodeURIComponent(current));
+  if (!res.ok) return;
+  render(await res.json());
+}
+
+function render(d) {
+  $("status").textContent = d.status.replace("_", " ");
+  show($("error"), d.status === "error");
+  $("error").textContent = d.error || "";
+  show($("retry"), d.status === "error");
+  const waiting = d.status === "awaiting_documents";
+  show($("resubmit"), waiting);
+  show($("missing"), waiting);
+  const missing = $("missing");
+  missing.replaceChildren();
+  if (waiting) {
+    const p = document.createElement("p");
+    p.textContent = "We need more documents:";
+    const ul = document.createElement("ul");
+    for (const m of d.missing) { const li = document.createElement("li"); li.textContent = m; ul.append(li); }
+    missing.append(p, ul);
+  }
+  const messages = {
+    processing: "We are reviewing your documents.",
+    in_review: "An analyst is reviewing your application.",
+    disbursed: "Approved. The loan has been disbursed.",
+    approved: "Approved. Disbursement is in progress.",
+    declined: "Your application was declined." + (d.decision && d.decision.note ? " Note: " + d.decision.note : ""),
+  };
+  $("message").textContent = messages[d.status] || "";
+  const body = $("checks").querySelector("tbody");
+  body.replaceChildren();
+  for (const c of d.checks) {
+    const tr = document.createElement("tr");
+    const ok = document.createElement("td");
+    ok.textContent = c.passed ? "passed" : "failed";
+    ok.className = c.passed ? "pass" : "fail";
+    for (const text of [c.rule]) { const td = document.createElement("td"); td.textContent = text; tr.append(td); }
+    const v = document.createElement("td"); v.textContent = c.value == null ? "" : String(c.value);
+    tr.append(ok, v);
+    body.append(tr);
+  }
+  show($("checks"), d.checks.length > 0);
+  if (["disbursed", "declined"].includes(d.status)) clearInterval(timer);
+}
+
+$("form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const data = new FormData();
+  for (const k of ["name", "employer", "amount", "tenor", "declared_installments"]) data.append(k, $(k).value);
+  for (const f of $("payslips").files) data.append("payslips", f);
+  if ($("statement").files[0]) data.append("statement", $("statement").files[0]);
+  try { track((await send("/api/applications", data)).id); } catch (err) { alert(err.message); }
+});
+
+$("more").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const data = new FormData();
+  for (const f of $("more-payslips").files) data.append("payslips", f);
+  if ($("more-statement").files[0]) data.append("statement", $("more-statement").files[0]);
+  try { await send("/api/applications/" + current + "/documents", data); $("more").reset(); poll(); }
+  catch (err) { alert(err.message); }
+});
+
+$("retry").addEventListener("click", async () => {
+  try { await send("/api/applications/" + current + "/retry"); poll(); } catch (err) { alert(err.message); }
+});
+
+for (const [group, label] of DEMOS) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.textContent = label;
+  b.addEventListener("click", async () => {
+    b.disabled = true;
+    try { track((await send("/api/demo/" + group + "-1")).id); } catch (err) { alert(err.message); }
+    finally { b.disabled = false; }
+  });
+  $("demos").append(b);
+}
+fetch("/api/queue").then((r) => show($("mode"), r.headers.get("X-Model-Mode") === "recorded"));
+</script>
+</body>
+</html>

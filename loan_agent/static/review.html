@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loan review queue</title>
+<style>
+  body { font: 15px/1.5 system-ui, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; color: #1a1a1a; }
+  h1 { font-size: 1.4rem; } h2 { font-size: 1.1rem; margin-top: 1.5rem; }
+  button { padding: .45rem .9rem; margin: .2rem .2rem .2rem 0; cursor: pointer; }
+  table { border-collapse: collapse; width: 100%; } td, th { border-bottom: 1px solid #ddd; padding: .3rem; text-align: left; vertical-align: top; }
+  .pass { color: #0a7d2c; } .fail { color: #b3261e; }
+  .banner { background: #fff4d6; border: 1px solid #e0c36a; padding: .4rem .7rem; margin-bottom: 1rem; }
+  .warn { background: #fff4d6; border-left: 4px solid #e0a000; padding: .3rem .6rem; margin: .3rem 0; }
+  .quote { color: #555; font-family: ui-monospace, monospace; font-size: 13px; white-space: pre-wrap; }
+  textarea { width: 100%; box-sizing: border-box; padding: .4rem; }
+  .hidden { display: none; }
+  #queue button { display: block; width: 100%; text-align: left; }
+</style>
+</head>
+<body>
+<h1>Loan review queue</h1>
+<div id="mode" class="banner hidden">Recorded model responses</div>
+<p><a href="/">Applicant view</a> <button id="refresh" type="button">Refresh</button></p>
+<div id="queue"></div>
+<div id="empty" class="hidden">No applications are waiting for review.</div>
+
+<div id="case" class="hidden">
+  <h2 id="title"></h2>
+  <h2>Checks</h2>
+  <table id="checks"><thead><tr><th>Check</th><th>Result</th><th>Value</th></tr></thead><tbody></tbody></table>
+  <h2>Extracted fields</h2>
+  <table id="fields"><thead><tr><th>Document</th><th>Field</th><th>Value</th><th>Quote from the document</th></tr></thead><tbody></tbody></table>
+  <h2>Memo</h2>
+  <div id="memo"></div>
+  <h2>Decision</h2>
+  <label for="note">Note</label>
+  <textarea id="note" rows="3" maxlength="500"></textarea>
+  <p><button id="approve" type="button">Approve</button><button id="decline" type="button">Decline</button></p>
+  <div id="result"></div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let selected = null;
+
+function show(el, on) { el.classList.toggle("hidden", !on); }
+function cell(text, cls) {
+  const td = document.createElement("td");
+  td.textContent = text == null ? "" : String(text);
+  if (cls) td.className = cls;
+  return td;
+}
+function row(...cells) { const tr = document.createElement("tr"); tr.append(...cells); return tr; }
+
+async function loadQueue() {
+  const res = await fetch("/api/queue");
+  show($("mode"), res.headers.get("X-Model-Mode") === "recorded");
+  const items = await res.json();
+  const box = $("queue");
+  box.replaceChildren();
+  for (const item of items) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = item.id + "  " + item.name + "  Rp" + item.amount.toLocaleString("id-ID") + "  " + item.tenor + " months";
+    b.addEventListener("click", () => open(item.id));
+    box.append(b);
+  }
+  show($("empty"), items.length === 0);
+}
+
+async function open(id) {
+  selected = id;
+  const res = await fetch("/api/applications/" + encodeURIComponent(id));
+  if (!res.ok) return;
+  const d = await res.json();
+  show($("case"), true);
+  $("title").textContent = d.id + " " + d.name + ", Rp" + d.amount.toLocaleString("id-ID") + " for " + d.tenor + " months";
+  $("result").textContent = "";
+  const checks = $("checks").querySelector("tbody");
+  checks.replaceChildren(...d.checks.map((c) => row(cell(c.rule), cell(c.passed ? "passed" : "failed", c.passed ? "pass" : "fail"), cell(c.value))));
+  const fields = $("fields").querySelector("tbody");
+  fields.replaceChildren(...d.fields.map((f) => {
+    const q = cell(f.quote || f.note || "");
+    q.className = "quote";
+    return row(cell(f.document), cell(f.name), cell(f.value == null ? "not verified" : f.value, f.value == null ? "fail" : ""), q);
+  }));
+  const memo = $("memo");
+  memo.replaceChildren();
+  for (const s of d.memo.kept) { const p = document.createElement("p"); p.textContent = s; memo.append(p); }
+  for (const s of d.memo.dropped) {
+    const p = document.createElement("div");
+    p.className = "warn";
+    p.textContent = "Dropped (not backed by the checked facts): " + s;
+    memo.append(p);
+  }
+  if (!d.memo.kept.length && !d.memo.dropped.length) memo.textContent = "No memo.";
+}
+
+async function decide(approve) {
+  if (!selected) return;
+  const res = await fetch("/api/applications/" + encodeURIComponent(selected) + "/decision", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ approve, note: $("note").value }),
+  });
+  if (res.ok) {
+    $("result").textContent = approve ? "Approved." : "Declined.";
+    $("note").value = "";
+  } else {
+    let detail = res.statusText;
+    try { detail = (await res.json()).detail; } catch (e) {}
+    $("result").textContent = "Could not record the decision: " + detail;
+  }
+  loadQueue();
+}
+
+$("approve").addEventListener("click", () => decide(true));
+$("decline").addEventListener("click", () => decide(false));
+$("refresh").addEventListener("click", loadQueue);
+loadQueue();
+setInterval(loadQueue, 5000);
+</script>
+</body>
+</html>
