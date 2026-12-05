@@ -210,3 +210,43 @@ def test_check_rows():
     rows = check_rows(run())
     assert [r["rule"] for r in rows][0] == "documents_complete"
     assert set(rows[0]) == {"rule", "passed", "value"}
+
+
+def test_employer_partial_token_does_not_match():
+    # declared "JAYA" is not the payslip employer
+    r = run(app(employer="JAYA"))
+    assert not check(r, "employer_match").passed
+    # "SINAR JAYA" must not match inside "SINAR JAYAKARTA"
+    r = run(app(employer="SINAR JAYA"), slips(employer="SINAR JAYA"),
+            stmt(employer="SINAR JAYAKARTA"))
+    assert not check(r, "employer_match").passed
+    assert r.route == "analyst"
+
+
+def test_employer_token_sequence_matches_inside_description():
+    credits = tuple(Line(date(2026, m, 25), 7_500_000, "GAJI PT SINAR JAYA ABADI OKT 2026")
+                    for m in (8, 9, 10))
+    r = run(s=Statement(date(2026, 8, 1), date(2026, 10, 31), credits, ()))
+    assert check(r, "employer_match").passed
+    assert r.route == "auto_approve"
+
+
+def test_non_positive_amounts_go_to_analyst():
+    neg = [Line(date(2026, 10, 5), -2_100_000, "ANGSURAN KREDIT MOTOR")]
+    r = run(s=stmt(debits=neg))
+    assert r.route == "analyst"
+    assert r.existing_installments == 0
+    assert r.extraction_failed == ("statement:1:installment_debits[0]",)
+
+    p = slips()
+    p[0] = Payslip(p[0].period, EMPLOYER, HIRE, 0)
+    r = run(p=p)
+    assert r.route == "analyst"
+    assert "payslip:1:net_pay" in r.extraction_failed
+    assert r.verified_income is None and r.dsr_bp is None
+
+    zero = Statement(date(2026, 8, 1), date(2026, 10, 31),
+                     (Line(date(2026, 10, 25), 0, f"GAJI {EMPLOYER}"),), ())
+    r = run(s=zero)
+    assert r.route == "analyst"
+    assert "statement:1:salary_credits[0]" in r.extraction_failed

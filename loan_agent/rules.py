@@ -109,6 +109,11 @@ def normalize_employer(name: str) -> str:
     return " ".join(tokens)
 
 
+def _contains_tokens(tokens: list[str], want: list[str]) -> bool:
+    n = len(want)
+    return n > 0 and any(tokens[i : i + n] == want for i in range(len(tokens) - n + 1))
+
+
 def _month_index(d: date) -> int:
     return d.year * 12 + d.month - 1
 
@@ -153,6 +158,27 @@ def run_checks(
     ):
         failed.append("statement:1:period")
 
+    # Non-positive amounts are invalid extracted values: exclude and flag, never trust.
+    nets: list[int | None] = []
+    for i, p in enumerate(payslips, 1):
+        if p.net_pay is not None and p.net_pay <= 0:
+            failed.append(f"payslip:{i}:net_pay")
+            nets.append(None)
+        else:
+            nets.append(p.net_pay)
+    credits: tuple[Line, ...] = ()
+    debits: tuple[Line, ...] = ()
+    if statement is not None:
+        for i, c in enumerate(statement.salary_credits):
+            if c.amount <= 0:
+                failed.append(f"statement:1:salary_credits[{i}]")
+        for i, d in enumerate(statement.installment_debits):
+            if d.amount <= 0:
+                failed.append(f"statement:1:installment_debits[{i}]")
+        credits = tuple(c for c in statement.salary_credits if c.amount > 0)
+        debits = tuple(d for d in statement.installment_debits if d.amount > 0)
+    failed = list(dict.fromkeys(failed))
+
     periods_ok = bool(payslips) and all(p.period is not None for p in payslips)
     idxs = sorted(_month_index(p.period) for p in payslips if p.period) if periods_ok else []
 
@@ -194,12 +220,12 @@ def run_checks(
     }
 
     # Employer
-    credits = statement.salary_credits if statement else ()
     declared = normalize_employer(app.employer_declared)
     slip_emps = [normalize_employer(p.employer) for p in payslips if p.employer is not None]
     if declared and payslips and len(slip_emps) == len(payslips) and credits:
+        want = declared.split()
         emp_ok = all(e == declared for e in slip_emps) and all(
-            declared in _clean(c.description) for c in credits
+            _contains_tokens(_clean(c.description).split(), want) for c in credits
         )
         checks["employer_match"] = Check("employer_match", emp_ok, declared)
     else:
@@ -209,7 +235,6 @@ def run_checks(
     verified: int | None = None
     income_ok = False
     income_value = "n/a"
-    nets = [p.net_pay for p in payslips]
     if periods_ok and len(payslips) == 3 and all(n is not None for n in nets):
         months = set(idxs)
         credit_sum = sum(c.amount for c in credits if _month_index(c.on) in months)
@@ -237,7 +262,7 @@ def run_checks(
         end = statement.period_end
         detected = sum(
             d.amount
-            for d in statement.installment_debits
+            for d in debits
             if (d.on.year, d.on.month) == (end.year, end.month)
             and any(w in d.description.upper() for w in INSTALLMENT_WORDS)
         )
