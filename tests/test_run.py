@@ -115,7 +115,7 @@ def test_judge_memo_rejects_unusable_answers():
     with pytest.raises(JudgeError):
         judge_memo(FakeAnthropic(stopped), {}, [])
     with pytest.raises(JudgeError):
-        judge_memo(FakeAnthropic(say("not json")), {}, [])
+        judge_memo(FakeAnthropic(say("not json"), say("not json")), {}, [])
 
 
 def test_judge_cases_are_balanced_and_use_real_facts():
@@ -136,3 +136,93 @@ def test_check_judge_passes_only_when_every_memo_is_labelled_right():
     wrong = list(right)
     wrong[0] = answer(False, False)
     assert not check_judge(FakeAnthropic(*wrong))
+
+
+# --- fix round 1 ---------------------------------------------------------------------------------
+
+
+def test_fake_run_never_writes_the_default_latest_json(tmp_path, monkeypatch):
+    monkeypatch.setattr(evals_run, "HERE", tmp_path)  # stands in for the repo's evals/ folder
+    main(["--fake", "--reps", "3", "--name", "d"])
+    assert not (tmp_path / "results" / "latest.json").exists()
+    assert (tmp_path / "runs" / "d.md").exists()
+
+
+def test_records_and_latest_carry_the_mode(full):
+    out, report = full
+    assert report["mode"] == "fake"
+    assert json.loads((out / "results" / "latest.json").read_text())["mode"] == "fake"
+    log = out / report["log"]
+    assert {json.loads(line)["mode"] for line in log.read_text().splitlines()} == {"fake"}
+
+
+def test_export_refuses_a_fake_log_without_explicit_out(full, tmp_path):
+    out, _ = full
+    with pytest.raises(SystemExit, match="fake"):
+        evals_run.export_recordings(out, tmp_path / "r.json", explicit_root=False)
+    assert not (tmp_path / "r.json").exists()
+
+
+def test_a_grading_crash_becomes_an_error_run(tmp_path, monkeypatch):
+    def boom(*args):
+        raise KeyError("failed")
+
+    monkeypatch.setattr(evals_run, "grade", boom)
+    report = main(["--fake", "--reps", "1", "--cases", "clean_small-1", "--name", "g", "--out", str(tmp_path)])
+    assert report["errors"] == 1
+    run = report["runs"][0]
+    assert run["status"] == "error" and "KeyError" in run["error"] and not run["passed"]
+    assert (tmp_path / "runs" / "g.md").exists()
+
+
+def _log(tmp_path, runs):
+    log = tmp_path / "results" / "runs" / "x.jsonl"
+    log.parent.mkdir(parents=True)
+    log.write_text("".join(json.dumps(r) + "\n" for r in runs))
+    (tmp_path / "results" / "latest.json").write_text(json.dumps({"log": "results/runs/x.jsonl"}))
+
+
+def _entry(tag):
+    return {"kind": "payslip", "fields": {"tag": tag}, "usage": {}}
+
+
+def test_export_prefers_passed_runs(tmp_path):
+    def run(passed, status, tag, extra=()):
+        recordings = {"extract": {"k": _entry(tag), **{e: _entry(tag) for e in extra}}, "memo": {}}
+        return {"mode": "live", "status": status, "passed": passed, "recordings": recordings}
+
+    _log(tmp_path, [
+        run(False, "scored", "bad", extra=("only-failed",)),
+        run(False, "error", "error-run", extra=("only-error",)),
+        run(True, "scored", "good"),
+    ])
+    dest = tmp_path / "rec.json"
+    evals_run.export_recordings(tmp_path, dest, explicit_root=False)
+    extract = json.loads(dest.read_text())["extract"]
+    assert extract["k"]["fields"]["tag"] == "good"
+    assert extract["only-failed"]["fields"]["tag"] == "bad"
+    assert "only-error" not in extract
+
+
+def test_export_only_makes_no_model_calls(full, tmp_path, monkeypatch):
+    out, _ = full
+    def forbidden(*args, **kwargs):
+        raise AssertionError("a model was used")
+
+    monkeypatch.setattr(evals_run, "default_model", forbidden)
+    monkeypatch.setattr(evals_run, "run_case", forbidden)
+    monkeypatch.setattr(evals_run.synth, "make_cases", forbidden)
+    (out / "recordings.json").unlink()
+    assert main(["--export-recordings", "--out", str(out)]) == {}
+    assert json.loads((out / "recordings.json").read_text())["extract"]
+
+
+def test_judge_retries_once_on_invalid_output():
+    client = FakeAnthropic(say("not json"), answer(True, True))
+    verdict = judge_memo(client, {}, ["s"])
+    assert verdict.faithful and len(client.calls) == 2
+    assert verdict.usage["cost_usd"] == 0.02
+    client = FakeAnthropic(say("not json"), say('{"reason": "r"}'), answer(True, True))
+    with pytest.raises(JudgeError):
+        judge_memo(client, {}, ["s"])
+    assert len(client.calls) == 2

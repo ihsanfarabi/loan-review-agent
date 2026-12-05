@@ -42,19 +42,27 @@ class Verdict:
 
 
 def judge_memo(client, facts: dict, sentences: list[str]) -> Verdict:
+    """Ask the grading model; one retry if its answer is not valid, then raise JudgeError."""
     material = {"facts": facts, "memo": sentences}
-    response = client.messages.create(
-        model=JUDGE_MODEL,
-        max_tokens=16000,
-        output_config={"format": {"type": "json_schema", "schema": SCHEMA}},
-        system=INSTRUCTIONS,
-        messages=[{"role": "user", "content": json.dumps(material, indent=1)}],
-    )
-    if response.stop_reason != "end_turn":
-        raise JudgeError(f"The grading model stopped early ({response.stop_reason}).")
-    try:
-        answer = json.loads(next(block.text for block in response.content if block.type == "text"))
-        usage = {"cost_usd": getattr(response.usage, "cost", None) or 0.0}
-        return Verdict(answer["faithful"], answer["covers_failed_checks"], answer["reason"], usage)
-    except (StopIteration, ValueError, KeyError) as error:
-        raise JudgeError(f"The grading model gave no usable answer ({type(error).__name__}).") from error
+    cost = 0.0
+    problem = "no answer"
+    for _ in range(2):
+        response = client.messages.create(
+            model=JUDGE_MODEL,
+            max_tokens=16000,
+            output_config={"format": {"type": "json_schema", "schema": SCHEMA}},
+            system=INSTRUCTIONS,
+            messages=[{"role": "user", "content": json.dumps(material, indent=1)}],
+        )
+        cost += getattr(response.usage, "cost", None) or 0.0
+        if response.stop_reason != "end_turn":
+            raise JudgeError(f"The grading model stopped early ({response.stop_reason}).")
+        try:
+            answer = json.loads(next(block.text for block in response.content if block.type == "text"))
+            faithful, covers, reason = answer["faithful"], answer["covers_failed_checks"], answer["reason"]
+            if not (isinstance(faithful, bool) and isinstance(covers, bool) and isinstance(reason, str)):
+                raise ValueError("wrong types")
+            return Verdict(faithful, covers, reason, {"cost_usd": cost})
+        except (StopIteration, ValueError, KeyError, TypeError) as error:
+            problem = type(error).__name__
+    raise JudgeError(f"The grading model gave no usable answer after 2 tries ({problem}).")

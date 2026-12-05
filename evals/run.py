@@ -1,9 +1,9 @@
 """Run the loan cases through the real graph and write a report.
 
-uv run python -m evals.run --fake --reps 3 --name dryrun      free: a model that answers from the truth
+uv run python -m evals.run --fake --reps 3 --name dryrun --out DIR   free: a model that answers from the truth
 uv run python -m evals.run --name first                       live: uses default_model(), may cost money
 uv run python -m evals.run --cases clean_small-1,month_gap-1 --reps 1 --fake
-uv run python -m evals.run --export-recordings                 rebuild loan_agent/recordings.json from the latest complete run
+uv run python -m evals.run --export-recordings                 no model calls: rebuild loan_agent/recordings.json from the latest complete run
 
 --out DIR puts every output under DIR instead of evals/ (results/, runs/ and recordings.json).
 """
@@ -62,29 +62,32 @@ def run_case(truth: synth.Truth, rep: int, make_model, judge_client=None) -> dic
             except Exception as exception:
                 error = f"{type(exception).__name__}: {exception}"
             seconds = round(time.monotonic() - started, 3)
-            status = conn.execute("select status from applications where id = ?", (app_id,)).fetchone()[0]
-            if error is None and status == "error":
-                row = conn.execute(
-                    "select payload_json from events where application_id = ? and kind = 'error' order by id desc",
-                    (app_id,),
+            g, route, verdict = Grade(truth.case_id), None, None
+            try:
+                status = conn.execute("select status from applications where id = ?", (app_id,)).fetchone()[0]
+                if error is None and status == "error":
+                    row = conn.execute(
+                        "select payload_json from events where application_id = ? and kind = 'error'"
+                        " order by id desc",
+                        (app_id,),
+                    ).fetchone()
+                    error = json.loads(row[0])["message"] if row else "the application ended in error"
+                g = grade(truth, conn, app_id)
+                route_row = conn.execute(
+                    "select result_json from checks where application_id = ?", (app_id,)
                 ).fetchone()
-                error = json.loads(row[0])["message"] if row else "the application ended in error"
-            g = grade(truth, conn, app_id)
-            g.seconds = seconds
-            route_row = conn.execute("select result_json from checks where application_id = ?", (app_id,)).fetchone()
-            route = json.loads(route_row[0])["route"] if route_row else None
-            verdict = None
-            found = memo_of(conn, app_id) if judge_client is not None and error is None else None
-            if found is not None and found[1]:
-                try:
+                route = json.loads(route_row[0])["route"] if route_row else None
+                found = memo_of(conn, app_id) if judge_client is not None and error is None else None
+                if found is not None and found[1]:
                     verdict = judge_memo(judge_client, *found)
                     g.cost_usd += verdict.usage.get("cost_usd", 0.0)
                     if not verdict.faithful:
                         g.failures.append(f"memo is not faithful: {verdict.reason}")
                     if not verdict.covers_failed_checks:
                         g.failures.append(f"memo misses a failed check: {verdict.reason}")
-                except Exception as exception:
-                    error = f"Grading failed. {type(exception).__name__}: {exception}"
+            except Exception as exception:  # a bad row or a failed judge must not stop the whole run
+                error = error or f"Grading failed. {type(exception).__name__}: {exception}"
+            g.seconds = seconds
             if error:
                 g.failures.append(error)
         finally:
@@ -172,20 +175,28 @@ def table(m: dict, judge_note: str) -> list[str]:
     ]
 
 
-def export_recordings(root: Path, dest: Path) -> int:
-    """Write the raw model answers of the latest complete run in the layout RecordedModel reads."""
+def export_recordings(root: Path, dest: Path, explicit_root: bool) -> int:
+    """Write the raw model answers of the latest complete run in the layout RecordedModel reads.
+
+    Answers from passed runs win; any other non-error run fills only keys no passed run has.
+    A fake log is refused unless the output root was given explicitly with --out.
+    """
     latest = root / "results" / "latest.json"
     if not latest.exists():
         raise SystemExit(f"No complete run to export: {latest} does not exist.")
     log = root / json.loads(latest.read_text())["log"]
+    runs = [json.loads(line) for line in log.read_text().splitlines()]
+    if any(r.get("mode") != "live" for r in runs) and not explicit_root:
+        raise SystemExit("The latest run used the fake model. Its answers must not become the real recordings.")
     extract: dict[str, dict] = {}
     memo: dict[str, dict] = {}
-    for line in log.read_text().splitlines():
-        recorded = json.loads(line)["recordings"]
-        for key, entry in recorded["extract"].items():
-            extract.setdefault(key, entry)
-        for key, entry in recorded["memo"].items():
-            memo.setdefault(key, entry)
+    usable = [r for r in runs if r["status"] == "scored"]
+    for group in ([r for r in usable if r["passed"]], usable):
+        for run in group:
+            for key, entry in run["recordings"]["extract"].items():
+                extract.setdefault(key, entry)
+            for key, entry in run["recordings"]["memo"].items():
+                memo.setdefault(key, entry)
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(json.dumps({"extract": extract, "memo": memo}, indent=1))
     return len(extract) + len(memo)
@@ -193,7 +204,7 @@ def export_recordings(root: Path, dest: Path) -> int:
 
 def main(argv: list[str] | None = None) -> dict:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--reps", type=int, default=3)
+    parser.add_argument("--reps", type=int)
     parser.add_argument("--cases", help="comma-separated case ids")
     parser.add_argument("--fake", action="store_true", help="a model that answers from the truth; no API calls")
     parser.add_argument("--name", help="report name; runs/NAME.md is never overwritten")
@@ -203,8 +214,12 @@ def main(argv: list[str] | None = None) -> dict:
 
     root = args.out or HERE
     recordings = root / "recordings.json" if args.out else RECORDINGS
-    if args.export_recordings and args.fake and not args.out:
-        parser.error("--export-recordings with --fake needs --out, so fake answers never replace the real recordings")
+    if args.export_recordings and not (args.reps or args.cases or args.fake or args.name):
+        # No run flags: export from the latest complete run. No model is built or called.
+        print(f"Exported {export_recordings(root, recordings, bool(args.out))} recordings to {recordings}.")
+        return {}
+    args.reps = args.reps or 3
+    kind = "fake" if args.fake else "live"
     truths = synth.make_cases()
     ids = args.cases.split(",") if args.cases else None
     if ids:
@@ -241,6 +256,7 @@ def main(argv: list[str] | None = None) -> dict:
     runs = []
     with open(log_path, "w") as log, ThreadPoolExecutor(max_workers=workers) as pool:
         for run in pool.map(lambda job: run_case(job[0], job[1], make_model, client), jobs):
+            run["mode"] = kind
             runs.append(run)
             log.write(json.dumps(run) + "\n")  # saved right away, so stopping early keeps paid results
             log.flush()
@@ -251,7 +267,8 @@ def main(argv: list[str] | None = None) -> dict:
     report = {
         "created_at": started.isoformat(),
         "name": name,
-        "mode": mode,
+        "mode": kind,
+        "model": mode,
         "judge_model": JUDGE_MODEL,
         "reps": args.reps,
         "cases": [t.case_id for t in truths],
@@ -273,13 +290,15 @@ def main(argv: list[str] | None = None) -> dict:
     print("\n" + "\n".join(rows))
     print(f"\nErrors: {report['errors']}. Every application is in {log_path}")
 
-    if is_complete(ids, args.reps, report):
+    if args.fake and not args.out:
+        print("results/latest.json was not changed: a fake run only writes it under an explicit --out.")
+    elif is_complete(ids, args.reps, report):
         (root / "results" / "latest.json").write_text(json.dumps(report, indent=1))
         print("Wrote results/latest.json.")
     else:
         print("results/latest.json was not changed, because this was not a complete run.")
     if args.export_recordings:
-        print(f"Exported {export_recordings(root, recordings)} recordings to {recordings}.")
+        print(f"Exported {export_recordings(root, recordings, bool(args.out))} recordings to {recordings}.")
     return report
 
 
