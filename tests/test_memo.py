@@ -51,7 +51,7 @@ def test_policy_limit_kept(facts_b):
     assert not supported("Income is below 3x the loan.", facts_b)
 
 
-@pytest.mark.parametrize("text", ["Rp2,100,000", "Rp2.100.000", "Rp 2.100.000", "2.100.000", "2100000"])
+@pytest.mark.parametrize("text", ["Rp2,100,000", "Rp2.100.000", "Rp 2.100.000"])
 def test_money_separators(facts_b, text):
     assert supported(f"Installment of {text} found.", facts_b)
 
@@ -119,6 +119,21 @@ def test_fake_model_memo_is_fully_supported(facts_b):
         "DSR is 41 percent.",
         "The applicant has 17 days left.",
         "Rp24 was seen.",
+        "Income is Rp2.100 juta.",
+        "Income is 2,100,000 million.",
+        "Income is -Rp2.100.000.",
+        "Income is Rp-2.100.000.",
+        "Income is \u221224 months.",
+        "Income is 12 jutaan.",
+        "Income is 12k.",
+        "Income is 12 K monthly",
+        "Income 12 M",
+        "Income 12 bn",
+        "Income 12 m",
+        "Debt 3 triliun",
+        "Loan 24 mil",
+        "Income is Rp 2,1 mio.",
+        "Installment of 2.100.000 found.",
         "Debit on 2026-10-3.",
     ],
 )
@@ -158,3 +173,15 @@ def test_extraction_failed_name_is_not_a_stray_digit(facts_b):
     facts = {**facts_b, "extraction_failed": ["payslip:1:period"]}
     assert supported("Field payslip:1:period could not be verified.", facts)
     assert not supported("Field payslip:2:period could not be verified.", facts)
+
+
+def test_count_noun_positives(facts_b):
+    assert supported(f"The tenor is {facts_b['tenor']} months.", facts_b)
+    assert supported("At least 12 months of tenure.", facts_b)
+    assert supported("There are 3 payslips.", facts_b)
+    assert supported("Income is over 10x the installment.", facts_b)
+
+
+def test_scale_with_plain_decimal_kept(facts_b):
+    assert supported("Installment of 2.1 million.", facts_b)
+    assert supported("Installment of Rp2,1 juta.", facts_b)

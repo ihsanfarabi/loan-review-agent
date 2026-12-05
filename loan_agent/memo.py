@@ -34,6 +34,10 @@ _MONEY = re.compile(
     re.IGNORECASE,
 )
 
+# A bare integer is only a count of these (with a known value); "12k" or "12 jutaan" never is.
+COUNT_NOUNS = ("month", "months", "bulan", "payslip", "payslips", "slip", "year", "years", "tahun")
+_COUNT_NOUN = re.compile(rf"\s*(?:{_BY_LENGTH(COUNT_NOUNS)})\b", re.IGNORECASE)
+
 type Day = tuple[int, int, int | None]
 
 
@@ -77,6 +81,10 @@ def _date_key(m: re.Match) -> Day:
 
 
 def _money_ok(m: re.Match, money: set[int], ints: set[int]) -> bool:
+    if m.start() and m.string[m.start() - 1] in "-\u2212":
+        return False  # A negative amount is never one we state.
+    if m["unit"] and (not m["int"].isdigit() or (m["frac"] and len(m["frac"]) > 3)):
+        return False  # With a scale word the number is digits plus one decimal separator, never grouped.
     whole = Decimal(re.sub(r"[.,]", "", m["int"]))
     frac = Decimal("0." + m["frac"][1:]) if m["frac"] else Decimal(0)
     unit = m["unit"]
@@ -88,7 +96,7 @@ def _money_ok(m: re.Match, money: set[int], ints: set[int]) -> bool:
         value = whole
     if unit or m["rp"]:
         return value == value.to_integral_value() and int(value) in money
-    return int(value) in ints
+    return bool(_COUNT_NOUN.match(m.string, m.end())) and int(value) in ints
 
 
 def supported(sentence: str, facts: dict) -> bool:
