@@ -1,0 +1,105 @@
+import json
+
+import pytest
+
+from loan_agent import rules, synth
+from loan_agent.memo import filter_memo, memo_facts, supported
+from loan_agent.model import Memo
+
+
+@pytest.fixture(scope="module")
+def facts_b():
+    case = next(c for c in synth.make_cases() if c.case_id == "hidden_installment-1")
+    app, payslips, statement, unreadable = synth.truth_inputs(case)
+    result = rules.run_checks(app, payslips, statement, unreadable, [])
+    return memo_facts(app, result, payslips, statement)
+
+
+def test_example_b_facts(facts_b):
+    assert facts_b["dsr_percent"] == "39.97%"
+    assert facts_b["existing_installments"] == 2_100_000
+    assert facts_b["failed_checks"] == ["dsr"]
+    assert [x["amount"] for x in facts_b["installment_lines"]] == [2_100_000] * 3
+
+
+def test_example_b_sentences(facts_b):
+    assert supported("Statement shows an undisclosed installment of Rp2,100,000.", facts_b)
+    assert supported("DSR is 39.97%.", facts_b)
+    assert not supported("DSR is 41%.", facts_b)
+    assert not supported("Monthly income is Rp9.500.000.", facts_b)
+
+
+def test_sentence_without_numbers_kept(facts_b):
+    assert supported("The applicant should be reviewed by an analyst.", facts_b)
+
+
+def test_date_not_in_facts_dropped(facts_b):
+    assert not supported("The installment was paid on 2020-01-15.", facts_b)
+
+
+def test_date_in_facts_kept(facts_b):
+    day = facts_b["installment_lines"][0]["date"]
+    assert supported(f"A debit was made on {day}.", facts_b)
+    other = day[:-2] + ("01" if not day.endswith("01") else "02")
+    assert not supported(f"A debit was made on {other}.", facts_b)
+
+
+def test_policy_limit_kept(facts_b):
+    assert supported("DSR of 39.97% exceeds the 35% limit.", facts_b)
+    assert supported("The limit is 5% and Rp10.000.000 and 10x income.", facts_b)
+    assert not supported("DSR exceeds the 40% limit.", facts_b)
+    assert not supported("Income is below 3x the loan.", facts_b)
+
+
+@pytest.mark.parametrize("text", ["Rp2,100,000", "Rp2.100.000", "Rp 2.100.000", "2.100.000", "2100000"])
+def test_money_separators(facts_b, text):
+    assert supported(f"Installment of {text} found.", facts_b)
+
+
+def test_percent_compares_as_decimal(facts_b):
+    assert supported("DSR is 39.970%.", facts_b)
+
+
+def test_month_date_kept_when_payslip_month(facts_b):
+    year, month = facts_b["months"][0].split("-")
+    name = ["January", "February", "March", "April", "May", "June", "July", "August", "September",
+            "October", "November", "December"][int(month) - 1]
+    assert supported(f"The payslip for {facts_b['months'][0]} is recent.", facts_b)
+    assert supported(f"The payslip for {name} {year} is recent.", facts_b)
+    assert not supported("The payslip for March 2019 is recent.", facts_b)
+    assert not supported(f"A payment on {year}-{month}-31 was seen.", facts_b)
+
+
+def test_indonesian_and_slash_dates(facts_b):
+    day = facts_b["installment_lines"][0]["date"]
+    y, m, d = day.split("-")
+    assert supported(f"Debit on {d}/{m}/{y}.", facts_b)
+    assert not supported("Debit on 31/12/2019.", facts_b)
+    assert not supported("Debit pada Desember 2019.", facts_b)
+
+
+def test_facts_are_json_serializable(facts_b):
+    assert json.loads(json.dumps(facts_b)) == facts_b
+
+
+def test_missing_statement():
+    app = rules.Application(8_000_000, 12, "PT A", 0, synth.APPLIED_ON)
+    result = rules.run_checks(app, [], None, [], [])
+    facts = memo_facts(app, result, [], None)
+    assert facts["installment_lines"] == [] and facts["months"] == [] and facts["employers"] == []
+    json.dumps(facts)
+
+
+def test_filter_memo_keeps_order(facts_b):
+    memo = Memo(sentences=["DSR is 39.97%.", "DSR is 41%.", "No numbers here.", "Income is Rp9.500.000."])
+    kept, dropped = filter_memo(memo, facts_b)
+    assert kept == ["DSR is 39.97%.", "No numbers here."]
+    assert dropped == ["DSR is 41%.", "Income is Rp9.500.000."]
+
+
+def test_fake_model_memo_is_fully_supported(facts_b):
+    from tests.fakes import FakeModel
+
+    memo, _ = FakeModel({}).write_memo(facts_b)
+    assert filter_memo(memo, facts_b) == (memo.sentences, [])
+    assert "39.97%" in memo.sentences[1] and "dsr" in memo.sentences[2]

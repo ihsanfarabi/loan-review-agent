@@ -133,8 +133,10 @@ class FakeModel:
 
     def write_memo(self, facts):
         self.calls += 1
-        failed = facts.get("failed") or []
-        sentences = [f"The requested amount is Rp{facts.get('amount', 0):,}.".replace(",", ".")]
+        sentences = [f"The requested amount is Rp{facts['amount']:,}.".replace(",", ".")]
+        if facts.get("dsr_percent"):
+            sentences.append(f"The debt service ratio is {facts['dsr_percent']}.")
+        failed = facts.get("failed_checks") or []
         sentences.append(f"Failed checks: {', '.join(failed)}." if failed else "All checks passed.")
         return Memo(sentences=sentences), dict(USAGE)
 

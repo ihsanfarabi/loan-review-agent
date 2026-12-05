@@ -241,7 +241,7 @@ def test_fake_model_wrong_value_is_caught_by_quotes(dataset):
     stmt, _ = fake.extract("statement", docs["statement:1"])
     _, failed = verify_quotes(stmt, docs["statement:1"])
     assert "salary_credits[0]" in failed
-    memo, _ = fake.write_memo({"amount": 8_000_000, "failed": ["dsr"]})
+    memo, _ = fake.write_memo({"amount": 8_000_000, "failed_checks": ["dsr"]})
     assert "dsr" in " ".join(memo.sentences)
 
 
