@@ -20,6 +20,10 @@ dependencies = [
 pythonpath = ["."]
 testpaths = ["tests"]
 markers = ["slow: slow or paid tests"]
+filterwarnings = [
+    # langsmith (pytest plugin pulled in by langgraph) calls a function removed in Python 3.16.
+    "ignore:.asyncio.iscoroutinefunction. is deprecated:DeprecationWarning:langsmith",
+]
 
 [dependency-groups]
 dev = [
