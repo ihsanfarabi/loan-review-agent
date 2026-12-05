@@ -16,17 +16,22 @@ class DocText:
     sha256: str
 
 
-def _doc(text: str, readable: bool) -> DocText:
+_EMPTY = DocText("", False, hashlib.sha256(b"").hexdigest())
+
+
+def _extract(path: Path) -> DocText:
+    reader = PdfReader(str(path))
+    if reader.is_encrypted:
+        return _EMPTY
+    text = "\n".join(page.extract_text() or "" for page in reader.pages)
+    # Malformed font maps can yield lone surrogates; make the text safe to encode and store.
+    text = text.encode("utf-8", "replace").decode("utf-8")
     normalized = " ".join(text.split())
-    return DocText(text, readable, hashlib.sha256(normalized.encode()).hexdigest())
+    return DocText(text, len(normalized) >= MIN_TEXT_CHARS, hashlib.sha256(normalized.encode()).hexdigest())
 
 
 def read_pdf(path: Path) -> DocText:
     try:
-        reader = PdfReader(str(path))
-        if reader.is_encrypted:
-            return _doc("", False)
-        text = "\n".join(page.extract_text() or "" for page in reader.pages)
+        return _extract(path)
     except Exception:
-        return _doc("", False)
-    return _doc(text, len(" ".join(text.split())) >= MIN_TEXT_CHARS)
+        return _EMPTY

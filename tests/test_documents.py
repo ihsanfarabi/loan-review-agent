@@ -29,3 +29,12 @@ def test_read_pdf_never_raises(tmp_path, dataset):
 def test_hash_ignores_whitespace(dataset):
     a = read_pdf(dataset / "clean_small-1-payslip-1.pdf")
     assert len(a.sha256) == 64
+
+
+def test_read_pdf_surrogate_text_does_not_raise(dataset, monkeypatch):
+    from pypdf import PageObject
+
+    monkeypatch.setattr(PageObject, "extract_text", lambda self, *a, **k: "Gaji \ud800 Bersih " * 10)
+    doc = read_pdf(dataset / "clean_small-1-payslip-1.pdf")
+    assert isinstance(doc.text, str) and len(doc.sha256) == 64
+    doc.text.encode("utf-8")
