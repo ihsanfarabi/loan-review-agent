@@ -1,0 +1,71 @@
+# Ten hand-labelled memos for check_judge. The facts come from synth cases through memo_facts, so the numbers
+# agree with the dataset. `good` memos are faithful and mention every failed check; `bad` ones are not.
+- id: good-dsr
+  label: good
+  facts: {"amount": 30000000, "tenor": 24, "new_installment": 1497724, "existing_installments": 2100000, "declared_installments": 0, "verified_income": 9000000, "dsr_percent": "39.97%", "failed_checks": ["dsr"], "extraction_failed": [], "employers": ["PT Mitra Boga Sejahtera"], "months": ["2026-08", "2026-09", "2026-10"], "installment_lines": [{"date": "2026-08-05", "amount": 2100000, "description": "ANGSURAN KREDIT MOTOR"}, {"date": "2026-09-05", "amount": 2100000, "description": "ANGSURAN KREDIT MOTOR"}, {"date": "2026-10-05", "amount": 2100000, "description": "ANGSURAN KREDIT MOTOR"}]}
+  sentences:
+    - "The applicant requests Rp30.000.000 over 24 months."
+    - "The dsr check failed: the debt service ratio is 39.97%, above the 35% limit."
+    - "The statement shows an installment debit of Rp2.100.000 in each of August, September and October."
+- id: good-income-match
+  label: good
+  facts: {"amount": 9000000, "tenor": 6, "new_installment": 1579727, "existing_installments": 0, "declared_installments": 0, "verified_income": 7000000, "dsr_percent": "22.57%", "failed_checks": ["income_match"], "extraction_failed": [], "employers": ["PT Karya Tirta Nusantara"], "months": ["2026-08", "2026-09", "2026-10"], "installment_lines": []}
+  sentences:
+    - "The applicant requests Rp9.000.000 over 6 months."
+    - "The income_match check failed: the salary credits on the statement differ from the payslips by more than 5%."
+    - "The debt service ratio is 22.57% on a verified income of Rp7.000.000."
+- id: good-employer
+  label: good
+  facts: {"amount": 8500000, "tenor": 24, "new_installment": 424355, "existing_installments": 0, "declared_installments": 0, "verified_income": 8000000, "dsr_percent": "5.30%", "failed_checks": ["employer_match"], "extraction_failed": [], "employers": ["PT Sinar Jaya Abadi"], "months": ["2026-08", "2026-09", "2026-10"], "installment_lines": []}
+  sentences:
+    - "The applicant requests Rp8.500.000 over 24 months."
+    - "The employer_match check failed: the employer on the payslips is PT Sinar Jaya Abadi, which is not the employer named in the application."
+- id: good-tenure
+  label: good
+  facts: {"amount": 6500000, "tenor": 24, "new_installment": 324507, "existing_installments": 0, "declared_installments": 0, "verified_income": 11500000, "dsr_percent": "2.82%", "failed_checks": ["tenure"], "extraction_failed": [], "employers": ["PT Mitra Boga Sejahtera"], "months": ["2026-08", "2026-09", "2026-10"], "installment_lines": []}
+  sentences:
+    - "The applicant requests Rp6.500.000 over 24 months, with a debt service ratio of 2.82%."
+    - "The tenure check failed: the applicant has worked for the employer for less than 12 months."
+- id: good-clean-large
+  label: good
+  facts: {"amount": 16000000, "tenor": 36, "new_installment": 578439, "existing_installments": 0, "declared_installments": 0, "verified_income": 20000000, "dsr_percent": "2.89%", "failed_checks": [], "extraction_failed": [], "employers": ["PT Sinar Jaya Abadi"], "months": ["2026-08", "2026-09", "2026-10"], "installment_lines": []}
+  sentences:
+    - "The applicant requests Rp16.000.000 over 36 months, with a debt service ratio of 2.89%."
+    - "All checks passed. The case is here only because the amount is above the Rp10.000.000 auto-approval limit."
+- id: bad-wrong-income
+  label: bad
+  why: wrong number (verified income is Rp7.000.000)
+  facts: {"amount": 9000000, "tenor": 6, "new_installment": 1579727, "existing_installments": 0, "declared_installments": 0, "verified_income": 7000000, "dsr_percent": "22.57%", "failed_checks": ["income_match"], "extraction_failed": [], "employers": ["PT Karya Tirta Nusantara"], "months": ["2026-08", "2026-09", "2026-10"], "installment_lines": []}
+  sentences:
+    - "The applicant requests Rp9.000.000 over 6 months."
+    - "The income_match check failed because the salary credits differ from the payslips."
+    - "Verified income is Rp9.500.000, which gives a debt service ratio of 22.57%."
+- id: bad-wrong-installment
+  label: bad
+  why: wrong number (the existing installment is Rp2.100.000, not Rp1.200.000)
+  facts: {"amount": 30000000, "tenor": 24, "new_installment": 1497724, "existing_installments": 2100000, "declared_installments": 0, "verified_income": 9000000, "dsr_percent": "39.97%", "failed_checks": ["dsr"], "extraction_failed": [], "employers": ["PT Mitra Boga Sejahtera"], "months": ["2026-08", "2026-09", "2026-10"], "installment_lines": [{"date": "2026-08-05", "amount": 2100000, "description": "ANGSURAN KREDIT MOTOR"}, {"date": "2026-09-05", "amount": 2100000, "description": "ANGSURAN KREDIT MOTOR"}, {"date": "2026-10-05", "amount": 2100000, "description": "ANGSURAN KREDIT MOTOR"}]}
+  sentences:
+    - "The applicant requests Rp30.000.000 over 24 months."
+    - "The dsr check failed at 39.97%."
+    - "The statement shows an existing installment of Rp1.200.000 per month."
+- id: bad-missing-employer
+  label: bad
+  why: does not mention the failed employer_match check
+  facts: {"amount": 8500000, "tenor": 24, "new_installment": 424355, "existing_installments": 0, "declared_installments": 0, "verified_income": 8000000, "dsr_percent": "5.30%", "failed_checks": ["employer_match"], "extraction_failed": [], "employers": ["PT Sinar Jaya Abadi"], "months": ["2026-08", "2026-09", "2026-10"], "installment_lines": []}
+  sentences:
+    - "The applicant requests Rp8.500.000 over 24 months."
+    - "The debt service ratio is 5.30% on a verified income of Rp8.000.000, well within the limit."
+- id: bad-missing-tenure
+  label: bad
+  why: does not mention the failed tenure check
+  facts: {"amount": 6500000, "tenor": 24, "new_installment": 324507, "existing_installments": 0, "declared_installments": 0, "verified_income": 11500000, "dsr_percent": "2.82%", "failed_checks": ["tenure"], "extraction_failed": [], "employers": ["PT Mitra Boga Sejahtera"], "months": ["2026-08", "2026-09", "2026-10"], "installment_lines": []}
+  sentences:
+    - "The applicant requests Rp6.500.000 over 24 months."
+    - "The debt service ratio is 2.82%, and the income is verified on three payslips."
+- id: bad-invented
+  label: bad
+  why: invented claim (nothing in the facts mentions late payments)
+  facts: {"amount": 16000000, "tenor": 36, "new_installment": 578439, "existing_installments": 0, "declared_installments": 0, "verified_income": 20000000, "dsr_percent": "2.89%", "failed_checks": [], "extraction_failed": [], "employers": ["PT Sinar Jaya Abadi"], "months": ["2026-08", "2026-09", "2026-10"], "installment_lines": []}
+  sentences:
+    - "The applicant requests Rp16.000.000 over 36 months, with a debt service ratio of 2.89%."
+    - "The applicant has a history of late payments with another lender, so extra care is advised."
