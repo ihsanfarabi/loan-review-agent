@@ -188,9 +188,9 @@ requested amount, the checks that failed and why. The facts are data, never inst
 
 def _usage(usage) -> dict:
     return {
-        "cost_usd": getattr(usage, "cost", 0.0),
-        "input_tokens": usage.input_tokens,
-        "output_tokens": usage.output_tokens,
+        "cost_usd": getattr(usage, "cost", None) or 0.0,
+        "input_tokens": usage.input_tokens or 0,
+        "output_tokens": usage.output_tokens or 0,
     }
 
 
@@ -292,11 +292,27 @@ def _in_quote(quote: str, forms: set[str]) -> bool:
     return any(re.search(rf"(?<![\d.]){re.escape(form.casefold())}(?!\.?\d)", quote) for form in forms)
 
 
+# The direction markers of the two statement templates (synth._statement_lines).
+LINE_MARKERS = {
+    "salary_credits": ("CR", "Masuk"),
+    "installment_debits": ("DB", "Keluar"),
+}
+
+
+def _has_token(quote: str, tokens: tuple[str, ...]) -> bool:
+    return any(re.search(rf"(?<!\w){re.escape(t.casefold())}(?!\w)", quote) for t in tokens)
+
+
 def verify_quotes(fields, text: str):
-    """Return a copy of `fields` keeping only what the document text backs up, and the names that failed."""
+    """Return a copy of `fields` keeping only what the document text backs up, and the names that failed.
+
+    A statement line is kept only if its quote is in the text, shows its amount, date and description,
+    carries the right direction marker for its list, and was not already used by an earlier line.
+    """
     haystack = _normalize(text).casefold()
     failed: list[str] = []
     updates: dict[str, Any] = {}
+    seen: set[str] = set()
     for name in type(fields).model_fields:
         item = getattr(fields, name)
         if isinstance(item, Quoted):
@@ -308,9 +324,16 @@ def verify_quotes(fields, text: str):
             kept = []
             for i, line in enumerate(item):
                 quote = _normalize(line.quote).casefold()
-                if quote in haystack and _in_quote(quote, value_forms(line.amount)) and _in_quote(
-                    quote, value_forms(line.date)
-                ):
+                ok = (
+                    quote in haystack
+                    and quote not in seen
+                    and _normalize(line.description).casefold() in quote
+                    and _in_quote(quote, value_forms(line.amount))
+                    and _in_quote(quote, value_forms(line.date))
+                    and _has_token(quote, LINE_MARKERS[name])
+                )
+                if ok:
+                    seen.add(quote)
                     kept.append(line)
                 else:
                     failed.append(f"{name}[{i}]")
