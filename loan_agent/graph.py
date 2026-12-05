@@ -95,6 +95,7 @@ def _inputs(conn: sqlite3.Connection, app_id: str):
     """What run_checks needs, read from the stored documents and extractions.
 
     Payslips are numbered from 1 in period order; a payslip with no period goes last, ties by document id.
+    When every payslip period is verified, only the latest document per month and the newest 3 months count.
     """
     rows = conn.execute(
         "select d.id, d.kind, d.path, d.readable, e.fields_json from documents d"
@@ -123,6 +124,11 @@ def _inputs(conn: sqlite3.Connection, app_id: str):
         else:
             statement = to_statement(StatementFields.model_validate(stored["fields"]))
             statement_failed = [f for f in stored["failed"] if f.startswith(STATEMENT_FIELDS)]
+    if slips and all(s[0].period is not None for s in slips):
+        # Every period is verified, so an upload can fix a gap or a stale month: per month the latest
+        # document wins, and only the newest 3 months count. Otherwise all payslips go to the rules as they are.
+        latest = {s[0].period: s for s in slips}  # rows are in document order, so a later upload replaces
+        slips = sorted(latest.values(), key=lambda s: s[0].period)[-3:]
     slips.sort(key=lambda s: (s[0].period is None, s[0].period or date.min, s[1]))
     failed_fields = [f"payslip:{i}:{f}" for i, (_, _, names) in enumerate(slips, 1) for f in names]
     failed_fields += [f"statement:1:{f}" for f in statement_failed]

@@ -1,11 +1,13 @@
+import dataclasses
 import json
 import subprocess
 import sys
+from datetime import date
 from pathlib import Path
 
 import pytest
 
-from loan_agent import db, graph, model, review, synth
+from loan_agent import db, graph, model, review, rules, synth
 from loan_agent.documents import read_pdf
 from loan_agent.graph import FAULT_POINTS, Deps, SimulatedCrash
 from loan_agent.model import InvalidOutput, ModelUnavailable
@@ -360,4 +362,76 @@ def test_process_exit_and_resume(tmp_path, dataset):
     assert graph.resume_stalled(env.factory, env.conn) == [app_id]
     assert env.count("disbursements") == 1 and env.status(app_id) == "disbursed"
     assert fake.calls == 0 and env.finished(app_id)
+    env.close()
+
+
+def variant(truth: synth.Truth, folder: Path, months: list[date], **changes) -> tuple[synth.Truth, list]:
+    """The same applicant with other payslip months, rendered by synth into `folder`."""
+    n = len(months)
+    pay = truth.net_pays[0]
+    t = dataclasses.replace(
+        truth, months=months, net_pays=[pay] * n, gross_pays=[truth.gross_pays[0]] * n, credits=[pay] * n, **changes
+    )
+    synth.render(t, folder)
+    return t, files(folder, t)
+
+
+def merged(*fakes: FakeModel) -> FakeModel:
+    return FakeModel({text: fields for fake in fakes for text, fields in fake.by_text.items()})
+
+
+def passed(result: dict) -> dict[str, bool]:
+    return {row["rule"]: row["passed"] for row in result["checks"]}
+
+
+def test_month_gap_fixed_by_upload(tmp_path, dataset):
+    truth = CASES["month_gap-1"]  # payslips for 2026-07, 2026-09 and 2026-10
+    months = [date(2026, m, 1) for m in (7, 8, 9, 10)]
+    fixed, fixed_files = variant(truth, tmp_path / "fixed", months)
+    env = Env(tmp_path).open(merged(fake_for(truth, dataset), fake_for(fixed, tmp_path / "fixed")))
+    app_id = env.submit(truth, files(dataset, truth))
+    graph.start(env.graph, app_id)
+    assert env.status(app_id) == "awaiting_documents"
+    assert not passed(env.check(app_id))["documents_complete"]
+
+    # The applicant uploads the August payslip and a statement that shows the August salary.
+    db.add_document(env.conn, app_id, *fixed_files[1])
+    db.add_document(env.conn, app_id, *fixed_files[-1])
+    db.set_status(env.conn, app_id, "processing")
+    graph.resume_documents(env.graph, env.conn, app_id)
+
+    clean = dataclasses.replace(fixed, months=months[1:], net_pays=fixed.net_pays[1:], gross_pays=fixed.gross_pays[1:],
+                                credits=fixed.credits[1:])  # fmt: skip
+    expected = rules.run_checks(*synth.truth_inputs(clean), [])
+    result = env.check(app_id)
+    assert result["route"] == expected.route and env.status(app_id) == END_STATUS[expected.route]
+    assert passed(result)["documents_complete"] and passed(result)["income_match"]
+    assert not result["missing"] and not result["extraction_failed"]
+    env.close()
+
+
+def test_oldest_of_four_payslips_ignored(tmp_path, dataset):
+    truth = CASES["clean_small-1"]  # 2026-08 to 2026-10
+    old, old_files = variant(truth, tmp_path / "old", [date(2026, m, 1) for m in (7, 8, 9, 10)])
+    env = Env(tmp_path).open(merged(fake_for(truth, dataset), fake_for(old, tmp_path / "old")))
+    app_id = env.submit(truth, files(dataset, truth) + [old_files[0]])  # the July payslip is uploaded last
+    graph.start(env.graph, app_id)
+    result = env.check(app_id)
+    assert all(passed(result).values()) and result["route"] == "auto_approve"
+    assert env.status(app_id) == "disbursed"
+    env.close()
+
+
+def test_duplicate_month_later_document_wins(tmp_path, dataset):
+    truth = CASES["clean_small-1"]
+    wrong = dataclasses.replace(truth, net_pays=[*truth.net_pays[:2], 6_000_000])  # October net pay off by 20%
+    synth.render(wrong, tmp_path / "wrong")
+    first_october = files(tmp_path / "wrong", wrong)[2]
+    docs = files(dataset, truth)
+    env = Env(tmp_path).open(merged(fake_for(truth, dataset), fake_for(wrong, tmp_path / "wrong")))
+    app_id = env.submit(truth, [docs[0], docs[1], first_october, docs[3], docs[2]])
+    graph.start(env.graph, app_id)
+    result = env.check(app_id)
+    assert passed(result)["income_match"] and result["route"] == "auto_approve"
+    assert env.status(app_id) == "disbursed"
     env.close()
