@@ -2,7 +2,8 @@
 
 When a case goes to the analyst queue, the model writes a short memo. Python removes any sentence that uses a
 number not found in the facts. A second model, the judge, then checks two things: that each statement is true,
-and that every failed check is named. The judge was calibrated on 10 labelled memos and agreed with all 10.
+and that every failed check is named. The judge was calibrated on 10 labelled memos. It reached 10 of 10 after
+three prompt revisions on the same 10 memos (5/10, 8/10, then 10/10).
 
 In the first paid run, the judge passed 18 of 27 memos. The failures were concentrated in one place: for the
 `income_mismatch` cases, 8 of 9 memos failed. Every one of them named the failed check, `income_match`, and then

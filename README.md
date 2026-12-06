@@ -26,7 +26,7 @@ flowchart LR
 ```
 
 - **The model never calculates.** It reads fields out of the documents. Python computes the installment, the debt-to-income ratio and every other number.
-- **Every extracted field carries a quote.** Python checks that the quote is in the document and that it contains the value. A field that fails this check is not used.
+- **Every extracted field carries a quote.** Python checks that the quote is in the document and that it contains the value. A field that fails this check is not used. The check cannot notice a line the model left out entirely, so it is not complete on its own (see Known limits).
 - **The system never declines.** A case that fails a check goes to the analyst queue with the reasons.
 
 The credit rules are in [`loan_agent/policy.md`](loan_agent/policy.md):
@@ -78,13 +78,24 @@ The workflow was run on 32 synthetic applications, 3 times each (96 runs).
 | Latency p95 to a decision or the queue | 60.2 seconds | Recorded (goal ≤ 30 seconds) |
 
 - **Models.** `deepseek/deepseek-v4.1-flash-1017` reads the documents and writes the memo. `qwen/qwen3.8-flash` is the judge. Both are called through OpenRouter Chat Completions with a strict JSON schema.
-- **Who graded what.** Python grades the fields, the routes, the checks, the final database state and whether each memo sentence is supported by the facts. The judge grades only whether a memo is faithful and names every failed check. The judge was first tested on 10 memos labelled by hand and got all 10 right ([`evals/check_judge.py`](evals/check_judge.py)).
+- **Who graded what.** Python grades the fields, the routes, the checks, the final database state and whether each memo sentence is supported by the facts. The judge grades only whether a memo is faithful and names every failed check. The judge was first tested on 10 memos labelled by hand ([`evals/check_judge.py`](evals/check_judge.py)). It reached 10 of 10 after three prompt revisions on the same 10 memos (5/10, 8/10, then 10/10).
+- **Cost.** Cost per application includes the judge's cost.
+- **The demo hides the model's mistakes.** The recorded answers come from passed runs, so the demo does not show the model's mistakes.
 - **Reports.** [baseline-2](evals/runs/baseline-2.md) is the run in the table. [baseline](evals/runs/baseline.md) is the first run. It stopped halfway when the account ran out of credit. [Saved results](evals/results/latest.json).
 
 ## Known limits
 
-- **Four targets were missed in baseline-2.** Route: 97.9% against 100%. False flags: 5.6% against ≤ 5%. Quote check: 99.8% against 100%. p95 latency: 60.2 seconds against a 30 second goal. The three failing runs each happened in 1 of 3 repetitions. All three went to the analyst, and none was auto-approved. The plan was to record misses and not tune on the test set, so they are left as they are. The three failures are listed in [baseline-2](evals/runs/baseline-2.md).
-- **The memo filter also dropped some true sentences.** While recording the demo, a sentence like "Rp30.000.000 for a 24-month tenor" was dropped, because the filter did not accept "24-month". This hit 23 of 233 memo sentences in baseline-2. Nothing false reached the analyst, but the analyst lost true lines. It is fixed in [`loan_agent/memo.py`](loan_agent/memo.py); the table above was measured before the fix.
+- **Four targets were missed in baseline-2.** Route: 97.9% against 100%. False flags: 5.6% against ≤ 5%. Quote check: 99.8% against 100%. p95 latency: 60.2 seconds against a 30 second goal. The three failing runs each happened in 1 of 3 repetitions. All three went to the analyst, and none was auto-approved. The plan was to record misses and not tune on the test set, so they are left as they are. The three failures are listed in [baseline-2](evals/runs/baseline-2.md). In `hidden_installment-2 #1` the statement period was not extracted, so DSR showed as passed. This is fixed now: DSR fails when the statement period is unknown.
+- **Fixes made after baseline-2.** The table above was measured before all of these fixes.
+  - The memo filter dropped some true sentences. While recording the demo, a sentence like "Rp30.000.000 for a 24-month tenor" was dropped, because the filter did not accept "24-month". This hit 23 of 233 memo sentences in baseline-2. Nothing false reached the analyst, but the analyst lost true lines. It is fixed in [`loan_agent/memo.py`](loan_agent/memo.py).
+  - A statement line with an empty or cut-short description passed the quote check. The rules count a debit only by its description, so a hidden installment could be ignored. Such a line now fails, and so does a quote that spans two rows of the statement.
+  - When the statement period was not extracted, DSR showed as passed. It now fails.
+  - Two different payslips for the same month: the later one was used and the other was dropped without a trace. The case now goes to the analyst. A re-upload of the same payslip is still fine.
+  - If the job after an approval failed, the application stayed approved with no payout and nothing to see. It now shows an error, and Retry finishes the payout once.
+- **Missing lines.** Extraction can leave a line out entirely, such as a hidden installment. Quotes cannot catch that. Only the installments declared on the form and the analyst can.
+- **Only ANGSURAN, CICILAN and KREDIT count as installment words.** Real statements also use words like PINJAMAN, PAYLATER and LEASING.
+- **The memo filter checks numbers and dates, not names.**
+- **Document text reaches the memo writer.** Employer names and statement line descriptions are passed to the memo writer. A sentence without numbers always passes the filter, so injected text could still sway the analyst. The decision stays human.
 - **The quote check shows where a value came from, not that it is the right field.** In one run the model read the employee's name ("Nama Karyawan") as the employer. The quote was real, so only the cross-document employer check caught it.
 - **The data is synthetic.** [`loan_agent/synth.py`](loan_agent/synth.py) makes two payslip templates and two bank statement templates. Real documents vary much more.
 - **Scanned PDFs are not read.** There is no OCR. A PDF with too little text is treated as unreadable, and the applicant is asked to upload again.
@@ -111,6 +122,8 @@ ANTHROPIC_BASE_URL=https://openrouter.ai/api
 ```bash
 uv run --env-file .env uvicorn loan_agent.web:create_app --factory
 ```
+
+If `OPENCODE_API_KEY` is set, it takes precedence. Documents then go to opencode.ai instead of OpenRouter.
 
 **Run the tests.** They use a scripted model and need no key.
 
