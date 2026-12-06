@@ -422,7 +422,7 @@ def test_oldest_of_four_payslips_ignored(tmp_path, dataset):
     env.close()
 
 
-def test_duplicate_month_later_document_wins(tmp_path, dataset):
+def test_two_different_payslips_for_one_month_go_to_the_analyst(tmp_path, dataset):
     truth = CASES["clean_small-1"]
     wrong = dataclasses.replace(truth, net_pays=[*truth.net_pays[:2], 6_000_000])  # October net pay off by 20%
     synth.render(wrong, tmp_path / "wrong")
@@ -432,6 +432,20 @@ def test_duplicate_month_later_document_wins(tmp_path, dataset):
     app_id = env.submit(truth, [docs[0], docs[1], first_october, docs[3], docs[2]])
     graph.start(env.graph, app_id)
     result = env.check(app_id)
-    assert passed(result)["income_match"] and result["route"] == "auto_approve"
+    assert result["route"] == "analyst" and env.status(app_id) == "in_review"
+    assert result["extraction_failed"] == ["payslip:3:period"]  # the dropped October slip, the third payslip uploaded
+    assert passed(result)["income_match"]  # the later October slip is the one the rules use
+    assert env.count("disbursements") == 0
+    env.close()
+
+
+def test_identical_duplicate_payslip_still_auto_approves(tmp_path, dataset):
+    truth = CASES["clean_small-1"]
+    docs = files(dataset, truth)
+    env = Env(tmp_path).open(fake_for(truth, dataset))
+    app_id = env.submit(truth, [docs[0], docs[1], docs[2], docs[3], docs[2]])  # October uploaded twice
+    graph.start(env.graph, app_id)
+    result = env.check(app_id)
+    assert result["route"] == "auto_approve" and not result["extraction_failed"]
     assert env.status(app_id) == "disbursed"
     env.close()

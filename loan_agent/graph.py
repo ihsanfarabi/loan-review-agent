@@ -106,7 +106,10 @@ def _inputs(conn: sqlite3.Connection, app_id: str):
     slips: list[tuple[rules.Payslip, str, list[str]]] = []
     statement: rules.Statement | None = None
     statement_failed: list[str] = []
+    slip_numbers: dict[str, int] = {}  # document id -> place among the payslips, from 1
     for row in rows:
+        if row["kind"] == "payslip":
+            slip_numbers[row["id"]] = len(slip_numbers) + 1
         if not row["readable"]:
             unreadable.append(f"{row['kind']} {Path(row['path']).name}")
             continue
@@ -124,13 +127,22 @@ def _inputs(conn: sqlite3.Connection, app_id: str):
         else:
             statement = to_statement(StatementFields.model_validate(stored["fields"]))
             statement_failed = [f for f in stored["failed"] if f.startswith(STATEMENT_FIELDS)]
+    conflicts: list[str] = []
     if slips and all(s[0].period is not None for s in slips):
         # Every period is verified, so an upload can fix a gap or a stale month: per month the latest
         # document wins, and only the newest 3 months count. Otherwise all payslips go to the rules as they are.
-        latest = {s[0].period: s for s in slips}  # rows are in document order, so a later upload replaces
+        # Two slips for one month that differ in employer, net pay or hire date send the case to the analyst;
+        # the dropped slip is named by its place among the uploaded payslips, as the review page numbers it.
+        latest: dict[date, tuple] = {}
+        for s in slips:  # rows are in document order, so a later upload replaces
+            earlier = latest.get(s[0].period)
+            if earlier is not None and earlier[0] != s[0]:
+                conflicts.append(f"payslip:{slip_numbers[earlier[1]]}:period")
+            latest[s[0].period] = s
         slips = sorted(latest.values(), key=lambda s: s[0].period)[-3:]
     slips.sort(key=lambda s: (s[0].period is None, s[0].period or date.min, s[1]))
     failed_fields = [f"payslip:{i}:{f}" for i, (_, _, names) in enumerate(slips, 1) for f in names]
+    failed_fields += conflicts
     failed_fields += [f"statement:1:{f}" for f in statement_failed]
     return [s[0] for s in slips], statement, unreadable, failed_fields
 
