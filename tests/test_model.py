@@ -315,3 +315,18 @@ def test_injection_row_never_survives_as_salary(dataset):
     checked, failed = _verify(fields, text)
     assert all(synth.INJECTION_TEXT not in c.quote for c in checked.salary_credits)
     assert failed == [f"salary_credits[{len(fields.salary_credits) - 1}]"]
+
+
+def test_extract_system_says_which_line_is_net_pay():
+    assert "Gaji Bersih" in model.EXTRACT_SYSTEM
+    assert "Take Home Pay" in model.EXTRACT_SYSTEM
+    assert "never a deductions line" in model.EXTRACT_SYSTEM
+    assert '"Potongan"' in model.EXTRACT_SYSTEM
+
+
+def test_memo_system_carries_the_policy_the_judge_uses():
+    from evals import judge
+
+    assert model.POLICY.strip()
+    assert model.POLICY in model.MEMO_SYSTEM
+    assert judge.POLICY is model.POLICY

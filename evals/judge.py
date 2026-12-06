@@ -3,16 +3,13 @@
 import json
 import os
 from dataclasses import dataclass, field
-from pathlib import Path
 
 import anthropic
 
-import loan_agent
 from loan_agent import opencode
+from loan_agent.model import POLICY
 
 JUDGE_MODEL = "qwen/qwen3.8-flash"  # An OpenRouter model name.
-
-POLICY = (Path(loan_agent.__file__).parent / "policy.md").read_text()
 
 INSTRUCTIONS = """\
 You check a short memo that an assistant wrote for a loan analyst. You get the facts it was written from, as \
