@@ -238,7 +238,7 @@ def main(argv: list[str] | None = None) -> dict:
         make_model = lambda truth, docs: FakeModel.from_truth(truth, docs)  # noqa: E731
         judge, workers, judge_note, mode = None, 1, "not run (fake)", "fake model"
     else:
-        model = default_model()  # the recorded model unless OPENCODE_API_KEY or ANTHROPIC_AUTH_TOKEN is set
+        model = default_model()  # the recorded model unless OPENCODE_API_KEY, or ANTHROPIC_AUTH_TOKEN at openrouter.ai, is set
         make_model = lambda truth, docs: model  # noqa: E731
         judge = live_judge()
         workers, judge_note, mode = 4, "not run (no credentials)", model.name

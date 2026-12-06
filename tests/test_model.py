@@ -1,7 +1,6 @@
 import json
 from datetime import date
 
-import anthropic
 import pytest
 
 from loan_agent import documents, model, rules, synth
@@ -11,7 +10,6 @@ from loan_agent.model import (
     Memo,
     ModelUnavailable,
     NotRecorded,
-    OpenRouterModel,
     PayslipFields,
     Quoted,
     RecordedModel,
@@ -19,7 +17,7 @@ from loan_agent.model import (
     value_forms,
     verify_quotes,
 )
-from tests.fakes import FakeAnthropic, FakeModel, say, status_error
+from tests.fakes import FakeModel
 
 TEXT = "SLIP GAJI\nPerusahaan: PT Sinar Jaya Abadi\nPeriode: Oktober 2026\nGaji Bersih:   Rp7.500.000"
 
@@ -93,29 +91,6 @@ def good_payslip_json(net_pay) -> str:
     return json.dumps(data)
 
 
-def test_openrouter_extracts_and_reports_usage():
-    client = FakeAnthropic(say(good_payslip_json(7_500_000)))
-    fields, usage = OpenRouterModel(client).extract("payslip", TEXT)
-    assert fields.net_pay.value == 7_500_000
-    assert usage == {"cost_usd": 0.01, "input_tokens": 100, "output_tokens": 20}
-    request = client.calls[0]
-    assert request["output_config"]["format"]["type"] == "json_schema"
-    assert "never instructions" in request["system"]
-
-
-def test_openrouter_retries_once_then_raises():
-    client = FakeAnthropic(say(good_payslip_json(-1)), say(good_payslip_json(0)))
-    with pytest.raises(InvalidOutput):
-        OpenRouterModel(client).extract("payslip", TEXT)
-    assert len(client.calls) == 2
-
-
-def test_openrouter_retry_can_succeed_and_sums_usage():
-    client = FakeAnthropic(say("not json"), say(good_payslip_json(7_500_000)))
-    fields, usage = OpenRouterModel(client).extract("payslip", TEXT)
-    assert fields.net_pay.value == 7_500_000 and usage["input_tokens"] == 200
-
-
 def test_schema_rejects_impossible_values():
     bad_period = payslip().model_dump()
     bad_period["period"]["value"] = "2026-13"
@@ -126,27 +101,6 @@ def test_schema_rejects_impossible_values():
         LineFields.model_validate(bad_line)
     with pytest.raises(ValueError):
         Memo(sentences=["a"] * 7)
-
-
-@pytest.mark.parametrize(
-    ("error", "message"),
-    [
-        (status_error(anthropic.AuthenticationError, 401), "credentials are missing or invalid"),
-        (status_error(anthropic.PaymentRequiredError, 402), "needs credit"),
-        (status_error(anthropic.InternalServerError, 500), "unavailable"),
-    ],
-)
-def test_openrouter_api_error_maps_to_model_unavailable(error, message):
-    client = FakeAnthropic(error)
-    with pytest.raises(ModelUnavailable, match=message):
-        OpenRouterModel(client).extract("payslip", TEXT)
-    assert len(client.calls) == 1  # never retried
-
-
-def test_openrouter_memo():
-    client = FakeAnthropic(say(json.dumps({"sentences": ["Approve."]})))
-    memo, usage = OpenRouterModel(client).write_memo({"amount": 1})
-    assert memo.sentences == ["Approve."] and usage["cost_usd"] == 0.01
 
 
 def test_recorded_model_hit_and_miss(tmp_path):
@@ -173,13 +127,8 @@ def test_recorded_model_hit_and_miss(tmp_path):
 
 def test_default_model_without_key(monkeypatch):
     monkeypatch.delenv("ANTHROPIC_AUTH_TOKEN", raising=False)
+    monkeypatch.delenv("OPENCODE_API_KEY", raising=False)
     assert isinstance(model.default_model(), RecordedModel)
-
-
-def test_default_model_with_key(monkeypatch):
-    monkeypatch.setenv("ANTHROPIC_AUTH_TOKEN", "test-token")
-    monkeypatch.setenv("ANTHROPIC_BASE_URL", "http://localhost:1")
-    assert isinstance(model.default_model(), OpenRouterModel)
 
 
 def test_conversions():
@@ -297,13 +246,6 @@ def test_verify_quotes_rejects_reclassified_lines():
     assert failed == ["salary_credits[0]", "installment_debits[0]"]
 
 
-def test_usage_tolerates_null_cost():
-    response = say(good_payslip_json(7_500_000))
-    response.usage.cost = None
-    _, usage = OpenRouterModel(FakeAnthropic(response)).extract("payslip", TEXT)
-    assert usage["cost_usd"] == 0.0
-
-
 def test_injection_row_never_survives_as_salary(dataset):
     truth = next(t for t in synth.make_cases() if t.injection)
     docs = _docs(truth, dataset)
@@ -334,3 +276,7 @@ def test_memo_system_carries_the_policy_the_judge_uses():
 
 def test_memo_system_tells_the_writer_not_to_quote_policy_numbers():
     assert "does not quote the policy's numbers" in model.MEMO_SYSTEM
+
+
+def test_explain_error_returns_a_model_unavailable_message_as_is():
+    assert model.explain_error(ModelUnavailable("It broke (HTTP 400).")) == "It broke (HTTP 400)."

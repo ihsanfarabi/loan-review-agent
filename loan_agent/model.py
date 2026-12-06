@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any, Literal, Protocol
 
 import anthropic
-from pydantic import BaseModel, Field, ValidationError, field_validator
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
 from loan_agent import rules
 from loan_agent.synth import MONTHS_ID
@@ -17,7 +17,10 @@ from loan_agent.synth import MONTHS_ID
 EXTRACT_MODEL = "deepseek/deepseek-v4.1-flash-1017"  # An OpenRouter model name; also writes the memo.
 RECORDINGS = Path(__file__).parent / "recordings.json"
 POLICY = (Path(__file__).parent / "policy.md").read_text()
-NOT_RECORDED = "This document needs a live model. Set OPENCODE_API_KEY or ANTHROPIC_AUTH_TOKEN."
+NOT_RECORDED = (
+    "This document needs a live model. Set OPENCODE_API_KEY, "
+    "or ANTHROPIC_AUTH_TOKEN with ANTHROPIC_BASE_URL at openrouter.ai."
+)
 
 
 # --- Schemas -----------------------------------------------------------------------------------
@@ -25,6 +28,8 @@ NOT_RECORDED = "This document needs a live model. Set OPENCODE_API_KEY or ANTHRO
 
 class Quoted[T](BaseModel):
     """A value and the exact text of the document it was read from."""
+
+    model_config = ConfigDict(extra="forbid")
 
     value: T | None
     quote: str
@@ -51,6 +56,8 @@ _DAY = r"\d{4}-\d{2}-\d{2}"
 
 
 class PayslipFields(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     employer: Quoted[str]
     period: Quoted[str]  # YYYY-MM
     hire_date: Quoted[str]  # YYYY-MM-DD
@@ -71,6 +78,8 @@ class PayslipFields(BaseModel):
 
 
 class LineFields(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     date: str  # YYYY-MM-DD
     amount: int
     description: str
@@ -91,6 +100,8 @@ class LineFields(BaseModel):
 
 
 class StatementFields(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     bank: Quoted[str]
     account_holder: Quoted[str]
     period_start: Quoted[str]  # YYYY-MM-DD
@@ -106,6 +117,8 @@ class StatementFields(BaseModel):
 
 
 class Memo(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     sentences: list[str] = Field(max_length=6)
 
 
@@ -142,6 +155,8 @@ UNAVAILABLE = "The assistant is unavailable right now. Please try again."
 
 def explain_error(error: Exception) -> str | None:
     """What to tell the person using the app, or None if this is not a problem with the model API."""
+    if isinstance(error, ModelUnavailable):
+        return error.message
     # The SDK raises TypeError when no credentials are configured.
     no_credentials = isinstance(error, TypeError) and "authentication" in str(error)
     if no_credentials or isinstance(error, (anthropic.AuthenticationError, anthropic.CredentialsError)):
@@ -209,14 +224,6 @@ policy's numbers, because they are not facts.
 """ + POLICY + """</policy>"""
 
 
-def _usage(usage) -> dict:
-    return {
-        "cost_usd": getattr(usage, "cost", None) or 0.0,
-        "input_tokens": usage.input_tokens or 0,
-        "output_tokens": usage.output_tokens or 0,
-    }
-
-
 def _add(a: dict, b: dict) -> dict:
     return {k: a[k] + b[k] for k in a}
 
@@ -234,41 +241,6 @@ def ask_twice[M: BaseModel](call, schema: type[M]) -> tuple[M, dict]:
         except ValidationError:
             continue
     raise InvalidOutput(f"The model gave no valid {schema.__name__} after 2 tries.", total)
-
-
-class OpenRouterModel:
-    name = EXTRACT_MODEL
-
-    def __init__(self, client: anthropic.Anthropic, model: str = EXTRACT_MODEL):
-        self.client = client
-        self.model = model
-        self.name = model
-
-    def _ask[M: BaseModel](self, system: str, content: str, schema: type[M]) -> tuple[M, dict]:
-        def call() -> tuple[str | None, dict]:
-            try:
-                response = self.client.messages.create(
-                    model=self.model,
-                    max_tokens=16000,
-                    output_config={"format": {"type": "json_schema", "schema": schema.model_json_schema()}},
-                    system=system,
-                    messages=[{"role": "user", "content": content}],
-                )
-            except Exception as error:
-                message = explain_error(error)
-                if message is None:
-                    raise
-                raise ModelUnavailable(message) from error
-            answer = next((b.text for b in response.content if b.type == "text"), None)
-            return answer, _usage(response.usage)
-
-        return ask_twice(call, schema)
-
-    def extract(self, kind, text):
-        return self._ask(EXTRACT_SYSTEM, f"Document kind: {kind}\n\n<document>\n{text}\n</document>", SCHEMAS[kind])
-
-    def write_memo(self, facts):
-        return self._ask(MEMO_SYSTEM, json.dumps(facts, indent=1, sort_keys=True), Memo)
 
 
 class RecordedModel:
@@ -295,12 +267,12 @@ class RecordedModel:
 
 
 def default_model() -> Model:
-    if key := os.environ.get("OPENCODE_API_KEY"):
-        from loan_agent.opencode import ChatCompletionsModel  # imported here: opencode imports this module
+    from loan_agent import providers  # imported here: providers imports this module
 
-        return ChatCompletionsModel(key)
-    if os.environ.get("ANTHROPIC_AUTH_TOKEN"):
-        return OpenRouterModel(anthropic.Anthropic())
+    if key := os.environ.get("OPENCODE_API_KEY"):
+        return providers.ChatCompletionsModel(providers.go(key), providers.GO_EXTRACT_MODEL)
+    if key := providers.openrouter_key():
+        return providers.ChatCompletionsModel(providers.openrouter(key), EXTRACT_MODEL)
     return RecordedModel(RECORDINGS)
 
 
