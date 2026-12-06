@@ -250,3 +250,13 @@ def test_non_positive_amounts_go_to_analyst():
     r = run(s=zero)
     assert r.route == "analyst"
     assert "statement:1:salary_credits[0]" in r.extraction_failed
+
+
+def test_unknown_statement_period_fails_dsr():
+    debit = Line(date(2026, 10, 5), 2_100_000, "ANGSURAN KREDIT MOTOR")
+    r = run(s=stmt(end=None, debits=(debit,)), failed=["statement:1:period_end"])
+    assert check(r, "dsr").passed is False
+    assert check(r, "dsr").value == "n/a: statement period unknown"
+    assert r.dsr_bp is None
+    assert check(r, "income_multiple").passed is True  # unchanged: it does not use the installments
+    assert r.route == "analyst"

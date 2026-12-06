@@ -270,8 +270,12 @@ def run_checks(
     new = installment(app.amount, app.tenor)
     dsr_bp = None
     if verified:
-        dsr_bp = _ceil_div((existing + new) * 10_000, verified)
-        checks["dsr"] = Check("dsr", dsr_bp <= MAX_DSR_BP, f"{dsr_bp} bp")
+        if statement is not None and statement.period_end is None:
+            # The installment month is unknown, so detected installments would look like 0.
+            checks["dsr"] = Check("dsr", False, "n/a: statement period unknown")
+        else:
+            dsr_bp = _ceil_div((existing + new) * 10_000, verified)
+            checks["dsr"] = Check("dsr", dsr_bp <= MAX_DSR_BP, f"{dsr_bp} bp")
         mult_ok = app.amount <= MAX_INCOME_MULTIPLE * verified
         checks["income_multiple"] = Check("income_multiple", mult_ok, f"{app.amount} vs {verified}")
     else:
