@@ -330,3 +330,7 @@ def test_memo_system_carries_the_policy_the_judge_uses():
     assert model.POLICY.strip()
     assert model.POLICY in model.MEMO_SYSTEM
     assert judge.POLICY is model.POLICY
+
+
+def test_memo_system_tells_the_writer_not_to_quote_policy_numbers():
+    assert "does not quote the policy's numbers" in model.MEMO_SYSTEM
