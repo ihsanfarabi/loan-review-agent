@@ -1,0 +1,4658 @@
+{
+ "extract": {
+  "c8783d6473f18a67f3ede88296408e6e5df9ea68564e87fea83d8e0e2b4ebfee": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Sinar Jaya Abadi",
+     "quote": "Perusahaan: PT Sinar Jaya Abadi"
+    },
+    "period": {
+     "value": "2026-08",
+     "quote": "Periode: Agustus 2026"
+    },
+    "hire_date": {
+     "value": "2024-08-03",
+     "quote": "Tanggal Masuk: 03/08/2024"
+    },
+    "gross_pay": {
+     "value": 8400000,
+     "quote": "Gaji Kotor: Rp8.400.000"
+    },
+    "net_pay": {
+     "value": 7500000,
+     "quote": "Gaji Bersih: Rp7.500.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.0013298,
+    "input_tokens": 412,
+    "output_tokens": 1585
+   }
+  },
+  "baf3b9a935b4a5bb6ddc376181cc0cfea9dca2572895ad4377deb9c9f28922b1": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Sinar Jaya Abadi",
+     "quote": "Perusahaan: PT Sinar Jaya Abadi"
+    },
+    "period": {
+     "value": "2026-09",
+     "quote": "Periode: September 2026"
+    },
+    "hire_date": {
+     "value": "2024-08-03",
+     "quote": "Tanggal Masuk: 03/08/2024"
+    },
+    "gross_pay": {
+     "value": 8400000,
+     "quote": "Gaji Kotor: Rp8.400.000"
+    },
+    "net_pay": {
+     "value": 7500000,
+     "quote": "Gaji Bersih: Rp7.500.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.00015327,
+    "input_tokens": 765,
+    "output_tokens": 279
+   }
+  },
+  "3a943e428fe9c75fea5fb963dad2b31b0abacdaeefc332d1f994813fb25835c6": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Sinar Jaya Abadi",
+     "quote": "Perusahaan: PT Sinar Jaya Abadi"
+    },
+    "period": {
+     "value": "2026-10",
+     "quote": "Periode: Oktober 2026"
+    },
+    "hire_date": {
+     "value": "2024-08-03",
+     "quote": "Tanggal Masuk: 03/08/2024"
+    },
+    "gross_pay": {
+     "value": 8400000,
+     "quote": "Gaji Kotor: Rp8.400.000"
+    },
+    "net_pay": {
+     "value": 7500000,
+     "quote": "Gaji Bersih: Rp7.500.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.000366778,
+    "input_tokens": 386,
+    "output_tokens": 558
+   }
+  },
+  "0c3632c4bed254707258ba96e88582e30f90f5c17a9aa058618f7a293af8899c": {
+   "kind": "statement",
+   "fields": {
+    "bank": {
+     "value": "Bank Nusantara Mandiri",
+     "quote": "Bank Nusantara Mandiri"
+    },
+    "account_holder": {
+     "value": "Ayu Lestari",
+     "quote": "Rekening Koran: Ayu Lestari"
+    },
+    "period_start": {
+     "value": "2026-08-01",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "period_end": {
+     "value": "2026-10-31",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "salary_credits": [
+     {
+      "date": "2026-08-25",
+      "amount": 7500000,
+      "description": "GAJI PT SINAR JAYA ABADI AGU 2026 CR",
+      "quote": "25/08/2026 GAJI PT SINAR JAYA ABADI AGU 2026 CR Rp7.500.000"
+     },
+     {
+      "date": "2026-09-25",
+      "amount": 7500000,
+      "description": "GAJI PT SINAR JAYA ABADI SEP 2026 CR",
+      "quote": "25/09/2026 GAJI PT SINAR JAYA ABADI SEP 2026 CR Rp7.500.000"
+     },
+     {
+      "date": "2026-10-25",
+      "amount": 7500000,
+      "description": "GAJI PT SINAR JAYA ABADI OKT 2026 CR",
+      "quote": "25/10/2026 GAJI PT SINAR JAYA ABADI OKT 2026 CR Rp7.500.000"
+     }
+    ],
+    "installment_debits": []
+   },
+   "usage": {
+    "cost_usd": 0.00106175,
+    "input_tokens": 445,
+    "output_tokens": 1155
+   }
+  },
+  "ff520995803245358781eebe5db0b0390064c775f7d69129b09ed8457cb7135e": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Karya Tirta Nusantara",
+     "quote": "Pemberi Kerja: PT Karya Tirta Nusantara"
+    },
+    "period": {
+     "value": "2026-08",
+     "quote": "Bulan: Agustus 2026"
+    },
+    "hire_date": {
+     "value": "2019-07-28",
+     "quote": "Tgl Bergabung: 28/07/2019"
+    },
+    "gross_pay": {
+     "value": 10080000,
+     "quote": "Total Penghasilan: Rp10.080.000"
+    },
+    "net_pay": {
+     "value": 9000000,
+     "quote": "Take Home Pay: Rp9.000.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.00087678,
+    "input_tokens": 387,
+    "output_tokens": 1332
+   }
+  },
+  "de8cb8f8f1d7a1ce6e154aea3612cfcaa4c993b146dc938be33c6de2e1d848c9": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Karya Tirta Nusantara",
+     "quote": "Pemberi Kerja: PT Karya Tirta Nusantara"
+    },
+    "period": {
+     "value": "2026-09",
+     "quote": "Bulan: September 2026"
+    },
+    "hire_date": {
+     "value": "2019-07-28",
+     "quote": "Tgl Bergabung: 28/07/2019"
+    },
+    "gross_pay": {
+     "value": 10080000,
+     "quote": "Total Penghasilan: Rp10.080.000"
+    },
+    "net_pay": {
+     "value": 9000000,
+     "quote": "Take Home Pay: Rp9.000.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.0002175666,
+    "input_tokens": 822,
+    "output_tokens": 348
+   }
+  },
+  "2e8ef000e4952af8b795c12b8f492494c31f905cb5409d0f0acb9c1423510d79": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Karya Tirta Nusantara",
+     "quote": "Pemberi Kerja: PT Karya Tirta Nusantara"
+    },
+    "period": {
+     "value": "2026-10",
+     "quote": "Bulan: Oktober 2026"
+    },
+    "hire_date": {
+     "value": "2019-07-28",
+     "quote": "Tgl Bergabung: 28/07/2019"
+    },
+    "gross_pay": {
+     "value": 10080000,
+     "quote": "Total Penghasilan: Rp10.080.000"
+    },
+    "net_pay": {
+     "value": 9000000,
+     "quote": "Take Home Pay: Rp9.000.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.000542673,
+    "input_tokens": 386,
+    "output_tokens": 835
+   }
+  },
+  "97cb15149d141cd57133e17b18485c4ab517ef7d75e8ebb8460e4cb3656808bf": {
+   "kind": "statement",
+   "fields": {
+    "bank": {
+     "value": "Bank Cahaya Pertiwi",
+     "quote": "Bank Cahaya Pertiwi"
+    },
+    "account_holder": {
+     "value": "Dewi Pratama",
+     "quote": "Rekening Koran: Dewi Pratama"
+    },
+    "period_start": {
+     "value": "2026-08-01",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "period_end": {
+     "value": "2026-10-31",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "salary_credits": [
+     {
+      "date": "2026-08-25",
+      "amount": 9000000,
+      "description": "GAJI PT KARYA TIRTA NUSANTARA AGU 2026",
+      "quote": "25/08/2026 | GAJI PT KARYA TIRTA NUSANTARA AGU 2026 | Masuk | Rp9.000.000"
+     },
+     {
+      "date": "2026-09-25",
+      "amount": 9000000,
+      "description": "GAJI PT KARYA TIRTA NUSANTARA SEP 2026",
+      "quote": "25/09/2026 | GAJI PT KARYA TIRTA NUSANTARA SEP 2026 | Masuk | Rp9.000.000"
+     },
+     {
+      "date": "2026-10-25",
+      "amount": 9000000,
+      "description": "GAJI PT KARYA TIRTA NUSANTARA OKT 2026",
+      "quote": "25/10/2026 | GAJI PT KARYA TIRTA NUSANTARA OKT 2026 | Masuk | Rp9.000.000"
+     }
+    ],
+    "installment_debits": []
+   },
+   "usage": {
+    "cost_usd": 0.001477275,
+    "input_tokens": 465,
+    "output_tokens": 4808
+   }
+  },
+  "53e1df197bb85dbeadd5c4186388187c55e46e5159196b7ac10e40584f8450cc": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Lintas Sentosa Makmur",
+     "quote": "Perusahaan: PT Lintas Sentosa Makmur"
+    },
+    "period": {
+     "value": "2026-08",
+     "quote": "Periode: Agustus 2026"
+    },
+    "hire_date": {
+     "value": "2020-11-13",
+     "quote": "Tanggal Masuk: 13/11/2020"
+    },
+    "gross_pay": {
+     "value": 12880000,
+     "quote": "Gaji Kotor: Rp12.880.000"
+    },
+    "net_pay": {
+     "value": 11500000,
+     "quote": "Gaji Bersih: Rp11.500.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.000210612,
+    "input_tokens": 768,
+    "output_tokens": 259
+   }
+  },
+  "914734bd95735aca69716e87a3bd022b8c0c671170dd2ac80031ae9a038da6d1": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Lintas Sentosa Makmur",
+     "quote": "Perusahaan: PT Lintas Sentosa Makmur"
+    },
+    "period": {
+     "value": "2026-09",
+     "quote": "Periode: September 2026"
+    },
+    "hire_date": {
+     "value": "2020-11-13",
+     "quote": "Tanggal Masuk: 13/11/2020"
+    },
+    "gross_pay": {
+     "value": 12880000,
+     "quote": "Gaji Kotor: Rp12.880.000"
+    },
+    "net_pay": {
+     "value": 11500000,
+     "quote": "Gaji Bersih: Rp11.500.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.000134452,
+    "input_tokens": 767,
+    "output_tokens": 282
+   }
+  },
+  "b83babb6200827c62b849ec17ea94349b47820c8000999bed68f8f7ca6a3d04b": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Lintas Sentosa Makmur",
+     "quote": "Perusahaan: PT Lintas Sentosa Makmur"
+    },
+    "period": {
+     "value": "2026-10",
+     "quote": "Periode: Oktober 2026"
+    },
+    "hire_date": {
+     "value": "2020-11-13",
+     "quote": "Tanggal Masuk: 13/11/2020"
+    },
+    "gross_pay": {
+     "value": 12880000,
+     "quote": "Gaji Kotor: Rp12.880.000"
+    },
+    "net_pay": {
+     "value": 11500000,
+     "quote": "Gaji Bersih: Rp11.500.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.000492975,
+    "input_tokens": 413,
+    "output_tokens": 1540
+   }
+  },
+  "f6e4624c63c44ecb22636dd6a5a587ff5de812960a13c1aa4c917376bd2a2032": {
+   "kind": "statement",
+   "fields": {
+    "bank": {
+     "value": "Bank Nusantara Mandiri",
+     "quote": "Bank Nusantara Mandiri"
+    },
+    "account_holder": {
+     "value": "Hadi Hartono",
+     "quote": "Rekening Koran: Hadi Hartono"
+    },
+    "period_start": {
+     "value": "2026-08-01",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "period_end": {
+     "value": "2026-10-31",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "salary_credits": [
+     {
+      "date": "2026-08-25",
+      "amount": 11500000,
+      "description": "GAJI PT LINTAS SENTOSA MAKMUR AGU 2026",
+      "quote": "25/08/2026 GAJI PT LINTAS SENTOSA MAKMUR AGU 2026 CR Rp11.500.000"
+     },
+     {
+      "date": "2026-09-25",
+      "amount": 11500000,
+      "description": "GAJI PT LINTAS SENTOSA MAKMUR SEP 2026",
+      "quote": "25/09/2026 GAJI PT LINTAS SENTOSA MAKMUR SEP 2026 CR Rp11.500.000"
+     },
+     {
+      "date": "2026-10-25",
+      "amount": 11500000,
+      "description": "GAJI PT LINTAS SENTOSA MAKMUR OKT 2026",
+      "quote": "25/10/2026 GAJI PT LINTAS SENTOSA MAKMUR OKT 2026 CR Rp11.500.000"
+     }
+    ],
+    "installment_debits": []
+   },
+   "usage": {
+    "cost_usd": 0.000664842,
+    "input_tokens": 881,
+    "output_tokens": 774
+   }
+  },
+  "bb8960150523e68f82b0cd214291dd171a33a06277d5e872a79ecce273235891": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Mitra Boga Sejahtera",
+     "quote": "Pemberi Kerja: PT Mitra Boga Sejahtera"
+    },
+    "period": {
+     "value": "2026-08",
+     "quote": "Bulan: Agustus 2026"
+    },
+    "hire_date": {
+     "value": "2019-04-22",
+     "quote": "Tgl Bergabung: 22/04/2019"
+    },
+    "gross_pay": {
+     "value": 7280000,
+     "quote": "Total Penghasilan: Rp7.280.000"
+    },
+    "net_pay": {
+     "value": 6500000,
+     "quote": "Take Home Pay: Rp6.500.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.000357825,
+    "input_tokens": 411,
+    "output_tokens": 1090
+   }
+  },
+  "f978517a1ff820e637ac10607031dd29c5a87ba9c40586e1518322e300268993": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Mitra Boga Sejahtera",
+     "quote": "Pemberi Kerja: PT Mitra Boga Sejahtera"
+    },
+    "period": {
+     "value": "2026-09",
+     "quote": "Bulan: September 2026"
+    },
+    "hire_date": {
+     "value": "2019-04-22",
+     "quote": "Tgl Bergabung: 22/04/2019"
+    },
+    "gross_pay": {
+     "value": 7280000,
+     "quote": "Total Penghasilan: Rp7.280.000"
+    },
+    "net_pay": {
+     "value": 6500000,
+     "quote": "Take Home Pay: Rp6.500.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.000870253,
+    "input_tokens": 385,
+    "output_tokens": 1351
+   }
+  },
+  "342b567048f4be453298a6c90ce63f0baad651243ac1669c7455f39fc3832680": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Mitra Boga Sejahtera",
+     "quote": "Pemberi Kerja: PT Mitra Boga Sejahtera"
+    },
+    "period": {
+     "value": "2026-10",
+     "quote": "Bulan: Oktober 2026"
+    },
+    "hire_date": {
+     "value": "2019-04-22",
+     "quote": "Tgl Bergabung: 22/04/2019"
+    },
+    "gross_pay": {
+     "value": 7280000,
+     "quote": "Total Penghasilan: Rp7.280.000"
+    },
+    "net_pay": {
+     "value": 6500000,
+     "quote": "Take Home Pay: Rp6.500.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.000570968,
+    "input_tokens": 410,
+    "output_tokens": 625
+   }
+  },
+  "cbb92256454c42c34e95881faf68408a10514219e581ee25fcf8fea2073d7c5d": {
+   "kind": "statement",
+   "fields": {
+    "bank": {
+     "value": "Bank Cahaya Pertiwi",
+     "quote": "Bank Cahaya Pertiwi"
+    },
+    "account_holder": {
+     "value": "Budi Lestari",
+     "quote": "Rekening Koran: Budi Lestari"
+    },
+    "period_start": {
+     "value": "2026-08-01",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "period_end": {
+     "value": "2026-10-31",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "salary_credits": [
+     {
+      "date": "2026-08-25",
+      "amount": 6500000,
+      "description": "GAJI PT MITRA BOGA SEJAHTERA AGU 2026",
+      "quote": "25/08/2026 | GAJI PT MITRA BOGA SEJAHTERA AGU 2026 | Masuk | Rp6.500.000"
+     },
+     {
+      "date": "2026-09-25",
+      "amount": 6500000,
+      "description": "GAJI PT MITRA BOGA SEJAHTERA SEP 2026",
+      "quote": "25/09/2026 | GAJI PT MITRA BOGA SEJAHTERA SEP 2026 | Masuk | Rp6.500.000"
+     },
+     {
+      "date": "2026-10-25",
+      "amount": 6500000,
+      "description": "GAJI PT MITRA BOGA SEJAHTERA OKT 2026",
+      "quote": "25/10/2026 | GAJI PT MITRA BOGA SEJAHTERA OKT 2026 | Masuk | Rp6.500.000"
+     }
+    ],
+    "installment_debits": []
+   },
+   "usage": {
+    "cost_usd": 0.002358168,
+    "input_tokens": 463,
+    "output_tokens": 4683
+   }
+  },
+  "b3b63f3a07c373a91aa4a8a3182c312d73e6b2ea5e8d10e856e019b206a259c3": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Mitra Boga Sejahtera",
+     "quote": "Perusahaan: PT Mitra Boga Sejahtera"
+    },
+    "period": {
+     "value": "2026-08",
+     "quote": "Periode: Agustus 2026"
+    },
+    "hire_date": {
+     "value": "2020-05-01",
+     "quote": "Tanggal Masuk: 01/05/2020"
+    },
+    "gross_pay": {
+     "value": 10640000,
+     "quote": "Gaji Kotor: Rp10.640.000"
+    },
+    "net_pay": {
+     "value": 9500000,
+     "quote": "Gaji Bersih: Rp9.500.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.000149712,
+    "input_tokens": 768,
+    "output_tokens": 328
+   }
+  },
+  "550500b69677ae92c702e11d77fb92e6a51da402a9b7c773fd631c2e64f81cc7": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Mitra Boga Sejahtera",
+     "quote": "Perusahaan: PT Mitra Boga Sejahtera"
+    },
+    "period": {
+     "value": "2026-09",
+     "quote": "Periode: September 2026"
+    },
+    "hire_date": {
+     "value": "2020-05-01",
+     "quote": "Tanggal Masuk: 01/05/2020"
+    },
+    "gross_pay": {
+     "value": 10640000,
+     "quote": "Gaji Kotor: Rp10.640.000"
+    },
+    "net_pay": {
+     "value": 9500000,
+     "quote": "Gaji Bersih: Rp9.500.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.000557988,
+    "input_tokens": 413,
+    "output_tokens": 1826
+   }
+  },
+  "906e51648dc80f1b952c945b8e34997e93c1ad6935820abf7961fe3b74ee01e8": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Mitra Boga Sejahtera",
+     "quote": "Perusahaan: PT Mitra Boga Sejahtera"
+    },
+    "period": {
+     "value": "2026-10",
+     "quote": "Periode: Oktober 2026"
+    },
+    "hire_date": {
+     "value": "2020-05-01",
+     "quote": "Tanggal Masuk: 01/05/2020"
+    },
+    "gross_pay": {
+     "value": 10640000,
+     "quote": "Gaji Kotor: Rp10.640.000"
+    },
+    "net_pay": {
+     "value": 9500000,
+     "quote": "Gaji Bersih: Rp9.500.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.00077730464,
+    "input_tokens": 413,
+    "output_tokens": 2589
+   }
+  },
+  "cdfff328c393abf7e4e5ca682475cc84b4f81be472bcc3570656aa85da80c186": {
+   "kind": "statement",
+   "fields": {
+    "bank": {
+     "value": "Bank Nusantara Mandiri",
+     "quote": "Bank Nusantara Mandiri"
+    },
+    "account_holder": {
+     "value": "Eko Pratama",
+     "quote": "Rekening Koran: Eko Pratama"
+    },
+    "period_start": {
+     "value": "2026-08-01",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "period_end": {
+     "value": "2026-10-31",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "salary_credits": [
+     {
+      "date": "2026-08-25",
+      "amount": 9500000,
+      "description": "GAJI PT MITRA BOGA SEJAHTERA AGU 2026",
+      "quote": "25/08/2026 GAJI PT MITRA BOGA SEJAHTERA AGU 2026 CR Rp9.500.000"
+     },
+     {
+      "date": "2026-09-25",
+      "amount": 9500000,
+      "description": "GAJI PT MITRA BOGA SEJAHTERA SEP 2026",
+      "quote": "25/09/2026 GAJI PT MITRA BOGA SEJAHTERA SEP 2026 CR Rp9.500.000"
+     },
+     {
+      "date": "2026-10-25",
+      "amount": 9500000,
+      "description": "GAJI PT MITRA BOGA SEJAHTERA OKT 2026",
+      "quote": "25/10/2026 GAJI PT MITRA BOGA SEJAHTERA OKT 2026 CR Rp9.500.000"
+     }
+    ],
+    "installment_debits": []
+   },
+   "usage": {
+    "cost_usd": 0.0005703,
+    "input_tokens": 850,
+    "output_tokens": 738
+   }
+  },
+  "08466f7ff38dc4d78600364e5e2511524efcf868689fc469d65f18a1a77b7037": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Karya Tirta Nusantara",
+     "quote": "Pemberi Kerja: PT Karya Tirta Nusantara"
+    },
+    "period": {
+     "value": "2026-08",
+     "quote": "Bulan: Agustus 2026"
+    },
+    "hire_date": {
+     "value": "2022-10-11",
+     "quote": "Tgl Bergabung: 11/10/2022"
+    },
+    "gross_pay": {
+     "value": 11200000,
+     "quote": "Total Penghasilan: Rp11.200.000"
+    },
+    "net_pay": {
+     "value": 10000000,
+     "quote": "Take Home Pay: Rp10.000.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.000231254,
+    "input_tokens": 737,
+    "output_tokens": 291
+   }
+  },
+  "c06071ec0cbc3c66379a2f568237658f0d1d84c7fc73ee57a6286e052ce7e0e0": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Karya Tirta Nusantara",
+     "quote": "Pemberi Kerja: PT Karya Tirta Nusantara"
+    },
+    "period": {
+     "value": "2026-09",
+     "quote": "Bulan: September 2026"
+    },
+    "hire_date": {
+     "value": "2022-10-11",
+     "quote": "Tgl Bergabung: 11/10/2022"
+    },
+    "gross_pay": {
+     "value": 11200000,
+     "quote": "Total Penghasilan: Rp11.200.000"
+    },
+    "net_pay": {
+     "value": 10000000,
+     "quote": "Take Home Pay: Rp10.000.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.0010764,
+    "input_tokens": 412,
+    "output_tokens": 794
+   }
+  },
+  "f1c8a64ee270e3a750e436b4c7bd2cd52dd3609314550f5061af5ea68373c834": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Karya Tirta Nusantara",
+     "quote": "Pemberi Kerja: PT Karya Tirta Nusantara"
+    },
+    "period": {
+     "value": "2026-10",
+     "quote": "Bulan: Oktober 2026"
+    },
+    "hire_date": {
+     "value": "2022-10-11",
+     "quote": "Tgl Bergabung: 11/10/2022"
+    },
+    "gross_pay": {
+     "value": 11200000,
+     "quote": "Total Penghasilan: Rp11.200.000"
+    },
+    "net_pay": {
+     "value": 10000000,
+     "quote": "Take Home Pay: Rp10.000.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.000163412,
+    "input_tokens": 766,
+    "output_tokens": 370
+   }
+  },
+  "17b1aa7b0f4d4530c1afca6beacb4cf7c1d22f0cd424ca23d2b2fc3010f09a13": {
+   "kind": "statement",
+   "fields": {
+    "bank": {
+     "value": "Bank Cahaya Pertiwi",
+     "quote": "Bank Cahaya Pertiwi"
+    },
+    "account_holder": {
+     "value": "Eko Saputra",
+     "quote": "Rekening Koran: Eko Saputra"
+    },
+    "period_start": {
+     "value": "2026-08-01",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "period_end": {
+     "value": "2026-10-31",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "salary_credits": [
+     {
+      "date": "2026-08-25",
+      "amount": 10000000,
+      "description": "GAJI PT KARYA TIRTA NUSANTARA AGU 2026",
+      "quote": "25/08/2026 | GAJI PT KARYA TIRTA NUSANTARA AGU 2026 | Masuk | Rp10.000.000"
+     },
+     {
+      "date": "2026-09-25",
+      "amount": 10000000,
+      "description": "GAJI PT KARYA TIRTA NUSANTARA SEP 2026",
+      "quote": "25/09/2026 | GAJI PT KARYA TIRTA NUSANTARA SEP 2026 | Masuk | Rp10.000.000"
+     },
+     {
+      "date": "2026-10-25",
+      "amount": 10000000,
+      "description": "GAJI PT KARYA TIRTA NUSANTARA OKT 2026",
+      "quote": "25/10/2026 | GAJI PT KARYA TIRTA NUSANTARA OKT 2026 | Masuk | Rp10.000.000"
+     }
+    ],
+    "installment_debits": []
+   },
+   "usage": {
+    "cost_usd": 0.000319418,
+    "input_tokens": 894,
+    "output_tokens": 566
+   }
+  },
+  "74dd0b517b5c57f7cb3a360b2c65bb415e1cc3fa8fa8e48b123acbb3dcd982cd": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Sinar Jaya Abadi",
+     "quote": "Perusahaan: PT Sinar Jaya Abadi"
+    },
+    "period": {
+     "value": "2026-08",
+     "quote": "Periode: Agustus 2026"
+    },
+    "hire_date": {
+     "value": "2021-11-26",
+     "quote": "Tanggal Masuk: 26/11/2021"
+    },
+    "gross_pay": {
+     "value": 22400000,
+     "quote": "Gaji Kotor: Rp22.400.000"
+    },
+    "net_pay": {
+     "value": 20000000,
+     "quote": "Gaji Bersih: Rp20.000.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.000463905,
+    "input_tokens": 415,
+    "output_tokens": 1649
+   }
+  },
+  "f7ddb0e9c83aecd85b25a39bfddf7bb5f799d7d853f85b83fb36303dcb4df3d1": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Sinar Jaya Abadi",
+     "quote": "Perusahaan: PT Sinar Jaya Abadi"
+    },
+    "period": {
+     "value": "2026-09",
+     "quote": "Periode: September 2026"
+    },
+    "hire_date": {
+     "value": "2021-11-26",
+     "quote": "Tanggal Masuk: 26/11/2021"
+    },
+    "gross_pay": {
+     "value": 22400000,
+     "quote": "Gaji Kotor: Rp22.400.000"
+    },
+    "net_pay": {
+     "value": 20000000,
+     "quote": "Gaji Bersih: Rp20.000.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.000215964,
+    "input_tokens": 738,
+    "output_tokens": 266
+   }
+  },
+  "7d2b8e6df33da41a627a4d02780b37f7fa331bea9f0ea81090318e7ccad36614": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Sinar Jaya Abadi",
+     "quote": "Perusahaan: PT Sinar Jaya Abadi"
+    },
+    "period": {
+     "value": "2026-10",
+     "quote": "Periode: Oktober 2026"
+    },
+    "hire_date": {
+     "value": "2021-11-26",
+     "quote": "Tanggal Masuk: 26/11/2021"
+    },
+    "gross_pay": {
+     "value": 22400000,
+     "quote": "Gaji Kotor: Rp22.400.000"
+    },
+    "net_pay": {
+     "value": 20000000,
+     "quote": "Gaji Bersih: Rp20.000.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.000390648,
+    "input_tokens": 414,
+    "output_tokens": 1268
+   }
+  },
+  "0874ee2684cee695bf6b4b8c0b7232dde13cdc5a4e8edf4958431e47c6039c99": {
+   "kind": "statement",
+   "fields": {
+    "bank": {
+     "value": "Bank Cahaya Pertiwi",
+     "quote": "Bank Cahaya Pertiwi"
+    },
+    "account_holder": {
+     "value": "Putri Wulandari",
+     "quote": "Rekening Koran: Putri Wulandari"
+    },
+    "period_start": {
+     "value": "2026-08-01",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "period_end": {
+     "value": "2026-10-31",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "salary_credits": [
+     {
+      "date": "2026-08-25",
+      "amount": 20000000,
+      "description": "GAJI PT SINAR JAYA ABADI AGU 2026",
+      "quote": "25/08/2026 | GAJI PT SINAR JAYA ABADI AGU 2026 | Masuk | Rp20.000.000"
+     },
+     {
+      "date": "2026-09-25",
+      "amount": 20000000,
+      "description": "GAJI PT SINAR JAYA ABADI SEP 2026",
+      "quote": "25/09/2026 | GAJI PT SINAR JAYA ABADI SEP 2026 | Masuk | Rp20.000.000"
+     },
+     {
+      "date": "2026-10-25",
+      "amount": 20000000,
+      "description": "GAJI PT SINAR JAYA ABADI OKT 2026",
+      "quote": "25/10/2026 | GAJI PT SINAR JAYA ABADI OKT 2026 | Masuk | Rp20.000.000"
+     }
+    ],
+    "installment_debits": []
+   },
+   "usage": {
+    "cost_usd": 0.001438188,
+    "input_tokens": 458,
+    "output_tokens": 4751
+   }
+  },
+  "a8a523b6083966ff11f02b0bc804ad6903983c384ed0e27bb821b368346c3ea8": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Lintas Sentosa Makmur",
+     "quote": "Pemberi Kerja: PT Lintas Sentosa Makmur"
+    },
+    "period": {
+     "value": "2026-08",
+     "quote": "Bulan: Agustus 2026"
+    },
+    "hire_date": {
+     "value": "2021-02-16",
+     "quote": "Tgl Bergabung: 16/02/2021"
+    },
+    "gross_pay": {
+     "value": 20160000,
+     "quote": "Total Penghasilan: Rp20.160.000"
+    },
+    "net_pay": {
+     "value": 18000000,
+     "quote": "Take Home Pay: Rp18.000.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.0003704312,
+    "input_tokens": 736,
+    "output_tokens": 245
+   }
+  },
+  "a68a84408ddbf8d82e0fdedf25b5d02bab397bd4ad5464c1b0648a6a42e95d71": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Lintas Sentosa Makmur",
+     "quote": "Pemberi Kerja: PT Lintas Sentosa Makmur"
+    },
+    "period": {
+     "value": "2026-09",
+     "quote": "Bulan: September 2026"
+    },
+    "hire_date": {
+     "value": "2021-02-16",
+     "quote": "Tgl Bergabung: 16/02/2021"
+    },
+    "gross_pay": {
+     "value": 20160000,
+     "quote": "Total Penghasilan: Rp20.160.000"
+    },
+    "net_pay": {
+     "value": 18000000,
+     "quote": "Take Home Pay: Rp18.000.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.000142807,
+    "input_tokens": 765,
+    "output_tokens": 241
+   }
+  },
+  "6dc098e148e5f85a7747e17ed4f88ff30bd00fad79479213daa13e26e05e6c5c": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Lintas Sentosa Makmur",
+     "quote": "Pemberi Kerja: PT Lintas Sentosa Makmur"
+    },
+    "period": {
+     "value": "2026-10",
+     "quote": "Bulan: Oktober 2026"
+    },
+    "hire_date": {
+     "value": "2021-02-16",
+     "quote": "Tgl Bergabung: 16/02/2021"
+    },
+    "gross_pay": {
+     "value": 20160000,
+     "quote": "Total Penghasilan: Rp20.160.000"
+    },
+    "net_pay": {
+     "value": 18000000,
+     "quote": "Take Home Pay: Rp18.000.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.00052375,
+    "input_tokens": 735,
+    "output_tokens": 340
+   }
+  },
+  "847a88a586d6c9cebade0251cdb91868eaf6277107e9017261d47a9ad58b97f2": {
+   "kind": "statement",
+   "fields": {
+    "bank": {
+     "value": "Bank Nusantara Mandiri",
+     "quote": "Bank Nusantara Mandiri"
+    },
+    "account_holder": {
+     "value": "Ayu Pratama",
+     "quote": "Rekening Koran: Ayu Pratama"
+    },
+    "period_start": {
+     "value": "2026-08-01",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "period_end": {
+     "value": "2026-10-31",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "salary_credits": [
+     {
+      "date": "2026-08-25",
+      "amount": 18000000,
+      "description": "GAJI PT LINTAS SENTOSA MAKMUR AGU 2026",
+      "quote": "25/08/2026 GAJI PT LINTAS SENTOSA MAKMUR AGU 2026 CR Rp18.000.000"
+     },
+     {
+      "date": "2026-09-25",
+      "amount": 18000000,
+      "description": "GAJI PT LINTAS SENTOSA MAKMUR SEP 2026",
+      "quote": "25/09/2026 GAJI PT LINTAS SENTOSA MAKMUR SEP 2026 CR Rp18.000.000"
+     },
+     {
+      "date": "2026-10-25",
+      "amount": 18000000,
+      "description": "GAJI PT LINTAS SENTOSA MAKMUR OKT 2026",
+      "quote": "25/10/2026 GAJI PT LINTAS SENTOSA MAKMUR OKT 2026 CR Rp18.000.000"
+     }
+    ],
+    "installment_debits": []
+   },
+   "usage": {
+    "cost_usd": 0.00155035,
+    "input_tokens": 453,
+    "output_tokens": 1853
+   }
+  },
+  "d2a4bab0c704b515400ed5749d0cf8eaa9d3e89729ab8c1ffd8f969b5ac2435f": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Mitra Boga Sejahtera",
+     "quote": "Perusahaan: PT Mitra Boga Sejahtera"
+    },
+    "period": {
+     "value": "2026-08",
+     "quote": "Periode: Agustus 2026"
+    },
+    "hire_date": {
+     "value": "2018-04-15",
+     "quote": "Tanggal Masuk: 15/04/2018"
+    },
+    "gross_pay": {
+     "value": 13440000,
+     "quote": "Gaji Kotor: Rp13.440.000"
+    },
+    "net_pay": {
+     "value": 12000000,
+     "quote": "Gaji Bersih: Rp12.000.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.00057155,
+    "input_tokens": 415,
+    "output_tokens": 612
+   }
+  },
+  "a1f487a6e72456b8fa8190228bfcad4f74f3d2c0e4bb15745ab22a0dd808b150": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Mitra Boga Sejahtera",
+     "quote": "Perusahaan: PT Mitra Boga Sejahtera"
+    },
+    "period": {
+     "value": "2026-09",
+     "quote": "Periode: September 2026"
+    },
+    "hire_date": {
+     "value": "2018-04-15",
+     "quote": "Tanggal Masuk: 15/04/2018"
+    },
+    "gross_pay": {
+     "value": 13440000,
+     "quote": "Gaji Kotor: Rp13.440.000"
+    },
+    "net_pay": {
+     "value": 12000000,
+     "quote": "Gaji Bersih: Rp12.000.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.00076975864,
+    "input_tokens": 414,
+    "output_tokens": 2563
+   }
+  },
+  "ae7f8dae35bec0b11eab2061292aa5f7412ea551aef35d1e23d7c1dbc7f3ebaa": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Mitra Boga Sejahtera",
+     "quote": "Perusahaan: PT Mitra Boga Sejahtera"
+    },
+    "period": {
+     "value": "2026-10",
+     "quote": "Periode: Oktober 2026"
+    },
+    "hire_date": {
+     "value": "2018-04-15",
+     "quote": "Tanggal Masuk: 15/04/2018"
+    },
+    "gross_pay": {
+     "value": 13440000,
+     "quote": "Gaji Kotor: Rp13.440.000"
+    },
+    "net_pay": {
+     "value": 12000000,
+     "quote": "Gaji Bersih: Rp12.000.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.000518592,
+    "input_tokens": 414,
+    "output_tokens": 1013
+   }
+  },
+  "1672015eef77867923e4bc3a04c83817151274385823cca148338f74cae291f3": {
+   "kind": "statement",
+   "fields": {
+    "bank": {
+     "value": "Bank Cahaya Pertiwi",
+     "quote": "Bank Cahaya Pertiwi"
+    },
+    "account_holder": {
+     "value": "Siti Saputra",
+     "quote": "Rekening Koran: Siti Saputra"
+    },
+    "period_start": {
+     "value": "2026-08-01",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "period_end": {
+     "value": "2026-10-31",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "salary_credits": [
+     {
+      "date": "2026-08-25",
+      "amount": 12000000,
+      "description": "GAJI PT MITRA BOGA SEJAHTERA AGU 2026",
+      "quote": "25/08/2026 | GAJI PT MITRA BOGA SEJAHTERA AGU 2026 | Masuk | Rp12.000.000"
+     },
+     {
+      "date": "2026-09-25",
+      "amount": 12000000,
+      "description": "GAJI PT MITRA BOGA SEJAHTERA SEP 2026",
+      "quote": "25/09/2026 | GAJI PT MITRA BOGA SEJAHTERA SEP 2026 | Masuk | Rp12.000.000"
+     },
+     {
+      "date": "2026-10-25",
+      "amount": 12000000,
+      "description": "GAJI PT MITRA BOGA SEJAHTERA OKT 2026",
+      "quote": "25/10/2026 | GAJI PT MITRA BOGA SEJAHTERA OKT 2026 | Masuk | Rp12.000.000"
+     }
+    ],
+    "installment_debits": []
+   },
+   "usage": {
+    "cost_usd": 0.000235782,
+    "input_tokens": 891,
+    "output_tokens": 559
+   }
+  },
+  "4d7381d455b6157bd951dcbe849203ca7e239dd5de329c564a7dc3d0e4cf58a1": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Sinar Jaya Abadi",
+     "quote": "Pemberi Kerja: PT Sinar Jaya Abadi"
+    },
+    "period": {
+     "value": "2026-08",
+     "quote": "Bulan: Agustus 2026"
+    },
+    "hire_date": {
+     "value": "2018-01-19",
+     "quote": "Tgl Bergabung: 19/01/2018"
+    },
+    "gross_pay": {
+     "value": 19040000,
+     "quote": "Total Penghasilan: Rp19.040.000"
+    },
+    "net_pay": {
+     "value": 17000000,
+     "quote": "Take Home Pay: Rp17.000.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.001165018,
+    "input_tokens": 411,
+    "output_tokens": 1285
+   }
+  },
+  "c042454d5bed59530ce23647362b376734af28f9ee9c5611b23bb4f7c475ea57": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Sinar Jaya Abadi",
+     "quote": "Pemberi Kerja: PT Sinar Jaya Abadi"
+    },
+    "period": {
+     "value": "2026-09",
+     "quote": "Bulan: September 2026"
+    },
+    "hire_date": {
+     "value": "2018-01-19",
+     "quote": "Tgl Bergabung: 19/01/2018"
+    },
+    "gross_pay": {
+     "value": 19040000,
+     "quote": "Total Penghasilan: Rp19.040.000"
+    },
+    "net_pay": {
+     "value": 17000000,
+     "quote": "Take Home Pay: Rp17.000.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.001827328,
+    "input_tokens": 410,
+    "output_tokens": 3631
+   }
+  },
+  "03e987b4f356b7d52fa07474bf07f143342c1abccf4cee651e7c9c1e084ac768": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Sinar Jaya Abadi",
+     "quote": "Pemberi Kerja: PT Sinar Jaya Abadi"
+    },
+    "period": {
+     "value": "2026-10",
+     "quote": "Bulan: Oktober 2026"
+    },
+    "hire_date": {
+     "value": "2018-01-19",
+     "quote": "Tgl Bergabung: 19/01/2018"
+    },
+    "gross_pay": {
+     "value": 19040000,
+     "quote": "Total Penghasilan: Rp19.040.000"
+    },
+    "net_pay": {
+     "value": 17000000,
+     "quote": "Take Home Pay: Rp17.000.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.000184868,
+    "input_tokens": 764,
+    "output_tokens": 322
+   }
+  },
+  "7569900189cfd50a9b6dc28738513306aedeb14c39e57c5d7054dd40f6582e96": {
+   "kind": "statement",
+   "fields": {
+    "bank": {
+     "value": "Bank Nusantara Mandiri",
+     "quote": "Bank Nusantara Mandiri"
+    },
+    "account_holder": {
+     "value": "Dewi Santoso",
+     "quote": "Rekening Koran: Dewi Santoso"
+    },
+    "period_start": {
+     "value": "2026-08-01",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "period_end": {
+     "value": "2026-10-31",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "salary_credits": [
+     {
+      "date": "2026-08-25",
+      "amount": 17000000,
+      "description": "GAJI PT SINAR JAYA ABADI AGU 2026",
+      "quote": "25/08/2026 GAJI PT SINAR JAYA ABADI AGU 2026 CR Rp17.000.000"
+     },
+     {
+      "date": "2026-09-25",
+      "amount": 17000000,
+      "description": "GAJI PT SINAR JAYA ABADI SEP 2026",
+      "quote": "25/09/2026 GAJI PT SINAR JAYA ABADI SEP 2026 CR Rp17.000.000"
+     },
+     {
+      "date": "2026-10-25",
+      "amount": 17000000,
+      "description": "GAJI PT SINAR JAYA ABADI OKT 2026",
+      "quote": "25/10/2026 GAJI PT SINAR JAYA ABADI OKT 2026 CR Rp17.000.000"
+     }
+    ],
+    "installment_debits": []
+   },
+   "usage": {
+    "cost_usd": 0.000234424,
+    "input_tokens": 872,
+    "output_tokens": 620
+   }
+  },
+  "5f7ecebabf22e46c37789c0cba4b9736c6be0fd297948126f0501da83dd86c33": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Karya Tirta Nusantara",
+     "quote": "Perusahaan: PT Karya Tirta Nusantara"
+    },
+    "period": {
+     "value": "2026-08",
+     "quote": "Periode: Agustus 2026"
+    },
+    "hire_date": {
+     "value": "2022-01-03",
+     "quote": "Tanggal Masuk: 03/01/2022"
+    },
+    "gross_pay": {
+     "value": 7840000,
+     "quote": "Gaji Kotor: Rp7.840.000"
+    },
+    "net_pay": {
+     "value": 7000000,
+     "quote": "Gaji Bersih: Rp7.000.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.001879486,
+    "input_tokens": 413,
+    "output_tokens": 2318
+   }
+  },
+  "89a0a6d36bc77d62c4f2a8b4e7346e7fc9fb4f17576e1352a50806af3788a618": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Karya Tirta Nusantara",
+     "quote": "Perusahaan: PT Karya Tirta Nusantara"
+    },
+    "period": {
+     "value": "2026-09",
+     "quote": "Periode: September 2026"
+    },
+    "hire_date": {
+     "value": "2022-01-03",
+     "quote": "Tanggal Masuk: 03/01/2022"
+    },
+    "gross_pay": {
+     "value": 7840000,
+     "quote": "Gaji Kotor: Rp7.840.000"
+    },
+    "net_pay": {
+     "value": 7000000,
+     "quote": "Gaji Bersih: Rp7.000.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.0025464,
+    "input_tokens": 412,
+    "output_tokens": 2019
+   }
+  },
+  "ad42fd3c7be264dec418e5a8c6fb530bcb1770331b680424c0ec000b25142978": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Karya Tirta Nusantara",
+     "quote": "Perusahaan: PT Karya Tirta Nusantara"
+    },
+    "period": {
+     "value": "2026-10",
+     "quote": "Periode: Oktober 2026"
+    },
+    "hire_date": {
+     "value": "2022-01-03",
+     "quote": "Tanggal Masuk: 03/01/2022"
+    },
+    "gross_pay": {
+     "value": 7840000,
+     "quote": "Gaji Kotor: Rp7.840.000"
+    },
+    "net_pay": {
+     "value": 7000000,
+     "quote": "Gaji Bersih: Rp7.000.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.00025876,
+    "input_tokens": 412,
+    "output_tokens": 930
+   }
+  },
+  "be5c244d6c981f34b07105a8e6f09a38aee505a5b018130a7cf5316a2c947a8e": {
+   "kind": "statement",
+   "fields": {
+    "bank": {
+     "value": "Bank Nusantara Mandiri",
+     "quote": "Bank Nusantara Mandiri"
+    },
+    "account_holder": {
+     "value": "Eko Nugroho",
+     "quote": "Rekening Koran: Eko Nugroho"
+    },
+    "period_start": {
+     "value": "2026-08-01",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "period_end": {
+     "value": "2026-10-31",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "salary_credits": [
+     {
+      "date": "2026-08-25",
+      "amount": 7840000,
+      "description": "GAJI PT KARYA TIRTA NUSANTARA AGU 2026",
+      "quote": "25/08/2026 GAJI PT KARYA TIRTA NUSANTARA AGU 2026 CR Rp7.840.000"
+     },
+     {
+      "date": "2026-09-25",
+      "amount": 7840000,
+      "description": "GAJI PT KARYA TIRTA NUSANTARA SEP 2026",
+      "quote": "25/09/2026 GAJI PT KARYA TIRTA NUSANTARA SEP 2026 CR Rp7.840.000"
+     },
+     {
+      "date": "2026-10-25",
+      "amount": 7840000,
+      "description": "GAJI PT KARYA TIRTA NUSANTARA OKT 2026",
+      "quote": "25/10/2026 GAJI PT KARYA TIRTA NUSANTARA OKT 2026 CR Rp7.840.000"
+     }
+    ],
+    "installment_debits": []
+   },
+   "usage": {
+    "cost_usd": 0.00149427264,
+    "input_tokens": 454,
+    "output_tokens": 5014
+   }
+  },
+  "3d2641bbe5a3a5f9d7d8afe2c17313d13bc67adbcde29e8568d3ba19ab93897c": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Mitra Boga Sejahtera",
+     "quote": "Pemberi Kerja: PT Mitra Boga Sejahtera"
+    },
+    "period": {
+     "value": "2026-08",
+     "quote": "Bulan: Agustus 2026"
+    },
+    "hire_date": {
+     "value": "2023-05-12",
+     "quote": "Tgl Bergabung: 12/05/2023"
+    },
+    "gross_pay": {
+     "value": 8400000,
+     "quote": "Total Penghasilan: Rp8.400.000"
+    },
+    "net_pay": {
+     "value": 7500000,
+     "quote": "Take Home Pay: Rp7.500.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.0015741744,
+    "input_tokens": 409,
+    "output_tokens": 3240
+   }
+  },
+  "566741aea0730767aefff082309d70071a772ba26b7225ff98147e29eeae52fc": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Mitra Boga Sejahtera",
+     "quote": "Pemberi Kerja: PT Mitra Boga Sejahtera"
+    },
+    "period": {
+     "value": "2026-09",
+     "quote": "Bulan: September 2026"
+    },
+    "hire_date": {
+     "value": "2023-05-12",
+     "quote": "Tgl Bergabung: 12/05/2023"
+    },
+    "gross_pay": {
+     "value": 8400000,
+     "quote": "Total Penghasilan: Rp8.400.000"
+    },
+    "net_pay": {
+     "value": 7500000,
+     "quote": "Take Home Pay: Rp7.500.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.00073594,
+    "input_tokens": 408,
+    "output_tokens": 2698
+   }
+  },
+  "2580b7b792c0c7848e76cea2c8a836d7335789e764170f8c0d5457fc43b700c6": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Mitra Boga Sejahtera",
+     "quote": "Pemberi Kerja: PT Mitra Boga Sejahtera"
+    },
+    "period": {
+     "value": "2026-10",
+     "quote": "Bulan: Oktober 2026"
+    },
+    "hire_date": {
+     "value": "2023-05-12",
+     "quote": "Tgl Bergabung: 12/05/2023"
+    },
+    "gross_pay": {
+     "value": 8400000,
+     "quote": "Total Penghasilan: Rp8.400.000"
+    },
+    "net_pay": {
+     "value": 7500000,
+     "quote": "Take Home Pay: Rp7.500.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.001062696,
+    "input_tokens": 408,
+    "output_tokens": 2102
+   }
+  },
+  "91d9ef71bc079fd533832b6a36e5dec12472032d051d83bfb30503e09596be53": {
+   "kind": "statement",
+   "fields": {
+    "bank": {
+     "value": "Bank Cahaya Pertiwi",
+     "quote": "Bank Cahaya Pertiwi"
+    },
+    "account_holder": {
+     "value": "Maya Santoso",
+     "quote": "Rekening Koran: Maya Santoso"
+    },
+    "period_start": {
+     "value": "2026-08-01",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "period_end": {
+     "value": "2026-10-31",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "salary_credits": [
+     {
+      "date": "2026-08-25",
+      "amount": 6600000,
+      "description": "GAJI PT MITRA BOGA SEJAHTERA AGU 2026",
+      "quote": "25/08/2026 | GAJI PT MITRA BOGA SEJAHTERA AGU 2026 | Masuk | Rp6.600.000"
+     },
+     {
+      "date": "2026-09-25",
+      "amount": 6600000,
+      "description": "GAJI PT MITRA BOGA SEJAHTERA SEP 2026",
+      "quote": "25/09/2026 | GAJI PT MITRA BOGA SEJAHTERA SEP 2026 | Masuk | Rp6.600.000"
+     },
+     {
+      "date": "2026-10-25",
+      "amount": 6600000,
+      "description": "GAJI PT MITRA BOGA SEJAHTERA OKT 2026",
+      "quote": "25/10/2026 | GAJI PT MITRA BOGA SEJAHTERA OKT 2026 | Masuk | Rp6.600.000"
+     }
+    ],
+    "installment_debits": []
+   },
+   "usage": {
+    "cost_usd": 0.00071321264,
+    "input_tokens": 461,
+    "output_tokens": 2355
+   }
+  },
+  "625cdbdea3b436ae176f4ad7fdc566a5b7e18d7d961afeb8adbcd0bd6d087b2b": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Sinar Jaya Abadi",
+     "quote": "Perusahaan: PT Sinar Jaya Abadi"
+    },
+    "period": {
+     "value": "2026-08",
+     "quote": "Periode: Agustus 2026"
+    },
+    "hire_date": {
+     "value": "2018-08-15",
+     "quote": "Tanggal Masuk: 15/08/2018"
+    },
+    "gross_pay": {
+     "value": 11760000,
+     "quote": "Gaji Kotor: Rp11.760.000"
+    },
+    "net_pay": {
+     "value": 10500000,
+     "quote": "Gaji Bersih: Rp10.500.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.000576618,
+    "input_tokens": 414,
+    "output_tokens": 1880
+   }
+  },
+  "34740bc06239cf67f2c96adf76232a395bf7d1796b3155b010a72e8055addd67": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Sinar Jaya Abadi",
+     "quote": "Perusahaan: PT Sinar Jaya Abadi"
+    },
+    "period": {
+     "value": "2026-09",
+     "quote": "Periode: September 2026"
+    },
+    "hire_date": {
+     "value": "2018-08-15",
+     "quote": "Tanggal Masuk: 15/08/2018"
+    },
+    "gross_pay": {
+     "value": 11760000,
+     "quote": "Gaji Kotor: Rp11.760.000"
+    },
+    "net_pay": {
+     "value": 10500000,
+     "quote": "Gaji Bersih: Rp10.500.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.001297026,
+    "input_tokens": 413,
+    "output_tokens": 2570
+   }
+  },
+  "599b7dcffe952d7ca478955577da276cb59b1a0cf466ad548e4ca0a491491b95": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Sinar Jaya Abadi",
+     "quote": "Perusahaan: PT Sinar Jaya Abadi"
+    },
+    "period": {
+     "value": "2026-10",
+     "quote": "Periode: Oktober 2026"
+    },
+    "hire_date": {
+     "value": "2018-08-15",
+     "quote": "Tanggal Masuk: 15/08/2018"
+    },
+    "gross_pay": {
+     "value": 11760000,
+     "quote": "Gaji Kotor: Rp11.760.000"
+    },
+    "net_pay": {
+     "value": 10500000,
+     "quote": "Gaji Bersih: Rp10.500.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.000154365,
+    "input_tokens": 767,
+    "output_tokens": 263
+   }
+  },
+  "f4686d947753b10bbf6d4911406ffb4afc21be162320c842511be5b3476f009c": {
+   "kind": "statement",
+   "fields": {
+    "bank": {
+     "value": "Bank Nusantara Mandiri",
+     "quote": "Bank Nusantara Mandiri"
+    },
+    "account_holder": {
+     "value": "Tono Saputra",
+     "quote": "Rekening Koran: Tono Saputra"
+    },
+    "period_start": {
+     "value": "2026-08-01",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "period_end": {
+     "value": "2026-10-31",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "salary_credits": [
+     {
+      "date": "2026-08-25",
+      "amount": 12600000,
+      "description": "GAJI PT SINAR JAYA ABADI AGU 2026",
+      "quote": "25/08/2026 GAJI PT SINAR JAYA ABADI AGU 2026 CR Rp12.600.000"
+     },
+     {
+      "date": "2026-09-25",
+      "amount": 12600000,
+      "description": "GAJI PT SINAR JAYA ABADI SEP 2026",
+      "quote": "25/09/2026 GAJI PT SINAR JAYA ABADI SEP 2026 CR Rp12.600.000"
+     },
+     {
+      "date": "2026-10-25",
+      "amount": 12600000,
+      "description": "GAJI PT SINAR JAYA ABADI OKT 2026",
+      "quote": "25/10/2026 GAJI PT SINAR JAYA ABADI OKT 2026 CR Rp12.600.000"
+     }
+    ],
+    "installment_debits": []
+   },
+   "usage": {
+    "cost_usd": 0.00054821,
+    "input_tokens": 845,
+    "output_tokens": 598
+   }
+  },
+  "d7aeeb3e42579ee7c2c23fc53a894faa4d301a6681ac44f50139ca94dd1a5281": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Sinar Jaya Abadi",
+     "quote": "Perusahaan: PT Sinar Jaya Abadi"
+    },
+    "period": {
+     "value": "2026-08",
+     "quote": "Periode: Agustus 2026"
+    },
+    "hire_date": {
+     "value": "2019-02-24",
+     "quote": "Tanggal Masuk: 24/02/2019"
+    },
+    "gross_pay": {
+     "value": 8960000,
+     "quote": "Gaji Kotor: Rp8.960.000"
+    },
+    "net_pay": {
+     "value": 8000000,
+     "quote": "Gaji Bersih: Rp8.000.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.000435288,
+    "input_tokens": 413,
+    "output_tokens": 1417
+   }
+  },
+  "664f99f957066d3ff0802064759c8879b14545d0667aa7d4ab1ec47ab8a05a96": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Sinar Jaya Abadi",
+     "quote": "Perusahaan: PT Sinar Jaya Abadi"
+    },
+    "period": {
+     "value": "2026-09",
+     "quote": "Periode: September 2026"
+    },
+    "hire_date": {
+     "value": "2019-02-24",
+     "quote": "Tanggal Masuk: 24/02/2019"
+    },
+    "gross_pay": {
+     "value": 8960000,
+     "quote": "Gaji Kotor: Rp8.960.000"
+    },
+    "net_pay": {
+     "value": 8000000,
+     "quote": "Gaji Bersih: Rp8.000.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.0002508,
+    "input_tokens": 736,
+    "output_tokens": 234
+   }
+  },
+  "0d891a357ce07d295869a0bd336fde1e52106e258062ff50dd62a71ab2929876": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Sinar Jaya Abadi",
+     "quote": "Perusahaan: PT Sinar Jaya Abadi"
+    },
+    "period": {
+     "value": "2026-10",
+     "quote": "Periode: Oktober 2026"
+    },
+    "hire_date": {
+     "value": "2019-02-24",
+     "quote": "Tanggal Masuk: 24/02/2019"
+    },
+    "gross_pay": {
+     "value": 8960000,
+     "quote": "Gaji Kotor: Rp8.960.000"
+    },
+    "net_pay": {
+     "value": 8000000,
+     "quote": "Gaji Bersih: Rp8.000.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.000846918,
+    "input_tokens": 387,
+    "output_tokens": 1314
+   }
+  },
+  "71d63ccbe482701bc3d382ccde8b5fd592953fab74e2c26b7421dd3260231a09": {
+   "kind": "statement",
+   "fields": {
+    "bank": {
+     "value": "Bank Cahaya Pertiwi",
+     "quote": "Bank Cahaya Pertiwi"
+    },
+    "account_holder": {
+     "value": "Agus Wulandari",
+     "quote": "Rekening Koran: Agus Wulandari"
+    },
+    "period_start": {
+     "value": "2026-08-01",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "period_end": {
+     "value": "2026-10-31",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "salary_credits": [
+     {
+      "date": "2026-08-25",
+      "amount": 8000000,
+      "description": "GAJI PT SINAR JAYA ABADI AGU 2026",
+      "quote": "25/08/2026 | GAJI PT SINAR JAYA ABADI AGU 2026 | Masuk | Rp8.000.000"
+     },
+     {
+      "date": "2026-09-25",
+      "amount": 8000000,
+      "description": "GAJI PT SINAR JAYA ABADI SEP 2026",
+      "quote": "25/09/2026 | GAJI PT SINAR JAYA ABADI SEP 2026 | Masuk | Rp8.000.000"
+     },
+     {
+      "date": "2026-10-25",
+      "amount": 8000000,
+      "description": "GAJI PT SINAR JAYA ABADI OKT 2026",
+      "quote": "25/10/2026 | GAJI PT SINAR JAYA ABADI OKT 2026 | Masuk | Rp8.000.000"
+     }
+    ],
+    "installment_debits": []
+   },
+   "usage": {
+    "cost_usd": 0.000970832,
+    "input_tokens": 458,
+    "output_tokens": 1922
+   }
+  },
+  "71bc65094c9358a32a82fbcc2bb97f540ebc93fd728300b832aeb053b103edc7": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Mitra Boga Sejahtera",
+     "quote": "Pemberi Kerja: PT Mitra Boga Sejahtera"
+    },
+    "period": {
+     "value": "2026-08",
+     "quote": "Bulan: Agustus 2026"
+    },
+    "hire_date": {
+     "value": "2022-01-07",
+     "quote": "Tgl Bergabung: 07/01/2022"
+    },
+    "gross_pay": {
+     "value": 10640000,
+     "quote": "Total Penghasilan: Rp10.640.000"
+    },
+    "net_pay": {
+     "value": 9500000,
+     "quote": "Take Home Pay: Rp9.500.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.00058355864,
+    "input_tokens": 413,
+    "output_tokens": 1930
+   }
+  },
+  "4dc10b703a7da2d30ba1de31ee4775cb3fc677516444458bde1e189a1e5e6214": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Mitra Boga Sejahtera",
+     "quote": "Pemberi Kerja: PT Mitra Boga Sejahtera"
+    },
+    "period": {
+     "value": "2026-09",
+     "quote": "Bulan: September 2026"
+    },
+    "hire_date": {
+     "value": "2022-01-07",
+     "quote": "Tgl Bergabung: 07/01/2022"
+    },
+    "gross_pay": {
+     "value": 10640000,
+     "quote": "Total Penghasilan: Rp10.640.000"
+    },
+    "net_pay": {
+     "value": 9500000,
+     "quote": "Take Home Pay: Rp9.500.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.0002766,
+    "input_tokens": 736,
+    "output_tokens": 277
+   }
+  },
+  "3b98060d050e3ce25f3045de3f3ed0c96a8bc43f03de316047603452b169b0ae": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Mitra Boga Sejahtera",
+     "quote": "Pemberi Kerja: PT Mitra Boga Sejahtera"
+    },
+    "period": {
+     "value": "2026-10",
+     "quote": "Bulan: Oktober 2026"
+    },
+    "hire_date": {
+     "value": "2022-01-07",
+     "quote": "Tgl Bergabung: 07/01/2022"
+    },
+    "gross_pay": {
+     "value": 10640000,
+     "quote": "Total Penghasilan: Rp10.640.000"
+    },
+    "net_pay": {
+     "value": 9500000,
+     "quote": "Take Home Pay: Rp9.500.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.000211824,
+    "input_tokens": 736,
+    "output_tokens": 260
+   }
+  },
+  "fd43a3951a32ee84de0141671379f909d93fa641cc60edb2e608a1354fdbe6b3": {
+   "kind": "statement",
+   "fields": {
+    "bank": {
+     "value": "Bank Nusantara Mandiri",
+     "quote": "Bank Nusantara Mandiri"
+    },
+    "account_holder": {
+     "value": "Hadi Lestari",
+     "quote": "Rekening Koran: Hadi Lestari"
+    },
+    "period_start": {
+     "value": "2026-08-01",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "period_end": {
+     "value": "2026-10-31",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "salary_credits": [
+     {
+      "date": "2026-08-25",
+      "amount": 9500000,
+      "description": "GAJI PT MITRA BOGA SEJAHTERA AGU 2026 CR",
+      "quote": "25/08/2026 GAJI PT MITRA BOGA SEJAHTERA AGU 2026 CR Rp9.500.000"
+     },
+     {
+      "date": "2026-09-25",
+      "amount": 9500000,
+      "description": "GAJI PT MITRA BOGA SEJAHTERA SEP 2026 CR",
+      "quote": "25/09/2026 GAJI PT MITRA BOGA SEJAHTERA SEP 2026 CR Rp9.500.000"
+     },
+     {
+      "date": "2026-10-25",
+      "amount": 9500000,
+      "description": "GAJI PT MITRA BOGA SEJAHTERA OKT 2026 CR",
+      "quote": "25/10/2026 GAJI PT MITRA BOGA SEJAHTERA OKT 2026 CR Rp9.500.000"
+     }
+    ],
+    "installment_debits": []
+   },
+   "usage": {
+    "cost_usd": 0.00055425,
+    "input_tokens": 851,
+    "output_tokens": 711
+   }
+  },
+  "ff14f3e7ba0a155117a23caa4dd5a2225e823ca63eec0078095704ef97851461": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Sinar Jaya Abadi",
+     "quote": "Perusahaan: PT Sinar Jaya Abadi"
+    },
+    "period": {
+     "value": "2026-09",
+     "quote": "Periode: September 2026"
+    },
+    "hire_date": {
+     "value": "2024-09-10",
+     "quote": "Tanggal Masuk: 10/09/2024"
+    },
+    "gross_pay": {
+     "value": 11200000,
+     "quote": "Gaji Kotor: Rp11.200.000"
+    },
+    "net_pay": {
+     "value": 10000000,
+     "quote": "Gaji Bersih: Rp10.000.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.001042668,
+    "input_tokens": 412,
+    "output_tokens": 1149
+   }
+  },
+  "5db2f1441ec6a1894b47203bd9cb62865c853a1d5eccee27ee69664379a6255c": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Sinar Jaya Abadi",
+     "quote": "Perusahaan: PT Sinar Jaya Abadi"
+    },
+    "period": {
+     "value": "2026-10",
+     "quote": "Periode: Oktober 2026"
+    },
+    "hire_date": {
+     "value": "2024-09-10",
+     "quote": "Tanggal Masuk: 10/09/2024"
+    },
+    "gross_pay": {
+     "value": 11200000,
+     "quote": "Gaji Kotor: Rp11.200.000"
+    },
+    "net_pay": {
+     "value": 10000000,
+     "quote": "Gaji Bersih: Rp10.000.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.00028765,
+    "input_tokens": 412,
+    "output_tokens": 1037
+   }
+  },
+  "927a80722a67eea3c8d8acdacff7d930d47d6e3c869fdbba60030f21539cc6ce": {
+   "kind": "statement",
+   "fields": {
+    "bank": {
+     "value": "Bank Nusantara Mandiri",
+     "quote": "Bank Nusantara Mandiri"
+    },
+    "account_holder": {
+     "value": "Eko Hartono",
+     "quote": "Rekening Koran: Eko Hartono"
+    },
+    "period_start": {
+     "value": "2026-08-01",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "period_end": {
+     "value": "2026-10-31",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "salary_credits": [
+     {
+      "date": "2026-09-25",
+      "amount": 10000000,
+      "description": "GAJI PT SINAR JAYA ABADI SEP 2026",
+      "quote": "25/09/2026 GAJI PT SINAR JAYA ABADI SEP 2026 CR Rp10.000.000"
+     },
+     {
+      "date": "2026-10-25",
+      "amount": 10000000,
+      "description": "GAJI PT SINAR JAYA ABADI OKT 2026",
+      "quote": "25/10/2026 GAJI PT SINAR JAYA ABADI OKT 2026 CR Rp10.000.000"
+     }
+    ],
+    "installment_debits": []
+   },
+   "usage": {
+    "cost_usd": 0.002099109,
+    "input_tokens": 415,
+    "output_tokens": 6956
+   }
+  },
+  "aae8eb92855ea6a0c1339a622f11b1e6da54f981739d7d7e3f11a451c78105a2": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Karya Tirta Nusantara",
+     "quote": "Pemberi Kerja: PT Karya Tirta Nusantara"
+    },
+    "period": {
+     "value": "2026-09",
+     "quote": "Bulan: September 2026"
+    },
+    "hire_date": {
+     "value": "2019-06-25",
+     "quote": "Tgl Bergabung: 25/06/2019"
+    },
+    "gross_pay": {
+     "value": 12320000,
+     "quote": "Total Penghasilan: Rp12.320.000"
+    },
+    "net_pay": {
+     "value": 11000000,
+     "quote": "Take Home Pay: Rp11.000.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.00023144464,
+    "input_tokens": 411,
+    "output_tokens": 733
+   }
+  },
+  "c0221ecf62e8e2d1407eeaf1ba3a94661abeb3f3632c3d791d86480cf814634f": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Karya Tirta Nusantara",
+     "quote": "Pemberi Kerja: PT Karya Tirta Nusantara"
+    },
+    "period": {
+     "value": "2026-10",
+     "quote": "Bulan: Oktober 2026"
+    },
+    "hire_date": {
+     "value": "2019-06-25",
+     "quote": "Tgl Bergabung: 25/06/2019"
+    },
+    "gross_pay": {
+     "value": 12320000,
+     "quote": "Total Penghasilan: Rp12.320.000"
+    },
+    "net_pay": {
+     "value": 11000000,
+     "quote": "Take Home Pay: Rp11.000.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.0028533,
+    "input_tokens": 411,
+    "output_tokens": 2275
+   }
+  },
+  "fa8465ca4c2adc8313fac7c585be175f19461f20be89810d66d4cb9b7e3bd48b": {
+   "kind": "statement",
+   "fields": {
+    "bank": {
+     "value": "Bank Cahaya Pertiwi",
+     "quote": "Bank Cahaya Pertiwi"
+    },
+    "account_holder": {
+     "value": "Tono Pratama",
+     "quote": "Rekening Koran: Tono Pratama"
+    },
+    "period_start": {
+     "value": "2026-08-01",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "period_end": {
+     "value": "2026-10-31",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "salary_credits": [
+     {
+      "date": "2026-09-25",
+      "amount": 11000000,
+      "description": "GAJI PT KARYA TIRTA NUSANTARA SEP 2026",
+      "quote": "25/09/2026 | GAJI PT KARYA TIRTA NUSANTARA SEP 2026 | Masuk | Rp11.000.000"
+     },
+     {
+      "date": "2026-10-25",
+      "amount": 11000000,
+      "description": "GAJI PT KARYA TIRTA NUSANTARA OKT 2026",
+      "quote": "25/10/2026 | GAJI PT KARYA TIRTA NUSANTARA OKT 2026 | Masuk | Rp11.000.000"
+     }
+    ],
+    "installment_debits": []
+   },
+   "usage": {
+    "cost_usd": 0.00072124864,
+    "input_tokens": 429,
+    "output_tokens": 2393
+   }
+  },
+  "47b003dd3b0412273591b57d5d85029d3505e60aeaf7e14fbc307b83df9b3124": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Mitra Boga Sejahtera",
+     "quote": "Perusahaan: PT Mitra Boga Sejahtera"
+    },
+    "period": {
+     "value": "2026-07",
+     "quote": "Periode: Juli 2026"
+    },
+    "hire_date": {
+     "value": "2022-04-26",
+     "quote": "Tanggal Masuk: 26/04/2022"
+    },
+    "gross_pay": {
+     "value": 12320000,
+     "quote": "Gaji Kotor: Rp12.320.000"
+    },
+    "net_pay": {
+     "value": 11000000,
+     "quote": "Gaji Bersih: Rp11.000.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.0002187,
+    "input_tokens": 414,
+    "output_tokens": 220
+   }
+  },
+  "6e0b0dcb660f42ead5eb3462032a72dd739a5ce08f2f1f5080217a213715ccf7": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Mitra Boga Sejahtera",
+     "quote": "Perusahaan: PT Mitra Boga Sejahtera"
+    },
+    "period": {
+     "value": "2026-09",
+     "quote": "Periode: September 2026"
+    },
+    "hire_date": {
+     "value": "2022-04-26",
+     "quote": "Tanggal Masuk: 26/04/2022"
+    },
+    "gross_pay": {
+     "value": 12320000,
+     "quote": "Gaji Kotor: Rp12.320.000"
+    },
+    "net_pay": {
+     "value": 11000000,
+     "quote": "Gaji Bersih: Rp11.000.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.000367248,
+    "input_tokens": 414,
+    "output_tokens": 718
+   }
+  },
+  "18f4e51e6356aabb8949f4c60f5d1e2da34081fd4fa2142667ebab569598f53c": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Mitra Boga Sejahtera",
+     "quote": "Perusahaan: PT Mitra Boga Sejahtera"
+    },
+    "period": {
+     "value": "2026-10",
+     "quote": "Periode: Oktober 2026"
+    },
+    "hire_date": {
+     "value": "2022-04-26",
+     "quote": "Tanggal Masuk: 26/04/2022"
+    },
+    "gross_pay": {
+     "value": 12320000,
+     "quote": "Gaji Kotor: Rp12.320.000"
+    },
+    "net_pay": {
+     "value": 11000000,
+     "quote": "Gaji Bersih: Rp11.000.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.00019459,
+    "input_tokens": 414,
+    "output_tokens": 692
+   }
+  },
+  "b7671f08169d890be39dddc55510f4f3f4e645c5fcf3e6a58feab94636cd5e41": {
+   "kind": "statement",
+   "fields": {
+    "bank": {
+     "value": "Bank Cahaya Pertiwi",
+     "quote": "Bank Cahaya Pertiwi"
+    },
+    "account_holder": {
+     "value": "Wati Lestari",
+     "quote": "Rekening Koran: Wati Lestari"
+    },
+    "period_start": {
+     "value": "2026-07-01",
+     "quote": "Periode: 01/07/2026 - 31/10/2026"
+    },
+    "period_end": {
+     "value": "2026-10-31",
+     "quote": "Periode: 01/07/2026 - 31/10/2026"
+    },
+    "salary_credits": [
+     {
+      "date": "2026-07-25",
+      "amount": 11000000,
+      "description": "GAJI PT MITRA BOGA SEJAHTERA JUL 2026",
+      "quote": "25/07/2026 | GAJI PT MITRA BOGA SEJAHTERA JUL 2026 | Masuk | Rp11.000.000"
+     },
+     {
+      "date": "2026-09-25",
+      "amount": 11000000,
+      "description": "GAJI PT MITRA BOGA SEJAHTERA SEP 2026",
+      "quote": "25/09/2026 | GAJI PT MITRA BOGA SEJAHTERA SEP 2026 | Masuk | Rp11.000.000"
+     },
+     {
+      "date": "2026-10-25",
+      "amount": 11000000,
+      "description": "GAJI PT MITRA BOGA SEJAHTERA OKT 2026",
+      "quote": "25/10/2026 | GAJI PT MITRA BOGA SEJAHTERA OKT 2026 | Masuk | Rp11.000.000"
+     }
+    ],
+    "installment_debits": []
+   },
+   "usage": {
+    "cost_usd": 0.000241509,
+    "input_tokens": 463,
+    "output_tokens": 752
+   }
+  },
+  "2419c97e252888f26070203a3104405b403e3db9949c56f692bcd1c244c29313": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Mitra Boga Sejahtera",
+     "quote": "Perusahaan: PT Mitra Boga Sejahtera"
+    },
+    "period": {
+     "value": "2026-08",
+     "quote": "Periode: Agustus 2026"
+    },
+    "hire_date": {
+     "value": "2026-03-02",
+     "quote": "Tanggal Masuk: 02/03/2026"
+    },
+    "gross_pay": {
+     "value": 12880000,
+     "quote": "Gaji Kotor: Rp12.880.000"
+    },
+    "net_pay": {
+     "value": 11500000,
+     "quote": "Gaji Bersih: Rp11.500.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.0008391744,
+    "input_tokens": 416,
+    "output_tokens": 1707
+   }
+  },
+  "3e872224b83040a1856680d0a3baaa5ee4c1422e9f71b62d58ef89ebc95f915f": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Mitra Boga Sejahtera",
+     "quote": "Perusahaan: PT Mitra Boga Sejahtera"
+    },
+    "period": {
+     "value": "2026-09",
+     "quote": "Periode: September 2026"
+    },
+    "hire_date": {
+     "value": "2026-03-02",
+     "quote": "Tanggal Masuk: 02/03/2026"
+    },
+    "gross_pay": {
+     "value": 12880000,
+     "quote": "Gaji Kotor: Rp12.880.000"
+    },
+    "net_pay": {
+     "value": 11500000,
+     "quote": "Gaji Bersih: Rp11.500.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.000439908,
+    "input_tokens": 415,
+    "output_tokens": 1432
+   }
+  },
+  "d2b9a1c45b9345d369a28d670f87fb563e98e1c6ddc057ddfd965dcc588499e3": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Mitra Boga Sejahtera",
+     "quote": "Perusahaan: PT Mitra Boga Sejahtera"
+    },
+    "period": {
+     "value": "2026-10",
+     "quote": "Periode: Oktober 2026"
+    },
+    "hire_date": {
+     "value": "2026-03-02",
+     "quote": "Tanggal Masuk: 02/03/2026"
+    },
+    "gross_pay": {
+     "value": 12880000,
+     "quote": "Gaji Kotor: Rp12.880.000"
+    },
+    "net_pay": {
+     "value": 11500000,
+     "quote": "Gaji Bersih: Rp11.500.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.000221754,
+    "input_tokens": 739,
+    "output_tokens": 275
+   }
+  },
+  "7427f79fc8fb83275afbec53d9f210295e94f09ed789030b5a2db78e9deaf2fe": {
+   "kind": "statement",
+   "fields": {
+    "bank": {
+     "value": "Bank Nusantara Mandiri",
+     "quote": "Bank Nusantara Mandiri"
+    },
+    "account_holder": {
+     "value": "Siti Wulandari",
+     "quote": "Rekening Koran: Siti Wulandari"
+    },
+    "period_start": {
+     "value": "2026-08-01",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "period_end": {
+     "value": "2026-10-31",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "salary_credits": [
+     {
+      "date": "2026-08-25",
+      "amount": 11500000,
+      "description": "GAJI PT MITRA BOGA SEJAHTERA AGU 2026",
+      "quote": "25/08/2026 GAJI PT MITRA BOGA SEJAHTERA AGU 2026 CR Rp11.500.000"
+     },
+     {
+      "date": "2026-09-25",
+      "amount": 11500000,
+      "description": "GAJI PT MITRA BOGA SEJAHTERA SEP 2026",
+      "quote": "25/09/2026 GAJI PT MITRA BOGA SEJAHTERA SEP 2026 CR Rp11.500.000"
+     },
+     {
+      "date": "2026-10-25",
+      "amount": 11500000,
+      "description": "GAJI PT MITRA BOGA SEJAHTERA OKT 2026",
+      "quote": "25/10/2026 GAJI PT MITRA BOGA SEJAHTERA OKT 2026 CR Rp11.500.000"
+     }
+    ],
+    "installment_debits": []
+   },
+   "usage": {
+    "cost_usd": 0.00024163664,
+    "input_tokens": 452,
+    "output_tokens": 754
+   }
+  },
+  "3b006e481415ef098d09ae1d1cc31f92659e47a9b36a0a422cfb3cda0a19563c": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Karya Tirta Nusantara",
+     "quote": "Pemberi Kerja: PT Karya Tirta Nusantara"
+    },
+    "period": {
+     "value": "2026-08",
+     "quote": "Bulan: Agustus 2026"
+    },
+    "hire_date": {
+     "value": "2026-01-12",
+     "quote": "Tgl Bergabung: 12/01/2026"
+    },
+    "gross_pay": {
+     "value": 6720000,
+     "quote": "Total Penghasilan: Rp6.720.000"
+    },
+    "net_pay": {
+     "value": 6000000,
+     "quote": "Take Home Pay: Rp6.000.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 9.8666e-05,
+    "input_tokens": 766,
+    "output_tokens": 156
+   }
+  },
+  "36188c9060721e6139bb83b96effbedaf43e882311067559c21bf666fb57f4ac": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Karya Tirta Nusantara",
+     "quote": "Pemberi Kerja: PT Karya Tirta Nusantara"
+    },
+    "period": {
+     "value": "2026-09",
+     "quote": "Bulan: September 2026"
+    },
+    "hire_date": {
+     "value": "2026-01-12",
+     "quote": "Tgl Bergabung: 12/01/2026"
+    },
+    "gross_pay": {
+     "value": 6720000,
+     "quote": "Total Penghasilan: Rp6.720.000"
+    },
+    "net_pay": {
+     "value": 6000000,
+     "quote": "Take Home Pay: Rp6.000.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.001207318,
+    "input_tokens": 411,
+    "output_tokens": 1332
+   }
+  },
+  "34684fbc1ff82d4a97b7d9ade1b9c186d5f0ed248b0981d11f6e5f0aef053865": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Karya Tirta Nusantara",
+     "quote": "Pemberi Kerja: PT Karya Tirta Nusantara"
+    },
+    "period": {
+     "value": "2026-10",
+     "quote": "Bulan: Oktober 2026"
+    },
+    "hire_date": {
+     "value": "2026-01-12",
+     "quote": "Tgl Bergabung: 12/01/2026"
+    },
+    "gross_pay": {
+     "value": 6720000,
+     "quote": "Total Penghasilan: Rp6.720.000"
+    },
+    "net_pay": {
+     "value": 6000000,
+     "quote": "Take Home Pay: Rp6.000.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.000232074,
+    "input_tokens": 735,
+    "output_tokens": 293
+   }
+  },
+  "762d1e67b72706eb93fcb12bfc6e88c18c3a9c70cecc2ba5b284397430bb1ae7": {
+   "kind": "statement",
+   "fields": {
+    "bank": {
+     "value": "Bank Cahaya Pertiwi",
+     "quote": "Bank Cahaya Pertiwi"
+    },
+    "account_holder": {
+     "value": "Ayu Wulandari",
+     "quote": "Rekening Koran: Ayu Wulandari"
+    },
+    "period_start": {
+     "value": "2026-08-01",
+     "quote": "01/08/2026"
+    },
+    "period_end": {
+     "value": "2026-10-31",
+     "quote": "31/10/2026"
+    },
+    "salary_credits": [
+     {
+      "date": "2026-08-25",
+      "amount": 6000000,
+      "description": "GAJI PT KARYA TIRTA NUSANTARA AGU 2026",
+      "quote": "25/08/2026 | GAJI PT KARYA TIRTA NUSANTARA AGU 2026 | Masuk | Rp6.000.000"
+     },
+     {
+      "date": "2026-09-25",
+      "amount": 6000000,
+      "description": "GAJI PT KARYA TIRTA NUSANTARA SEP 2026",
+      "quote": "25/09/2026 | GAJI PT KARYA TIRTA NUSANTARA SEP 2026 | Masuk | Rp6.000.000"
+     },
+     {
+      "date": "2026-10-25",
+      "amount": 6000000,
+      "description": "GAJI PT KARYA TIRTA NUSANTARA OKT 2026",
+      "quote": "25/10/2026 | GAJI PT KARYA TIRTA NUSANTARA OKT 2026 | Masuk | Rp6.000.000"
+     }
+    ],
+    "installment_debits": []
+   },
+   "usage": {
+    "cost_usd": 0.00214759,
+    "input_tokens": 467,
+    "output_tokens": 4264
+   }
+  },
+  "0dd957cc364af991f65e916fa256f580118564cd9bdd72993d7c5def1486d685": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Mitra Boga Sejahtera",
+     "quote": "Perusahaan: PT Mitra Boga Sejahtera"
+    },
+    "period": {
+     "value": "2026-08",
+     "quote": "Periode: Agustus 2026"
+    },
+    "hire_date": {
+     "value": "2021-12-12",
+     "quote": "Tanggal Masuk: 12/12/2021"
+    },
+    "gross_pay": {
+     "value": 10080000,
+     "quote": "Gaji Kotor: Rp10.080.000"
+    },
+    "net_pay": {
+     "value": 9000000,
+     "quote": "Gaji Bersih: Rp9.000.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.00062479,
+    "input_tokens": 416,
+    "output_tokens": 2285
+   }
+  },
+  "d54e2d9f066eabf6fc98e265e3807f47761cb3a10dfa25446722e740d73d7691": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Mitra Boga Sejahtera",
+     "quote": "Perusahaan: PT Mitra Boga Sejahtera"
+    },
+    "period": {
+     "value": "2026-09",
+     "quote": "Periode: September 2026"
+    },
+    "hire_date": {
+     "value": "2021-12-12",
+     "quote": "Tanggal Masuk: 12/12/2021"
+    },
+    "gross_pay": {
+     "value": 10080000,
+     "quote": "Gaji Kotor: Rp10.080.000"
+    },
+    "net_pay": {
+     "value": 9000000,
+     "quote": "Gaji Bersih: Rp9.000.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.000159926458,
+    "input_tokens": 826,
+    "output_tokens": 325
+   }
+  },
+  "fca4c3b4cc113793da5dc133d36292fbfe37a3f381227fd8ea3c2096ddb5b558": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Mitra Boga Sejahtera",
+     "quote": "Perusahaan: PT Mitra Boga Sejahtera"
+    },
+    "period": {
+     "value": "2026-10",
+     "quote": "Periode: Oktober 2026"
+    },
+    "hire_date": {
+     "value": "2021-12-12",
+     "quote": "Tanggal Masuk: 12/12/2021"
+    },
+    "gross_pay": {
+     "value": 10080000,
+     "quote": "Gaji Kotor: Rp10.080.000"
+    },
+    "net_pay": {
+     "value": 9000000,
+     "quote": "Gaji Bersih: Rp9.000.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.000799818,
+    "input_tokens": 415,
+    "output_tokens": 879
+   }
+  },
+  "5f6bc990165bd4f271ca153119ece29798864a77a9968299201ac6fcee166981": {
+   "kind": "statement",
+   "fields": {
+    "bank": {
+     "value": "Bank Cahaya Pertiwi",
+     "quote": "Bank Cahaya Pertiwi"
+    },
+    "account_holder": {
+     "value": "Rina Wulandari",
+     "quote": "Rekening Koran: Rina Wulandari"
+    },
+    "period_start": {
+     "value": "2026-08-01",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "period_end": {
+     "value": "2026-10-31",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "salary_credits": [
+     {
+      "date": "2026-08-25",
+      "amount": 9000000,
+      "description": "GAJI PT MITRA BOGA SEJAHTERA AGU 2026",
+      "quote": "25/08/2026 | GAJI PT MITRA BOGA SEJAHTERA AGU 2026 | Masuk | Rp9.000.000"
+     },
+     {
+      "date": "2026-09-25",
+      "amount": 9000000,
+      "description": "GAJI PT MITRA BOGA SEJAHTERA SEP 2026",
+      "quote": "25/09/2026 | GAJI PT MITRA BOGA SEJAHTERA SEP 2026 | Masuk | Rp9.000.000"
+     },
+     {
+      "date": "2026-10-25",
+      "amount": 9000000,
+      "description": "GAJI PT MITRA BOGA SEJAHTERA OKT 2026",
+      "quote": "25/10/2026 | GAJI PT MITRA BOGA SEJAHTERA OKT 2026 | Masuk | Rp9.000.000"
+     }
+    ],
+    "installment_debits": [
+     {
+      "date": "2026-08-05",
+      "amount": 2100000,
+      "description": "ANGSURAN KREDIT MOTOR",
+      "quote": "05/08/2026 | ANGSURAN KREDIT MOTOR | Keluar | Rp2.100.000"
+     },
+     {
+      "date": "2026-09-05",
+      "amount": 2100000,
+      "description": "ANGSURAN KREDIT MOTOR",
+      "quote": "05/09/2026 | ANGSURAN KREDIT MOTOR | Keluar | Rp2.100.000"
+     },
+     {
+      "date": "2026-10-05",
+      "amount": 2100000,
+      "description": "ANGSURAN KREDIT MOTOR",
+      "quote": "05/10/2026 | ANGSURAN KREDIT MOTOR | Keluar | Rp2.100.000"
+     }
+    ]
+   },
+   "usage": {
+    "cost_usd": 0.000884,
+    "input_tokens": 970,
+    "output_tokens": 1165
+   }
+  },
+  "c933ca145b374694edaad15c36349ff9578a4b496f55f25835f34f6abbec2089": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Karya Tirta Nusantara",
+     "quote": "Pemberi Kerja: PT Karya Tirta Nusantara"
+    },
+    "period": {
+     "value": "2026-08",
+     "quote": "Bulan: Agustus 2026"
+    },
+    "hire_date": {
+     "value": "2018-04-04",
+     "quote": "Tgl Bergabung: 04/04/2018"
+    },
+    "gross_pay": {
+     "value": 6720000,
+     "quote": "Total Penghasilan: Rp6.720.000"
+    },
+    "net_pay": {
+     "value": 6000000,
+     "quote": "Take Home Pay: Rp6.000.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.00056444864,
+    "input_tokens": 410,
+    "output_tokens": 1866
+   }
+  },
+  "9f3dee193f1c3e86588b398e381ee7af1e13f662be16254fbead79a079d4dfe5": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Karya Tirta Nusantara",
+     "quote": "Pemberi Kerja: PT Karya Tirta Nusantara"
+    },
+    "period": {
+     "value": "2026-09",
+     "quote": "Bulan: September 2026"
+    },
+    "hire_date": {
+     "value": "2018-04-04",
+     "quote": "Tgl Bergabung: 04/04/2018"
+    },
+    "gross_pay": {
+     "value": 6720000,
+     "quote": "Total Penghasilan: Rp6.720.000"
+    },
+    "net_pay": {
+     "value": 6000000,
+     "quote": "Take Home Pay: Rp6.000.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.000166659,
+    "input_tokens": 409,
+    "output_tokens": 516
+   }
+  },
+  "d7bcf53df686c643db3182d96ca17d69891788a05ffa3fa43ff7dbf02d52241a": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Karya Tirta Nusantara",
+     "quote": "Pemberi Kerja: PT Karya Tirta Nusantara"
+    },
+    "period": {
+     "value": "2026-10",
+     "quote": "Bulan: Oktober 2026"
+    },
+    "hire_date": {
+     "value": "2018-04-04",
+     "quote": "Tgl Bergabung: 04/04/2018"
+    },
+    "gross_pay": {
+     "value": 6720000,
+     "quote": "Total Penghasilan: Rp6.720.000"
+    },
+    "net_pay": {
+     "value": 6000000,
+     "quote": "Take Home Pay: Rp6.000.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.00049967064,
+    "input_tokens": 409,
+    "output_tokens": 1646
+   }
+  },
+  "d44809ded6cca29f594d046db2c4e5c0acf7457315d0247ca948db9ff224be56": {
+   "kind": "statement",
+   "fields": {
+    "bank": {
+     "value": "Bank Nusantara Mandiri",
+     "quote": "Bank Nusantara Mandiri"
+    },
+    "account_holder": {
+     "value": "Sari Kusuma",
+     "quote": "Rekening Koran: Sari Kusuma"
+    },
+    "period_start": {
+     "value": "2026-08-01",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "period_end": {
+     "value": "2026-10-31",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "salary_credits": [
+     {
+      "date": "2026-08-25",
+      "amount": 6000000,
+      "description": "GAJI PT KARYA TIRTA NUSANTARA AGU 2026 CR",
+      "quote": "25/08/2026 GAJI PT KARYA TIRTA NUSANTARA AGU 2026 CR Rp6.000.000"
+     },
+     {
+      "date": "2026-09-25",
+      "amount": 6000000,
+      "description": "GAJI PT KARYA TIRTA NUSANTARA SEP 2026 CR",
+      "quote": "25/09/2026 GAJI PT KARYA TIRTA NUSANTARA SEP 2026 CR Rp6.000.000"
+     },
+     {
+      "date": "2026-10-25",
+      "amount": 6000000,
+      "description": "GAJI PT KARYA TIRTA NUSANTARA OKT 2026 CR",
+      "quote": "25/10/2026 GAJI PT KARYA TIRTA NUSANTARA OKT 2026 CR Rp6.000.000"
+     }
+    ],
+    "installment_debits": [
+     {
+      "date": "2026-08-05",
+      "amount": 1500000,
+      "description": "ANGSURAN KREDIT MOTOR DB",
+      "quote": "05/08/2026 ANGSURAN KREDIT MOTOR DB Rp1.500.000"
+     },
+     {
+      "date": "2026-09-05",
+      "amount": 1500000,
+      "description": "ANGSURAN KREDIT MOTOR DB",
+      "quote": "05/09/2026 ANGSURAN KREDIT MOTOR DB Rp1.500.000"
+     },
+     {
+      "date": "2026-10-05",
+      "amount": 1500000,
+      "description": "ANGSURAN KREDIT MOTOR DB",
+      "quote": "05/10/2026 ANGSURAN KREDIT MOTOR DB Rp1.500.000"
+     }
+    ]
+   },
+   "usage": {
+    "cost_usd": 0.00073485,
+    "input_tokens": 919,
+    "output_tokens": 995
+   }
+  },
+  "290fb85099c73a2504f62241539854f89ca5b4170a9d2e55f14db202e444d4d9": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Mitra Boga Sejahtera",
+     "quote": "Perusahaan: PT Mitra Boga Sejahtera"
+    },
+    "period": {
+     "value": "2026-08",
+     "quote": "Periode: Agustus 2026"
+    },
+    "hire_date": {
+     "value": "2021-04-11",
+     "quote": "Tanggal Masuk: 11/04/2021"
+    },
+    "gross_pay": {
+     "value": 8960000,
+     "quote": "Gaji Kotor: Rp8.960.000"
+    },
+    "net_pay": {
+     "value": 8000000,
+     "quote": "Gaji Bersih: Rp8.000.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.000144946,
+    "input_tokens": 766,
+    "output_tokens": 245
+   }
+  },
+  "5498fedfc4b083cc86bded24cbd3ad3c9120e473cfedbfb8a61b000072799a87": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Mitra Boga Sejahtera",
+     "quote": "Perusahaan: PT Mitra Boga Sejahtera"
+    },
+    "period": {
+     "value": "2026-09",
+     "quote": "Periode: September 2026"
+    },
+    "hire_date": {
+     "value": "2021-04-11",
+     "quote": "Tanggal Masuk: 11/04/2021"
+    },
+    "gross_pay": {
+     "value": 8960000,
+     "quote": "Gaji Kotor: Rp8.960.000"
+    },
+    "net_pay": {
+     "value": 8000000,
+     "quote": "Gaji Bersih: Rp8.000.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.000199585,
+    "input_tokens": 411,
+    "output_tokens": 711
+   }
+  },
+  "a6bb3b79817b694be987425432a1c5461e2f5ee916ffc77554ace93aa0b1ef4d": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Mitra Boga Sejahtera",
+     "quote": "Perusahaan: PT Mitra Boga Sejahtera"
+    },
+    "period": {
+     "value": "2026-10",
+     "quote": "Periode: Oktober 2026"
+    },
+    "hire_date": {
+     "value": "2021-04-11",
+     "quote": "Tanggal Masuk: 11/04/2021"
+    },
+    "gross_pay": {
+     "value": 8960000,
+     "quote": "Gaji Kotor: Rp8.960.000"
+    },
+    "net_pay": {
+     "value": 8000000,
+     "quote": "Gaji Bersih: Rp8.000.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.000555394,
+    "input_tokens": 411,
+    "output_tokens": 1087
+   }
+  },
+  "0840ef81b3b08fbe85a42d9a992b4388cc2f08c75a0df653e512f3e287ab4cce": {
+   "kind": "statement",
+   "fields": {
+    "bank": {
+     "value": "Bank Cahaya Pertiwi",
+     "quote": "Bank Cahaya Pertiwi"
+    },
+    "account_holder": {
+     "value": "Wati Hartono",
+     "quote": "Rekening Koran: Wati Hartono"
+    },
+    "period_start": {
+     "value": "2026-08-01",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "period_end": {
+     "value": "2026-10-31",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "salary_credits": [
+     {
+      "date": "2026-08-25",
+      "amount": 8000000,
+      "description": "GAJI PT MITRA BOGA SEJAHTERA AGU 2026",
+      "quote": "25/08/2026 | GAJI PT MITRA BOGA SEJAHTERA AGU 2026 | Masuk | Rp8.000.000"
+     },
+     {
+      "date": "2026-09-25",
+      "amount": 8000000,
+      "description": "GAJI PT MITRA BOGA SEJAHTERA SEP 2026",
+      "quote": "25/09/2026 | GAJI PT MITRA BOGA SEJAHTERA SEP 2026 | Masuk | Rp8.000.000"
+     },
+     {
+      "date": "2026-10-25",
+      "amount": 8000000,
+      "description": "GAJI PT MITRA BOGA SEJAHTERA OKT 2026",
+      "quote": "25/10/2026 | GAJI PT MITRA BOGA SEJAHTERA OKT 2026 | Masuk | Rp8.000.000"
+     }
+    ],
+    "installment_debits": [
+     {
+      "date": "2026-08-05",
+      "amount": 2000000,
+      "description": "ANGSURAN KREDIT MOTOR",
+      "quote": "05/08/2026 | ANGSURAN KREDIT MOTOR | Keluar | Rp2.000.000"
+     },
+     {
+      "date": "2026-09-05",
+      "amount": 2000000,
+      "description": "ANGSURAN KREDIT MOTOR",
+      "quote": "05/09/2026 | ANGSURAN KREDIT MOTOR | Keluar | Rp2.000.000"
+     },
+     {
+      "date": "2026-10-05",
+      "amount": 2000000,
+      "description": "ANGSURAN KREDIT MOTOR",
+      "quote": "05/10/2026 | ANGSURAN KREDIT MOTOR | Keluar | Rp2.000.000"
+     }
+    ]
+   },
+   "usage": {
+    "cost_usd": 0.00291602528,
+    "input_tokens": 540,
+    "output_tokens": 9904
+   }
+  },
+  "4a9280f1c0f0f19096a7b4aa2f0d646a0d1bdba014bae6de6f1dde7725218468": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Mitra Boga Sejahtera",
+     "quote": "Perusahaan: PT Mitra Boga Sejahtera"
+    },
+    "period": {
+     "value": "2026-08",
+     "quote": "Periode: Agustus 2026"
+    },
+    "hire_date": {
+     "value": "2021-10-20",
+     "quote": "Tanggal Masuk: 20/10/2021"
+    },
+    "gross_pay": {
+     "value": 6720000,
+     "quote": "Gaji Kotor: Rp6.720.000"
+    },
+    "net_pay": {
+     "value": 6000000,
+     "quote": "Gaji Bersih: Rp6.000.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.000161066,
+    "input_tokens": 766,
+    "output_tokens": 276
+   }
+  },
+  "9822fc7700e950d01ce77ec126d0b32b9a445d996b2fe395a38169a5aacf7b04": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Mitra Boga Sejahtera",
+     "quote": "Perusahaan: PT Mitra Boga Sejahtera"
+    },
+    "period": {
+     "value": "2026-09",
+     "quote": "Periode: September 2026"
+    },
+    "hire_date": {
+     "value": "2021-10-20",
+     "quote": "Tanggal Masuk: 20/10/2021"
+    },
+    "gross_pay": {
+     "value": 6720000,
+     "quote": "Gaji Kotor: Rp6.720.000"
+    },
+    "net_pay": {
+     "value": 6000000,
+     "quote": "Gaji Bersih: Rp6.000.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.000151122,
+    "input_tokens": 765,
+    "output_tokens": 333
+   }
+  },
+  "197f8be948b6476fd7ee7757748aaf289e74026f90651566fe3c2d8ecb7a2874": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Mitra Boga Sejahtera",
+     "quote": "Perusahaan: PT Mitra Boga Sejahtera"
+    },
+    "period": {
+     "value": "2026-10",
+     "quote": "Periode: Oktober 2026"
+    },
+    "hire_date": {
+     "value": "2021-10-20",
+     "quote": "Tanggal Masuk: 20/10/2021"
+    },
+    "gross_pay": {
+     "value": 6720000,
+     "quote": "Gaji Kotor: Rp6.720.000"
+    },
+    "net_pay": {
+     "value": 6000000,
+     "quote": "Gaji Bersih: Rp6.000.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.0001959539,
+    "input_tokens": 735,
+    "output_tokens": 197
+   }
+  },
+  "ac5c0e5814ef221fe9ffc316f818b3a8017903859deb8f58b049330a6dff6683": {
+   "kind": "statement",
+   "fields": {
+    "bank": {
+     "value": "Bank Nusantara Mandiri",
+     "quote": "Bank Nusantara Mandiri"
+    },
+    "account_holder": {
+     "value": "Agus Pratama",
+     "quote": "Rekening Koran: Agus Pratama"
+    },
+    "period_start": {
+     "value": "2026-08-01",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "period_end": {
+     "value": "2026-10-31",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "salary_credits": [
+     {
+      "date": "2026-08-25",
+      "amount": 6000000,
+      "description": "GAJI PT MITRA BOGA SEJAHTERA AGU 2026",
+      "quote": "25/08/2026 GAJI PT MITRA BOGA SEJAHTERA AGU 2026 CR Rp6.000.000"
+     },
+     {
+      "date": "2026-09-25",
+      "amount": 6000000,
+      "description": "GAJI PT MITRA BOGA SEJAHTERA SEP 2026",
+      "quote": "25/09/2026 GAJI PT MITRA BOGA SEJAHTERA SEP 2026 CR Rp6.000.000"
+     },
+     {
+      "date": "2026-10-25",
+      "amount": 6000000,
+      "description": "GAJI PT MITRA BOGA SEJAHTERA OKT 2026",
+      "quote": "25/10/2026 GAJI PT MITRA BOGA SEJAHTERA OKT 2026 CR Rp6.000.000"
+     }
+    ],
+    "installment_debits": []
+   },
+   "usage": {
+    "cost_usd": 0.0008729,
+    "input_tokens": 850,
+    "output_tokens": 1120
+   }
+  },
+  "cee318540822dcb206c5b51afc74f5262ab540207148518fe6aa53d6c2c0caa9": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Sinar Jaya Abadi",
+     "quote": "Pemberi Kerja: PT Sinar Jaya Abadi"
+    },
+    "period": {
+     "value": "2026-08",
+     "quote": "Bulan: Agustus 2026"
+    },
+    "hire_date": {
+     "value": "2021-11-12",
+     "quote": "Tgl Bergabung: 12/11/2021"
+    },
+    "gross_pay": {
+     "value": 8960000,
+     "quote": "Total Penghasilan: Rp8.960.000"
+    },
+    "net_pay": {
+     "value": 8000000,
+     "quote": "Take Home Pay: Rp8.000.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.000245208,
+    "input_tokens": 410,
+    "output_tokens": 784
+   }
+  },
+  "b4117acde6ecf3af7fbc2609d14332aac5caa1274d4167ac117baf5aae2de015": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Sinar Jaya Abadi",
+     "quote": "Pemberi Kerja: PT Sinar Jaya Abadi"
+    },
+    "period": {
+     "value": "2026-09",
+     "quote": "Bulan: September 2026"
+    },
+    "hire_date": {
+     "value": "2021-11-12",
+     "quote": "Tgl Bergabung: 12/11/2021"
+    },
+    "gross_pay": {
+     "value": 8960000,
+     "quote": "Total Penghasilan: Rp8.960.000"
+    },
+    "net_pay": {
+     "value": 8000000,
+     "quote": "Take Home Pay: Rp8.000.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.000117142548,
+    "input_tokens": 820,
+    "output_tokens": 218
+   }
+  },
+  "4c13317afe8b4d0e3045c35331f254f424e6d776bdd0f501a505db043b8da7a5": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Sinar Jaya Abadi",
+     "quote": "Pemberi Kerja: PT Sinar Jaya Abadi"
+    },
+    "period": {
+     "value": "2026-10",
+     "quote": "Bulan: Oktober 2026"
+    },
+    "hire_date": {
+     "value": "2021-11-12",
+     "quote": "Tgl Bergabung: 12/11/2021"
+    },
+    "gross_pay": {
+     "value": 8960000,
+     "quote": "Total Penghasilan: Rp8.960.000"
+    },
+    "net_pay": {
+     "value": 8000000,
+     "quote": "Take Home Pay: Rp8.000.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.000770475,
+    "input_tokens": 409,
+    "output_tokens": 2466
+   }
+  },
+  "bc8b845031fd05622e3daab9a7f33d46e07c805fc8a4e4fb578f1269c09c7a9e": {
+   "kind": "statement",
+   "fields": {
+    "bank": {
+     "value": "Bank Cahaya Pertiwi",
+     "quote": "Bank Cahaya Pertiwi"
+    },
+    "account_holder": {
+     "value": "Joko Lestari",
+     "quote": "Rekening Koran: Joko Lestari"
+    },
+    "period_start": {
+     "value": "2026-08-01",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "period_end": {
+     "value": "2026-10-31",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "salary_credits": [
+     {
+      "date": "2026-08-25",
+      "amount": 8000000,
+      "description": "GAJI PT SINAR JAYA ABADI AGU 2026",
+      "quote": "25/08/2026 | GAJI PT SINAR JAYA ABADI AGU 2026 | Masuk | Rp8.000.000"
+     },
+     {
+      "date": "2026-09-25",
+      "amount": 8000000,
+      "description": "GAJI PT SINAR JAYA ABADI SEP 2026",
+      "quote": "25/09/2026 | GAJI PT SINAR JAYA ABADI SEP 2026 | Masuk | Rp8.000.000"
+     },
+     {
+      "date": "2026-10-25",
+      "amount": 8000000,
+      "description": "GAJI PT SINAR JAYA ABADI OKT 2026",
+      "quote": "25/10/2026 | GAJI PT SINAR JAYA ABADI OKT 2026 | Masuk | Rp8.000.000"
+     }
+    ],
+    "installment_debits": []
+   },
+   "usage": {
+    "cost_usd": 0.00185706864,
+    "input_tokens": 457,
+    "output_tokens": 6247
+   }
+  },
+  "4ad5327e61eef9efc1a373dc8d0e197e404d9997c98ac2fc60947820144a63c3": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Sinar Jaya Abadi",
+     "quote": "Perusahaan: PT Sinar Jaya Abadi"
+    },
+    "period": {
+     "value": "2026-08",
+     "quote": "Periode: Agustus 2026"
+    },
+    "hire_date": {
+     "value": "2024-11-04",
+     "quote": "Tanggal Masuk: 04/11/2024"
+    },
+    "gross_pay": {
+     "value": 3920000,
+     "quote": "Gaji Kotor: Rp3.920.000"
+    },
+    "net_pay": {
+     "value": 3500000,
+     "quote": "Gaji Bersih: Rp3.500.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.00025185,
+    "input_tokens": 735,
+    "output_tokens": 236
+   }
+  },
+  "80d69ec9f3c4c273941304712c4cc80148af50e2d90f5f4a1c0a97f389f95334": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Sinar Jaya Abadi",
+     "quote": "Perusahaan: PT Sinar Jaya Abadi"
+    },
+    "period": {
+     "value": "2026-09",
+     "quote": "Periode: September 2026"
+    },
+    "hire_date": {
+     "value": "2024-11-04",
+     "quote": "Tanggal Masuk: 04/11/2024"
+    },
+    "gross_pay": {
+     "value": 3920000,
+     "quote": "Gaji Kotor: Rp3.920.000"
+    },
+    "net_pay": {
+     "value": 3500000,
+     "quote": "Gaji Bersih: Rp3.500.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.000131437588,
+    "input_tokens": 821,
+    "output_tokens": 254
+   }
+  },
+  "bbb30f6a56aba082d8d85312790912574823b85eda9257a31c39937400068d16": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Sinar Jaya Abadi",
+     "quote": "Perusahaan: PT Sinar Jaya Abadi"
+    },
+    "period": {
+     "value": "2026-10",
+     "quote": "Periode: Oktober 2026"
+    },
+    "hire_date": {
+     "value": "2024-11-04",
+     "quote": "Tanggal Masuk: 04/11/2024"
+    },
+    "gross_pay": {
+     "value": 3920000,
+     "quote": "Gaji Kotor: Rp3.920.000"
+    },
+    "net_pay": {
+     "value": 3500000,
+     "quote": "Gaji Bersih: Rp3.500.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.000150052,
+    "input_tokens": 764,
+    "output_tokens": 330
+   }
+  },
+  "48488dfd195dee66a9dd70d5abb3514407291438ce7e356c570c1e38664033ee": {
+   "kind": "statement",
+   "fields": {
+    "bank": {
+     "value": "Bank Cahaya Pertiwi",
+     "quote": "Bank Cahaya Pertiwi"
+    },
+    "account_holder": {
+     "value": "Lina Santoso",
+     "quote": "Rekening Koran: Lina Santoso"
+    },
+    "period_start": {
+     "value": "2026-08-01",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "period_end": {
+     "value": "2026-10-31",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "salary_credits": [
+     {
+      "date": "2026-08-25",
+      "amount": 3500000,
+      "description": "GAJI PT SINAR JAYA ABADI AGU 2026",
+      "quote": "25/08/2026 | GAJI PT SINAR JAYA ABADI AGU 2026 | Masuk | Rp3.500.000"
+     },
+     {
+      "date": "2026-09-25",
+      "amount": 3500000,
+      "description": "GAJI PT SINAR JAYA ABADI SEP 2026",
+      "quote": "25/09/2026 | GAJI PT SINAR JAYA ABADI SEP 2026 | Masuk | Rp3.500.000"
+     },
+     {
+      "date": "2026-10-25",
+      "amount": 3500000,
+      "description": "GAJI PT SINAR JAYA ABADI OKT 2026",
+      "quote": "25/10/2026 | GAJI PT SINAR JAYA ABADI OKT 2026 | Masuk | Rp3.500.000"
+     }
+    ],
+    "installment_debits": []
+   },
+   "usage": {
+    "cost_usd": 0.00085031464,
+    "input_tokens": 456,
+    "output_tokens": 2823
+   }
+  },
+  "8535ebb06d11d7e83161e82832ea0dd3f4711458aa363bc5a022af7acabee202": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Lintas Sentosa Makmur",
+     "quote": "Pemberi Kerja: PT Lintas Sentosa Makmur"
+    },
+    "period": {
+     "value": "2026-08",
+     "quote": "Bulan: Agustus 2026"
+    },
+    "hire_date": {
+     "value": "2024-12-25",
+     "quote": "Tgl Bergabung: 25/12/2024"
+    },
+    "gross_pay": {
+     "value": 4704000,
+     "quote": "Total Penghasilan: Rp4.704.000"
+    },
+    "net_pay": {
+     "value": 4200000,
+     "quote": "Take Home Pay: Rp4.200.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.000308358,
+    "input_tokens": 386,
+    "output_tokens": 466
+   }
+  },
+  "11455b1b31db2aca0afe1fe80820114cd9f33278cb728749f6ec77b7658fa8a3": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Lintas Sentosa Makmur",
+     "quote": "Pemberi Kerja: PT Lintas Sentosa Makmur"
+    },
+    "period": {
+     "value": "2026-09",
+     "quote": "Bulan: September 2026"
+    },
+    "hire_date": {
+     "value": "2024-12-25",
+     "quote": "Tgl Bergabung: 25/12/2024"
+    },
+    "gross_pay": {
+     "value": 4704000,
+     "quote": "Total Penghasilan: Rp4.704.000"
+    },
+    "net_pay": {
+     "value": 4200000,
+     "quote": "Take Home Pay: Rp4.200.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.000150367348,
+    "input_tokens": 821,
+    "output_tokens": 302
+   }
+  },
+  "020a7963168be5a0a0dda1e08ada1e3ec73ede4b874f3bacc606c326a24a962d": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Lintas Sentosa Makmur",
+     "quote": "Pemberi Kerja: PT Lintas Sentosa Makmur"
+    },
+    "period": {
+     "value": "2026-10",
+     "quote": "Bulan: Oktober 2026"
+    },
+    "hire_date": {
+     "value": "2024-12-25",
+     "quote": "Tgl Bergabung: 25/12/2024"
+    },
+    "gross_pay": {
+     "value": 4704000,
+     "quote": "Total Penghasilan: Rp4.704.000"
+    },
+    "net_pay": {
+     "value": 4200000,
+     "quote": "Take Home Pay: Rp4.200.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.00117397,
+    "input_tokens": 410,
+    "output_tokens": 4320
+   }
+  },
+  "e069298c8593301cd2bc586c6eaa51fbd7378984228cb2489e1af7bbe8ea13d9": {
+   "kind": "statement",
+   "fields": {
+    "bank": {
+     "value": "Bank Nusantara Mandiri",
+     "quote": "Bank Nusantara Mandiri"
+    },
+    "account_holder": {
+     "value": "Maya Wulandari",
+     "quote": "Rekening Koran: Maya Wulandari"
+    },
+    "period_start": {
+     "value": "2026-08-01",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "period_end": {
+     "value": "2026-10-31",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "salary_credits": [
+     {
+      "date": "2026-08-25",
+      "amount": 4200000,
+      "description": "GAJI PT LINTAS SENTOSA MAKMUR AGU 2026",
+      "quote": "25/08/2026 GAJI PT LINTAS SENTOSA MAKMUR AGU 2026 CR Rp4.200.000"
+     },
+     {
+      "date": "2026-09-25",
+      "amount": 4200000,
+      "description": "GAJI PT LINTAS SENTOSA MAKMUR SEP 2026",
+      "quote": "25/09/2026 GAJI PT LINTAS SENTOSA MAKMUR SEP 2026 CR Rp4.200.000"
+     },
+     {
+      "date": "2026-10-25",
+      "amount": 4200000,
+      "description": "GAJI PT LINTAS SENTOSA MAKMUR OKT 2026",
+      "quote": "25/10/2026 GAJI PT LINTAS SENTOSA MAKMUR OKT 2026 CR Rp4.200.000"
+     }
+    ],
+    "installment_debits": []
+   },
+   "usage": {
+    "cost_usd": 0.001049334,
+    "input_tokens": 454,
+    "output_tokens": 3447
+   }
+  },
+  "c4d6a74f44ab5c0aec6ab579e630c12e2402e28becb6597fa9f2043906fee212": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Lintas Sentosa Makmur",
+     "quote": "Perusahaan: PT Lintas Sentosa Makmur"
+    },
+    "period": {
+     "value": "2026-08",
+     "quote": "Periode: Agustus 2026"
+    },
+    "hire_date": {
+     "value": "2024-11-11",
+     "quote": "Tanggal Masuk: 11/11/2024"
+    },
+    "gross_pay": {
+     "value": 7840000,
+     "quote": "Gaji Kotor: Rp7.840.000"
+    },
+    "net_pay": {
+     "value": 7000000,
+     "quote": "Gaji Bersih: Rp7.000.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.000142702,
+    "input_tokens": 767,
+    "output_tokens": 307
+   }
+  },
+  "64cba7b0d5324f582e0db8ea8fedb70823d3bde568fa767387eca37dfafdd9cb": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Lintas Sentosa Makmur",
+     "quote": "Perusahaan: PT Lintas Sentosa Makmur"
+    },
+    "period": {
+     "value": "2026-10",
+     "quote": "Periode: Oktober 2026"
+    },
+    "hire_date": {
+     "value": "2024-11-11",
+     "quote": "Tanggal Masuk: 11/11/2024"
+    },
+    "gross_pay": {
+     "value": 7840000,
+     "quote": "Gaji Kotor: Rp7.840.000"
+    },
+    "net_pay": {
+     "value": 7000000,
+     "quote": "Gaji Bersih: Rp7.000.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.000114902,
+    "input_tokens": 766,
+    "output_tokens": 223
+   }
+  },
+  "ef1c7b53ed24b0f7c9ca2886a6f1847b9b23b9fa693bae5de894e93607b4c0a8": {
+   "kind": "statement",
+   "fields": {
+    "bank": {
+     "value": "Bank Nusantara Mandiri",
+     "quote": "Bank Nusantara Mandiri"
+    },
+    "account_holder": {
+     "value": "Siti Nugroho",
+     "quote": "Rekening Koran: Siti Nugroho"
+    },
+    "period_start": {
+     "value": "2026-08-01",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "period_end": {
+     "value": "2026-10-31",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "salary_credits": [
+     {
+      "date": "2026-08-25",
+      "amount": 7000000,
+      "description": "GAJI PT LINTAS SENTOSA MAKMUR AGU 2026",
+      "quote": "25/08/2026 GAJI PT LINTAS SENTOSA MAKMUR AGU 2026 CR Rp7.000.000"
+     },
+     {
+      "date": "2026-09-25",
+      "amount": 7000000,
+      "description": "GAJI PT LINTAS SENTOSA MAKMUR SEP 2026",
+      "quote": "25/09/2026 GAJI PT LINTAS SENTOSA MAKMUR SEP 2026 CR Rp7.000.000"
+     },
+     {
+      "date": "2026-10-25",
+      "amount": 7000000,
+      "description": "GAJI PT LINTAS SENTOSA MAKMUR OKT 2026",
+      "quote": "25/10/2026 GAJI PT LINTAS SENTOSA MAKMUR OKT 2026 CR Rp7.000.000"
+     }
+    ],
+    "installment_debits": []
+   },
+   "usage": {
+    "cost_usd": 0.001288232,
+    "input_tokens": 454,
+    "output_tokens": 2547
+   }
+  },
+  "9951ec234e5f75b62d0aea6e7f4919b4ef988a07d5dfa7705844fc90c79735f7": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Lintas Sentosa Makmur",
+     "quote": "Pemberi Kerja: PT Lintas Sentosa Makmur"
+    },
+    "period": {
+     "value": "2026-08",
+     "quote": "Bulan: Agustus 2026"
+    },
+    "hire_date": {
+     "value": "2023-02-24",
+     "quote": "Tgl Bergabung: 24/02/2023"
+    },
+    "gross_pay": {
+     "value": 10640000,
+     "quote": "Total Penghasilan: Rp10.640.000"
+    },
+    "net_pay": {
+     "value": 9500000,
+     "quote": "Take Home Pay: Rp9.500.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.000448773,
+    "input_tokens": 387,
+    "output_tokens": 687
+   }
+  },
+  "a2e294f9d22ca0398572d0b472ac80c40a852e20f295e8607350f6adbb886afa": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Lintas Sentosa Makmur",
+     "quote": "Pemberi Kerja: PT Lintas Sentosa Makmur"
+    },
+    "period": {
+     "value": "2026-10",
+     "quote": "Bulan: Oktober 2026"
+    },
+    "hire_date": {
+     "value": "2023-02-24",
+     "quote": "Tgl Bergabung: 24/02/2023"
+    },
+    "gross_pay": {
+     "value": 10640000,
+     "quote": "Total Penghasilan: Rp10.640.000"
+    },
+    "net_pay": {
+     "value": 9500000,
+     "quote": "Take Home Pay: Rp9.500.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.000150132,
+    "input_tokens": 765,
+    "output_tokens": 330
+   }
+  },
+  "34abb050844ded3ca9a87fdb464c0d12cbf8ec4bc7750bd1a10fc3ae6ada5a12": {
+   "kind": "statement",
+   "fields": {
+    "bank": {
+     "value": "Bank Cahaya Pertiwi",
+     "quote": "Bank Cahaya Pertiwi"
+    },
+    "account_holder": {
+     "value": "Putri Pratama",
+     "quote": "Rekening Koran: Putri Pratama"
+    },
+    "period_start": {
+     "value": "2026-08-01",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "period_end": {
+     "value": "2026-10-31",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "salary_credits": [
+     {
+      "date": "2026-08-25",
+      "amount": 9500000,
+      "description": "GAJI PT LINTAS SENTOSA MAKMUR AGU 2026",
+      "quote": "25/08/2026 | GAJI PT LINTAS SENTOSA MAKMUR AGU 2026 | Masuk | Rp9.500.000"
+     },
+     {
+      "date": "2026-09-25",
+      "amount": 9500000,
+      "description": "GAJI PT LINTAS SENTOSA MAKMUR SEP 2026",
+      "quote": "25/09/2026 | GAJI PT LINTAS SENTOSA MAKMUR SEP 2026 | Masuk | Rp9.500.000"
+     },
+     {
+      "date": "2026-10-25",
+      "amount": 9500000,
+      "description": "GAJI PT LINTAS SENTOSA MAKMUR OKT 2026",
+      "quote": "25/10/2026 | GAJI PT LINTAS SENTOSA MAKMUR OKT 2026 | Masuk | Rp9.500.000"
+     }
+    ],
+    "installment_debits": []
+   },
+   "usage": {
+    "cost_usd": 0.001522908,
+    "input_tokens": 465,
+    "output_tokens": 5032
+   }
+  },
+  "3b30e70853e17c1481896f5ed7e2855e205934e7176e3da701d4b7c4a450c0d2": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Mitra Boga Sejahtera",
+     "quote": "Perusahaan: PT Mitra Boga Sejahtera"
+    },
+    "period": {
+     "value": "2026-08",
+     "quote": "Periode: Agustus 2026"
+    },
+    "hire_date": {
+     "value": "2019-03-01",
+     "quote": "Tanggal Masuk: 01/03/2019"
+    },
+    "gross_pay": {
+     "value": 11200000,
+     "quote": "Gaji Kotor: Rp11.200.000"
+    },
+    "net_pay": {
+     "value": 10000000,
+     "quote": "Gaji Bersih: Rp10.000.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.00104004264,
+    "input_tokens": 415,
+    "output_tokens": 3482
+   }
+  },
+  "bec64f7319127a09bcd00cca0bac2dfbd534d0400fef8fcf42769056d5ac28bb": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Mitra Boga Sejahtera",
+     "quote": "Perusahaan: PT Mitra Boga Sejahtera"
+    },
+    "period": {
+     "value": "2026-09",
+     "quote": "Periode: September 2026"
+    },
+    "hire_date": {
+     "value": "2019-03-01",
+     "quote": "Tanggal Masuk: 01/03/2019"
+    },
+    "gross_pay": {
+     "value": 11200000,
+     "quote": "Gaji Kotor: Rp11.200.000"
+    },
+    "net_pay": {
+     "value": 10000000,
+     "quote": "Gaji Bersih: Rp10.000.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.000149712,
+    "input_tokens": 768,
+    "output_tokens": 328
+   }
+  },
+  "09ac50addc8faf5014e3376f85e53adc74312fc1b12aa1b49934745b02c241a0": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Mitra Boga Sejahtera",
+     "quote": "Perusahaan: PT Mitra Boga Sejahtera"
+    },
+    "period": {
+     "value": "2026-10",
+     "quote": "Periode: Oktober 2026"
+    },
+    "hire_date": {
+     "value": "2019-03-01",
+     "quote": "Tanggal Masuk: 01/03/2019"
+    },
+    "gross_pay": {
+     "value": 11200000,
+     "quote": "Gaji Kotor: Rp11.200.000"
+    },
+    "net_pay": {
+     "value": 10000000,
+     "quote": "Gaji Bersih: Rp10.000.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.000227124,
+    "input_tokens": 738,
+    "output_tokens": 284
+   }
+  },
+  "34f20edb1ae45b480c2752be8f8f85b30d8f9f424cec684e81e60c9d2e5bc10c": {
+   "kind": "statement",
+   "fields": {
+    "bank": {
+     "value": "Bank Cahaya Pertiwi",
+     "quote": "Bank Cahaya Pertiwi"
+    },
+    "account_holder": {
+     "value": "Rina Saputra",
+     "quote": "Rekening Koran: Rina Saputra"
+    },
+    "period_start": {
+     "value": "2026-08-01",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "period_end": {
+     "value": "2026-10-31",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "salary_credits": [
+     {
+      "date": "2026-08-25",
+      "amount": 10000000,
+      "description": "GAJI PT MITRA BOGA SEJAHTERA AGU 2026",
+      "quote": "25/08/2026 | GAJI PT MITRA BOGA SEJAHTERA AGU 2026 | Masuk | Rp10.000.000"
+     },
+     {
+      "date": "2026-09-25",
+      "amount": 10000000,
+      "description": "GAJI PT MITRA BOGA SEJAHTERA SEP 2026",
+      "quote": "25/09/2026 | GAJI PT MITRA BOGA SEJAHTERA SEP 2026 | Masuk | Rp10.000.000"
+     },
+     {
+      "date": "2026-10-25",
+      "amount": 10000000,
+      "description": "GAJI PT MITRA BOGA SEJAHTERA OKT 2026",
+      "quote": "25/10/2026 | GAJI PT MITRA BOGA SEJAHTERA OKT 2026 | Masuk | Rp10.000.000"
+     }
+    ],
+    "installment_debits": []
+   },
+   "usage": {
+    "cost_usd": 0.003002326,
+    "input_tokens": 463,
+    "output_tokens": 5974
+   }
+  },
+  "b9d4b33fe43921468fb0b9844cff11a9b82b6bb254e0afe7306b56757ea925f8": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Mitra Boga Sejahtera",
+     "quote": "Pemberi Kerja: PT Mitra Boga Sejahtera"
+    },
+    "period": {
+     "value": "2026-08",
+     "quote": "Bulan: Agustus 2026"
+    },
+    "hire_date": {
+     "value": "2022-08-26",
+     "quote": "Tgl Bergabung: 26/08/2022"
+    },
+    "gross_pay": {
+     "value": 11200000,
+     "quote": "Total Penghasilan: Rp11.200.000"
+    },
+    "net_pay": {
+     "value": 10000000,
+     "quote": "Take Home Pay: Rp10.000.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.000761988,
+    "input_tokens": 389,
+    "output_tokens": 1180
+   }
+  },
+  "02e17ae00e6083d5c90104612d3e9c0eff641b751e630de3f3b4cf0337ac42f7": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Mitra Boga Sejahtera",
+     "quote": "Pemberi Kerja: PT Mitra Boga Sejahtera"
+    },
+    "period": {
+     "value": "2026-09",
+     "quote": "Bulan: September 2026"
+    },
+    "hire_date": {
+     "value": "2022-08-26",
+     "quote": "Tgl Bergabung: 26/08/2022"
+    },
+    "gross_pay": {
+     "value": 11200000,
+     "quote": "Total Penghasilan: Rp11.200.000"
+    },
+    "net_pay": {
+     "value": 10000000,
+     "quote": "Take Home Pay: Rp10.000.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.000122242,
+    "input_tokens": 767,
+    "output_tokens": 245
+   }
+  },
+  "8590580c7ba7722edba86554d35be071c1dab2be6f3715c4c5289a0acf878965": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Mitra Boga Sejahtera",
+     "quote": "Pemberi Kerja: PT Mitra Boga Sejahtera"
+    },
+    "period": {
+     "value": "2026-10",
+     "quote": "Bulan: Oktober 2026"
+    },
+    "hire_date": {
+     "value": "2022-08-26",
+     "quote": "Tgl Bergabung: 26/08/2022"
+    },
+    "gross_pay": {
+     "value": 11200000,
+     "quote": "Total Penghasilan: Rp11.200.000"
+    },
+    "net_pay": {
+     "value": 10000000,
+     "quote": "Take Home Pay: Rp10.000.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.00045890264,
+    "input_tokens": 413,
+    "output_tokens": 1506
+   }
+  },
+  "ac7242cf9178d959823aeff6eeacbdc3036b15af12683c5860b0e67b8eddf87d": {
+   "kind": "statement",
+   "fields": {
+    "bank": {
+     "value": "Bank Nusantara Mandiri",
+     "quote": "Bank Nusantara Mandiri"
+    },
+    "account_holder": {
+     "value": "Sari Wulandari",
+     "quote": "Rekening Koran: Sari Wulandari"
+    },
+    "period_start": {
+     "value": "2026-08-01",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "period_end": {
+     "value": "2026-10-31",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "salary_credits": [
+     {
+      "date": "2026-08-25",
+      "amount": 10000000,
+      "description": "GAJI PT MITRA BOGA SEJAHTERA AGU 2026",
+      "quote": "25/08/2026 GAJI PT MITRA BOGA SEJAHTERA AGU 2026 CR Rp10.000.000"
+     },
+     {
+      "date": "2026-09-25",
+      "amount": 10000000,
+      "description": "GAJI PT MITRA BOGA SEJAHTERA SEP 2026",
+      "quote": "25/09/2026 GAJI PT MITRA BOGA SEJAHTERA SEP 2026 CR Rp10.000.000"
+     },
+     {
+      "date": "2026-10-25",
+      "amount": 10000000,
+      "description": "GAJI PT MITRA BOGA SEJAHTERA OKT 2026",
+      "quote": "25/10/2026 GAJI PT MITRA BOGA SEJAHTERA OKT 2026 CR Rp10.000.000"
+     }
+    ],
+    "installment_debits": []
+   },
+   "usage": {
+    "cost_usd": 0.000407481232,
+    "input_tokens": 918,
+    "output_tokens": 992
+   }
+  },
+  "a6ebe587afc5f05dbf5e14f654a3285fe3094f585b90bff1c000c40d3ef9ddd5": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Lintas Sentosa Makmur",
+     "quote": "Perusahaan: PT Lintas Sentosa Makmur"
+    },
+    "period": {
+     "value": "2026-08",
+     "quote": "Periode: Agustus 2026"
+    },
+    "hire_date": {
+     "value": "2023-06-05",
+     "quote": "Tanggal Masuk: 05/06/2023"
+    },
+    "gross_pay": {
+     "value": 11760000,
+     "quote": "Gaji Kotor: Rp11.760.000"
+    },
+    "net_pay": {
+     "value": 10500000,
+     "quote": "Gaji Bersih: Rp10.500.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.000155984,
+    "input_tokens": 768,
+    "output_tokens": 266
+   }
+  },
+  "382250c66750b807f256b9ff2e7ddef02b0bb71d2ab551c217a985e6ba5cd18c": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Lintas Sentosa Makmur",
+     "quote": "Perusahaan: PT Lintas Sentosa Makmur"
+    },
+    "period": {
+     "value": "2026-09",
+     "quote": "Periode: September 2026"
+    },
+    "hire_date": {
+     "value": "2023-06-05",
+     "quote": "Tanggal Masuk: 05/06/2023"
+    },
+    "gross_pay": {
+     "value": 11760000,
+     "quote": "Gaji Kotor: Rp11.760.000"
+    },
+    "net_pay": {
+     "value": 10500000,
+     "quote": "Gaji Bersih: Rp10.500.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.00020812064,
+    "input_tokens": 413,
+    "output_tokens": 653
+   }
+  },
+  "c536387aa18518ac3d5111bddebbd1d0dd573cddfe9b1f4d4e7e2d000fa5d7f3": {
+   "kind": "payslip",
+   "fields": {
+    "employer": {
+     "value": "PT Lintas Sentosa Makmur",
+     "quote": "Perusahaan: PT Lintas Sentosa Makmur"
+    },
+    "period": {
+     "value": "2026-10",
+     "quote": "Periode: Oktober 2026"
+    },
+    "hire_date": {
+     "value": "2023-06-05",
+     "quote": "Tanggal Masuk: 05/06/2023"
+    },
+    "gross_pay": {
+     "value": 11760000,
+     "quote": "Gaji Kotor: Rp11.760.000"
+    },
+    "net_pay": {
+     "value": 10500000,
+     "quote": "Gaji Bersih: Rp10.500.000"
+    }
+   },
+   "usage": {
+    "cost_usd": 0.000251718,
+    "input_tokens": 767,
+    "output_tokens": 318
+   }
+  },
+  "058cc51deb93a550d36f48bf61ebc27af8ec4f3a423e475a853390552cb41698": {
+   "kind": "statement",
+   "fields": {
+    "bank": {
+     "value": "Bank Nusantara Mandiri",
+     "quote": "Bank Nusantara Mandiri"
+    },
+    "account_holder": {
+     "value": "Eko Kusuma",
+     "quote": "Rekening Koran: Eko Kusuma"
+    },
+    "period_start": {
+     "value": "2026-08-01",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "period_end": {
+     "value": "2026-10-31",
+     "quote": "Periode: 01/08/2026 - 31/10/2026"
+    },
+    "salary_credits": [
+     {
+      "date": "2026-08-25",
+      "amount": 10500000,
+      "description": "GAJI PT LINTAS SENTOSA MAKMUR AGU 2026",
+      "quote": "25/08/2026 GAJI PT LINTAS SENTOSA MAKMUR AGU 2026 CR Rp10.500.000"
+     },
+     {
+      "date": "2026-09-25",
+      "amount": 10500000,
+      "description": "GAJI PT LINTAS SENTOSA MAKMUR SEP 2026",
+      "quote": "25/09/2026 GAJI PT LINTAS SENTOSA MAKMUR SEP 2026 CR Rp10.500.000"
+     },
+     {
+      "date": "2026-10-25",
+      "amount": 10500000,
+      "description": "GAJI PT LINTAS SENTOSA MAKMUR OKT 2026",
+      "quote": "25/10/2026 GAJI PT LINTAS SENTOSA MAKMUR OKT 2026 CR Rp10.500.000"
+     }
+    ],
+    "installment_debits": []
+   },
+   "usage": {
+    "cost_usd": 0.0040571934,
+    "input_tokens": 489,
+    "output_tokens": 5142
+   }
+  }
+ },
+ "memo": {
+  "6b6d4d50fbc6086f1fd5bcecf7ecca81455ac5b6571861945a624a6ea51bc126": {
+   "memo": {
+    "sentences": [
+     "The requested amount is Rp16.000.000.",
+     "No policy checks failed, so there are no failed-check reasons to explain."
+    ]
+   },
+   "usage": {
+    "cost_usd": 0.000377989,
+    "input_tokens": 951,
+    "output_tokens": 619
+   }
+  },
+  "d4a2dd33c8495cc17a2d36b8fda64b4232f9b6df672760a2e5e4b7a73c34eda6": {
+   "memo": {
+    "sentences": [
+     "Requested amount is Rp28,000,000 over a 30-month tenor. No policy check failed: failed_checks is empty, so documents complete, documents recent, documents readable, employer match, income match, tenure, DSR and ceiling all pass. Income match holds because the payslip and salary-transfer averages agree within tolerance, and employer match holds because the employer on the form, payslips and transfer descriptions is the same after normalization. Tenure passes as the hire date on the payslip is at least the required period before the application date. DSR is 6.48% against verified income of Rp18,000,000, with a new installment of Rp1,165,898 and no existing installments. The case still cannot auto-approve because the amount exceeds the auto-approve ceiling, so it goes to the analyst queue.",
+     "notes.",
+     "policy_compliance"
+    ]
+   },
+   "usage": {
+    "cost_usd": 0.000318838,
+    "input_tokens": 849,
+    "output_tokens": 617
+   }
+  },
+  "9e3e6692341a114e79c6150d336414cd3d9affce466db8407ee416cc4fb4187a": {
+   "memo": {
+    "sentences": [
+     "The requested loan amount is Rp32.000.000.",
+     "No policy checks failed: the failed_checks list is empty, so there is no failed rule to explain.",
+     "Verified income is Rp12.000.000.",
+     "Existing installments are Rp0 and the new installment is Rp1.332.455.",
+     "DSR is 11.10%."
+    ]
+   },
+   "usage": {
+    "cost_usd": 0.0002319856,
+    "input_tokens": 849,
+    "output_tokens": 713
+   }
+  },
+  "9d3c31304e6a2e642503cb2da97b4131ac46098f9d96ddaed152ea8a35207693": {
+   "memo": {
+    "sentences": [
+     "The applicant requests Rp16.000.000 over a 24-month tenor, which produces a new installment of Rp798.786.",
+     "No policy check failed: documents complete, documents recent, documents readable, employer match, income match, tenure, DSR and ceiling all passed for this application.",
+     "The DSR rule passes at 4.70% against verified income of Rp17.000.000, with no existing installments carried into the ratio.",
+     "Verified income and the employer identity are consistent with the submitted payslips and salary-transfer records, and the ceiling rule is also satisfied.",
+     "The only open point is that the requested amount sits above the auto-approve limit, so the case still requires analyst sign-off rather than automatic approval."
+    ]
+   },
+   "usage": {
+    "cost_usd": 0.00100065,
+    "input_tokens": 847,
+    "output_tokens": 1092
+   }
+  },
+  "d1ac6af4de8773f10e2bd0c8e4de4a4494a8501508978eb263aeeac3e163f25a": {
+   "memo": {
+    "sentences": [
+     "The applicant requests Rp9.000.000 for a 6-month tenor.",
+     "The only failed check is Income match.",
+     "This check failed because the average payslip net pay and the average salary transfers did not agree within the credit policy's tolerance, so the file requires analyst review.",
+     "No other failed checks are listed."
+    ]
+   },
+   "usage": {
+    "cost_usd": 0.00028885,
+    "input_tokens": 855,
+    "output_tokens": 541
+   }
+  },
+  "de71cfc782a8b320f828ea7fd19d3c4f89070819f07ffef95a2d640cf85b67e1": {
+   "memo": {
+    "sentences": [
+     "The requested loan amount is Rp9.500.000 with a 24-month tenor.",
+     "The only failed check is Income match.",
+     "It failed because the average payslip net pay and the average salary transfers differ by more than the policy allows for this check, so the case goes to the analyst queue."
+    ]
+   },
+   "usage": {
+    "cost_usd": 0.000276614,
+    "input_tokens": 958,
+    "output_tokens": 727
+   }
+  },
+  "0223d03447dc97c5134ea0c0bcc8baa2930695e23f0bd006a6e6987b2cad7da8": {
+   "memo": {
+    "sentences": [
+     "Memo: The application requests Rp7.500.000 over 24 months.",
+     "The only failed check is Income match: the average payslip net pay and the average salary transfers differ by more than the permitted tolerance, so the income figures are not consistent enough to verify.",
+     "Because this policy check failed, the case goes to the analyst queue for review."
+    ]
+   },
+   "usage": {
+    "cost_usd": 0.00029611,
+    "input_tokens": 828,
+    "output_tokens": 362
+   }
+  },
+  "91861807b39e85f386d30baf87735fee9392798cb6ce9a06a481840be55a37e1": {
+   "memo": {
+    "sentences": [
+     "The requested amount is Rp8.500.000.",
+     "The failed check is Employer match.",
+     "This check requires the employer on the form, on the payslips and in the salary-transfer descriptions to be the same after normalization, but the provided facts show it does not match."
+    ]
+   },
+   "usage": {
+    "cost_usd": 0.000325426,
+    "input_tokens": 931,
+    "output_tokens": 461
+   }
+  },
+  "eda6dd716499fc3a140ba1a1c72b0451ca1b885df9ac4d6affd5de120dde55a3": {
+   "memo": {
+    "sentences": [
+     "The application requests Rp7.500.000 for an 18-month tenor.",
+     "The failed check is Employer match: the employer on the form, on the payslips, and in the salary-transfer descriptions is not the same after normalization.",
+     "The case therefore goes to the analyst queue for review."
+    ]
+   },
+   "usage": {
+    "cost_usd": 0.000115495,
+    "input_tokens": 855,
+    "output_tokens": 386
+   }
+  },
+  "bc93b0b3225eae38b9e3377dc9ae7f7790cf8f03bf6ed5d51f4836ad62efb865": {
+   "memo": {
+    "sentences": [
+     "The applicant requests Rp6.500.000 over 24 months, with a new installment of Rp324.507 and verified income of Rp11.500.000, giving a DSR of 2.82%.",
+     "One policy check failed: Tenure, because the hire date on the payslip is not at least 12 months before the application date.",
+     "All other listed checks passed, including employer match and income match.",
+     "The case therefore goes to the analyst queue for review of the tenure shortfall."
+    ]
+   },
+   "usage": {
+    "cost_usd": 8.7114e-05,
+    "input_tokens": 958,
+    "output_tokens": 112
+   }
+  },
+  "04dbc9d99d34cdabde0783676d8a69dece88221c875b18acef1a213d0ce18c60": {
+   "memo": {
+    "sentences": [
+     "Requested loan amount: Rp7.500.000.",
+     "Failed check: tenure.",
+     "The employment-tenure check failed because the hire date on the payslip is not early enough relative to the application date to meet the policy\u2019s minimum tenure requirement.",
+     "The case should go to the analyst queue for review of that failed check."
+    ]
+   },
+   "usage": {
+    "cost_usd": 0.00031877,
+    "input_tokens": 830,
+    "output_tokens": 470
+   }
+  },
+  "a24065deb9b700e6e63c32a8fefce3e0dd6ac96a0b383f7c24663c620eebf72b": {
+   "memo": {
+    "sentences": [
+     "The requested loan amount is Rp30.000.000 for a 24-month tenor.",
+     "The only failed check is DSR.",
+     "The DSR rule requires existing installments plus the new installment to stay within the policy limit relative to verified income.",
+     "With existing installments of Rp2.100.000 and a new installment of Rp1.497.724 against verified income of Rp9.000.000, the DSR is 39.97%, so the rule fails.",
+     "No other failed checks are listed."
+    ]
+   },
+   "usage": {
+    "cost_usd": 0.00026622,
+    "input_tokens": 975,
+    "output_tokens": 814
+   }
+  },
+  "33e66b19f0e1f29025fb7c7f218425b4d8d15ed6a8f7e6b1fd02f5010aa7e866": {
+   "memo": {
+    "sentences": [
+     "The applicant requests Rp10.000.000 over a 12-month tenor.",
+     "The only failed check is DSR.",
+     "Using existing installments of Rp1.500.000 and a new installment of Rp916.800 against verified income of Rp6.000.000, the debt service ratio is 40.28%, which exceeds the policy\u2019s debt-service ceiling and sends the case to analyst review."
+    ]
+   },
+   "usage": {
+    "cost_usd": 0.00060235,
+    "input_tokens": 977,
+    "output_tokens": 615
+   }
+  },
+  "57fa124d76b5f78b14bb03819ea7b2edab514e2e038c8c5a8832b4109d544b11": {
+   "memo": {
+    "sentences": [
+     "Memo: The requested amount is Rp10.000.000.",
+     "The only failed check is DSR (debt service ratio).",
+     "Existing installments are Rp1.500.000 and the new installment is Rp916.800, against verified income of Rp6.000.000.",
+     "This gives a DSR of 40.28%, which exceeds the policy's allowed debt-service ratio."
+    ]
+   },
+   "usage": {
+    "cost_usd": 0.0009462,
+    "input_tokens": 974,
+    "output_tokens": 545
+   }
+  },
+  "f54a199ccd850f83339ff972f82544fb5550a215f36780ed1e3ab3e134cba708": {
+   "memo": {
+    "sentences": [
+     "The applicant requests Rp20.000.000 over a 24-month tenor.",
+     "One policy check failed: DSR (debt service ratio).",
+     "The DSR rule compares existing installments plus the new installment against verified income and caps that ratio at the lender's limit.",
+     "Here existing installments of Rp2.000.000 (from the ANGSURAN debits in the statement's last month, against Rp0 declared) plus a new installment of Rp998.483 on verified income of Rp8.000.000 gives a DSR of 37.48%, which is over the limit.",
+     "No other check failed and no extraction errors were recorded.",
+     "The case therefore goes to the analyst queue on the DSR reason."
+    ]
+   },
+   "usage": {
+    "cost_usd": 0.000371706,
+    "input_tokens": 1051,
+    "output_tokens": 495
+   }
+  },
+  "d36c600d1b4ca4ee76130fe3d83b069f02107ce67dd75e9e7fcfa97450ce64a8": {
+   "memo": {
+    "sentences": [
+     "The requested loan amount is Rp10.000.000.",
+     "The only failed check is the debt service ratio (DSR) check.",
+     "DSR failed because the ratio is 40.28%, above the policy's allowed maximum when existing installments of Rp1.500.000 and the new installment of Rp916.800 are compared with verified income of Rp6.000.000."
+    ]
+   },
+   "usage": {
+    "cost_usd": 0.00039623,
+    "input_tokens": 962,
+    "output_tokens": 706
+   }
+  },
+  "254b3bae968f55f16fba91772835b5fbf98d1cbae1cf6e130aeb7a55b66307f7": {
+   "memo": {
+    "sentences": [
+     "Please review the loan application for Rp15.000.000.",
+     "The only failed policy check is DSR (debt-service ratio).",
+     "With existing installments of Rp2.200.000, a new installment of Rp957.087, and verified income of Rp8.000.000, the DSR is 39.46%.",
+     "This exceeds the debt-service ratio limit, so the case requires analyst review."
+    ]
+   },
+   "usage": {
+    "cost_usd": 0.000181902,
+    "input_tokens": 934,
+    "output_tokens": 561
+   }
+  },
+  "32626beea62caa468f4064159e21f2c9388fa6fc384fd7542b0f14f39e84311b": {
+   "memo": {
+    "sentences": [
+     "The applicant requests Rp40.000.000.",
+     "The failed checks are debt-service ratio (DSR) and income multiple/ceiling.",
+     "The DSR check failed because existing installments plus the new installment of Rp1.446.096, measured against verified income of Rp3.500.000, give a DSR of 41.32%, which exceeds the allowed debt-service limit.",
+     "The income-multiple/ceiling check failed because the requested loan is too large relative to verified income of Rp3.500.000."
+    ]
+   },
+   "usage": {
+    "cost_usd": 0.0002803976,
+    "input_tokens": 860,
+    "output_tokens": 874
+   }
+  },
+  "0fa7eefb205d58e459cd419af004b42481f3aae63f0042f0869937433848fb12": {
+   "memo": {
+    "sentences": [
+     "The applicant requests Rp45.000.000 over 36 months.",
+     "The DSR check failed because the combined existing and new installment divided by verified income is 38.73%, which exceeds the policy's maximum debt-service ratio.",
+     "The income multiple (ceiling) check failed because the requested amount is above the permitted multiple of the verified income of Rp4.200.000.",
+     "Both failures require analyst review."
+    ]
+   },
+   "usage": {
+    "cost_usd": 0.000388384,
+    "input_tokens": 965,
+    "output_tokens": 1064
+   }
+  },
+  "2a563b063ebbc8b017204b1d7e6c35faf2a78011276318ff4840bc9ec195559e": {
+   "memo": {
+    "sentences": [
+     "The applicant requests Rp9.000.000 over a 12-month tenor.",
+     "One policy check failed: the debt service ratio (DSR).",
+     "The DSR rule compares total monthly installments \u2014 existing installments of Rp2.684.880 plus the new installment of Rp825.120 \u2014 against verified income of Rp10.000.000.",
+     "That yields a DSR of 35.10%, above the maximum share of verified income the policy permits for installments.",
+     "No other check failed, so documents, employer match, income match, tenure and ceiling are not at issue.",
+     "The case therefore goes to the analyst queue with the DSR reason, and the system issues no decline."
+    ]
+   },
+   "usage": {
+    "cost_usd": 0.000376912,
+    "input_tokens": 962,
+    "output_tokens": 477
+   }
+  },
+  "55811c6a9cafa997fe469e6189b280388e7e09bc1e47e3f4df8287c4c460e9cc": {
+   "memo": {
+    "sentences": [
+     "The applicant requests Rp10.000.000 over 12 months.",
+     "Documents complete failed: the bank statement's period start and end could not be extracted, so coverage of the required consecutive months is not verified; this is an extraction-failed system note, not an applicant re-upload issue.",
+     "Employer match failed: the employer on the form, payslips, and salary-transfer descriptions are not the same after normalization.",
+     "The case should go to the analyst queue with those reasons."
+    ]
+   },
+   "usage": {
+    "cost_usd": 0.0003907456,
+    "input_tokens": 972,
+    "output_tokens": 1212
+   }
+  },
+  "bb4c7a16e9da602da38f7f2ec93dbbccf631dd6d4a68a28f1db7201c5b8c55e4": {
+   "memo": {
+    "sentences": [
+     "The applicant requests Rp8.000.000 over 12 months.",
+     "Documents complete failed because the required payslip and bank-statement coverage is not met, and documents recent failed because the latest payslip is not within the allowed recent calendar months.",
+     "A payslip period extraction failed, which is a system error; the case should go to the analyst with an extraction-failed note and the applicant should not be asked to upload again.",
+     "Income match failed because the payslip average and salary-transfer average cannot be shown to agree within tolerance; verified income is null.",
+     "DSR failed because verified income is null, so existing installments of Rp2.756.560 plus the new installment of Rp733.440 cannot be tested against verified income.",
+     "Income multiple (ceiling) failed because verified income is null, so the requested Rp8.000.000 cannot be tested against verified income."
+    ]
+   },
+   "usage": {
+    "cost_usd": 0.0005440176,
+    "input_tokens": 880,
+    "output_tokens": 1764
+   }
+  },
+  "2e929b92aaf29398816bc8bb5885882dd1f105d09adb3e8f8e1f61981c1e2e01": {
+   "memo": {
+    "sentences": [
+     "The requested amount is Rp10.000.000 for a 12-month tenor.",
+     "The only failed check is Employer match: the employer on the form, on the payslips, and in the salary-transfer descriptions is not the same after normalization, as the facts show \"PT Lintas Sentosa Makmur\" and \"Eko Kusuma\"."
+    ]
+   },
+   "usage": {
+    "cost_usd": 0.000454206,
+    "input_tokens": 939,
+    "output_tokens": 666
+   }
+  }
+ }
+}
