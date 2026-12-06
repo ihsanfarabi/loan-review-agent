@@ -106,7 +106,11 @@ def create_app(
 
     def _fail(conn: sqlite3.Connection, app_id: str) -> None:
         try:
-            conn.execute("update applications set status = 'error' where id = ? and status = 'processing'", (app_id,))
+            # An approved application whose decision job failed is not disbursed yet: show it, so Retry can finish it.
+            conn.execute(
+                "update applications set status = 'error' where id = ? and status in ('processing', 'approved')",
+                (app_id,),
+            )
             db.log_event(conn, app_id, "error", {"node": "job", "message": "Something went wrong. Please retry."})
         except Exception:
             log.exception("Could not record the failure of %s", app_id)
@@ -287,7 +291,14 @@ def create_app(
         except BaseException:
             lock_for(app_id).release()
             raise
-        submit(app_id, lambda g, c: graph.retry(g, app_id))
+        def work(g, c):
+            if c.execute("select 1 from decisions where application_id = ?", (app_id,)).fetchone():
+                # The decision job failed: continue it like startup recovery, which resumes the decision.
+                graph.resume_stalled(lambda: g, c, only=[app_id])
+            else:
+                graph.retry(g, app_id)
+
+        submit(app_id, work)
         return {"id": app_id}
 
     @app.get("/api/applications/{app_id}")

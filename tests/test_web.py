@@ -276,3 +276,53 @@ def test_demo_again_after_final_status(tmp_path, dataset):
     assert status(client, first)["status"] == "disbursed"
     second = client.post("/api/demo/clean_small-1")
     assert second.status_code == 202 and second.json()["id"] != first
+
+
+def fail_disburse_once(monkeypatch):
+    from loan_agent import review
+
+    real = review.disburse
+    calls = []
+
+    def flaky(conn, app_id, now):
+        calls.append(app_id)
+        if len(calls) == 1:
+            raise RuntimeError("disk full")
+        return real(conn, app_id, now)
+
+    monkeypatch.setattr(review, "disburse", flaky)
+    return calls
+
+
+def disbursements(tmp_path) -> int:
+    conn = db.connect(tmp_path / "loan.db")
+    try:
+        return conn.execute("select count(*) from disbursements").fetchone()[0]
+    finally:
+        conn.close()
+
+
+def test_failed_decision_job_shows_error_and_retry_disburses(tmp_path, dataset, monkeypatch):
+    app, client, _ = make(tmp_path, merged(dataset, "clean_large-1"))
+    app_id = client.post("/api/demo/clean_large-1").json()["id"]
+    fail_disburse_once(monkeypatch)
+    assert client.post(f"/api/applications/{app_id}/decision", json={"approve": True, "note": "ok"}).status_code == 200
+    body = status(client, app_id)
+    assert body["status"] == "error" and body["error"] and body["decision"]["decision"] == "approved"
+    assert disbursements(tmp_path) == 0 and not app.state.lock_for(app_id).locked()
+    assert client.post(f"/api/applications/{app_id}/retry").status_code == 202
+    assert status(client, app_id)["status"] == "disbursed" and disbursements(tmp_path) == 1
+    assert client.post(f"/api/applications/{app_id}/retry").status_code == 409
+
+
+def test_failed_decision_job_is_disbursed_once_by_startup_recovery(tmp_path, dataset, monkeypatch):
+    app, client, _ = make(tmp_path, merged(dataset, "clean_large-1"))
+    app_id = client.post("/api/demo/clean_large-1").json()["id"]
+    fail_disburse_once(monkeypatch)
+    client.post(f"/api/applications/{app_id}/decision", json={"approve": True, "note": "ok"})
+    assert status(client, app_id)["status"] == "error" and disbursements(tmp_path) == 0
+    for _ in range(2):  # restart twice: the second start finds nothing to do
+        app, client, _ = make(tmp_path, merged(dataset, "clean_large-1"))
+        with client:
+            assert status(client, app_id)["status"] == "disbursed"
+        assert disbursements(tmp_path) == 1
