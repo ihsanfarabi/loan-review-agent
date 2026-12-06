@@ -100,6 +100,17 @@ def test_routes_match_truth(tmp_path, dataset, case_id):
     env.close()
 
 
+@pytest.mark.parametrize("case_id", list(CASES))
+def test_recorded_answers_route_every_case_like_truth(tmp_path, dataset, case_id):
+    truth = CASES[case_id]
+    env = Env(tmp_path).open(model.RecordedModel(model.RECORDINGS))
+    app_id = env.submit(truth, files(dataset, truth))
+    graph.start(env.graph, app_id)  # raises NotRecorded if an answer the demo needs is missing
+    assert env.check(app_id)["route"] == truth.expected_route
+    assert env.status(app_id) == END_STATUS[truth.expected_route]
+    env.close()
+
+
 def test_auto_approved_case_has_no_memo_call(tmp_path, dataset):
     truth = CASES["clean_small-1"]
     fake = fake_for(truth, dataset)
