@@ -36,7 +36,7 @@ _MONEY = re.compile(
 
 # A bare integer is only a count of these (with a known value); "12k" or "12 jutaan" never is.
 COUNT_NOUNS = ("month", "months", "bulan", "payslip", "payslips", "slip", "year", "years", "tahun")
-_COUNT_NOUN = re.compile(rf"\s*(?:{_BY_LENGTH(COUNT_NOUNS)})\b", re.IGNORECASE)
+_COUNT_NOUN = re.compile(rf"(?:\s*|-)(?:{_BY_LENGTH(COUNT_NOUNS)})\b", re.IGNORECASE)  # "24 months", "24-month"
 
 type Day = tuple[int, int, int | None]
 

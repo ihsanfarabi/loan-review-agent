@@ -162,6 +162,12 @@ def test_bare_integers(facts_b):
     assert not supported("The tenor is 99 months.", facts_b)
 
 
+def test_hyphenated_count_kept(facts_b):
+    assert supported(f"A {facts_b['tenor']}-month tenor.", facts_b)
+    assert supported("At least 12-month tenure.", facts_b)
+    assert not supported("A 99-month tenor.", facts_b)
+
+
 def test_abbreviated_payslip_month_kept(facts_b):
     year, month = facts_b["months"][0].split("-")
     abbr = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"][int(month) - 1]
