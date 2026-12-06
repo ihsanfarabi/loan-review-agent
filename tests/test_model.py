@@ -290,6 +290,16 @@ def test_verify_quotes_rejects_blank_debit_description():
     assert _verify(_statement([], [spaces]), STATEMENT_TEXT)[1] == ["installment_debits[0]"]
 
 
+@pytest.mark.parametrize(
+    "row", ["05/10/2026 ANGSURAN_KREDIT MOTOR DB Rp2.100.000", "05/10/2026 BYR KREDITMOTOR DB Rp2.100.000"]
+)
+def test_verify_quotes_rejects_cut_short_description_when_word_is_glued(row):
+    # The rules find installment words by substring, so the quote check must look for them the same way.
+    short = _line("2026-10-05", 2_100_000, "MOTOR", row)
+    _, failed = _verify(_statement([], [short]), f"Periode: 01/08/2026 - 31/10/2026\n{row}")
+    assert failed == ["installment_debits[0]"]
+
+
 def test_verify_quotes_rejects_cut_short_debit_description():
     short = _line("2026-10-05", 2_100_000, "MOTOR", DEBIT)
     checked, failed = _verify(_statement([], [short]), STATEMENT_TEXT)

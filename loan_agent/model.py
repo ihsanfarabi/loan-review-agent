@@ -340,7 +340,7 @@ def verify_quotes(fields, text: str):
                 description = _normalize(line.description).casefold()
                 cut_short = (
                     name == "installment_debits"
-                    and _has_token(quote, rules.INSTALLMENT_WORDS)
+                    and any(w in quote.upper() for w in rules.INSTALLMENT_WORDS)  # substring, as rules.py does
                     and not any(w in description.upper() for w in rules.INSTALLMENT_WORDS)
                 )
                 ok = (
