@@ -280,3 +280,52 @@ def test_memo_system_tells_the_writer_not_to_quote_policy_numbers():
 
 def test_explain_error_returns_a_model_unavailable_message_as_is():
     assert model.explain_error(ModelUnavailable("It broke (HTTP 400).")) == "It broke (HTTP 400)."
+
+
+def test_verify_quotes_rejects_blank_debit_description():
+    blank = _line("2026-10-05", 2_100_000, "", DEBIT)
+    checked, failed = _verify(_statement([], [blank]), STATEMENT_TEXT)
+    assert checked.installment_debits == [] and failed == ["installment_debits[0]"]
+    spaces = blank.model_copy(update={"description": "   "})
+    assert _verify(_statement([], [spaces]), STATEMENT_TEXT)[1] == ["installment_debits[0]"]
+
+
+def test_verify_quotes_rejects_cut_short_debit_description():
+    short = _line("2026-10-05", 2_100_000, "MOTOR", DEBIT)
+    checked, failed = _verify(_statement([], [short]), STATEMENT_TEXT)
+    assert checked.installment_debits == [] and failed == ["installment_debits[0]"]
+    kept = short.model_copy(update={"description": "KREDIT MOTOR"})  # still an installment word: the rules count it
+    assert _verify(_statement([], [kept]), STATEMENT_TEXT)[1] == []
+
+
+def test_verify_quotes_rejects_quote_spanning_two_rows():
+    text = f"Periode: 01/08/2026 - 31/10/2026\n05/10/2026 ANGSURAN KREDIT MOTOR DB\nRp2.100.000\n{CREDIT}"
+    spanning = _line("2026-10-05", 2_100_000, "ANGSURAN KREDIT MOTOR", "05/10/2026 ANGSURAN KREDIT MOTOR DB Rp2.100.000")
+    checked, failed = _verify(_statement([], [spanning]), text)
+    assert checked.installment_debits == [] and failed == ["installment_debits[0]"]
+    # Row A's description paired with row B's amount.
+    two_rows = f"{DEBIT}\n06/10/2026 TRF KELUAR DB Rp9.000.000"
+    text = f"Periode: 01/08/2026 - 31/10/2026\n{two_rows}"
+    paired = _line("2026-10-05", 9_000_000, "ANGSURAN KREDIT MOTOR", two_rows)
+    assert _verify(_statement([], [paired]), text)[1] == ["installment_debits[0]"]
+
+
+def test_verify_quotes_keeps_a_correct_debit_line():
+    honest = _line("2026-10-05", 2_100_000, "ANGSURAN KREDIT MOTOR", DEBIT)
+    credit = _line("2026-10-25", 7_500_000, "GAJI PT X OKT 2026", CREDIT)
+    checked, failed = _verify(_statement([credit], [honest]), STATEMENT_TEXT)
+    assert checked.installment_debits == [honest] and checked.salary_credits == [credit] and failed == []
+
+
+def test_blank_debit_descriptions_never_auto_approve(dataset):
+    truth = next(t for t in synth.make_cases() if t.case_id == "hidden_installment-2")
+    docs = _docs(truth, dataset)
+    app, payslips, _, _ = synth.truth_inputs(truth)
+    n_debits = sum(1 for d in truth.debits if d)
+    wrong = {"statement:1": {f"installment_debits[{i}]": {"description": ""} for i in range(n_debits)}}
+    fields, _ = FakeModel.from_truth(truth, docs, wrong=wrong).extract("statement", docs["statement:1"])
+    checked, failed = verify_quotes(fields, docs["statement:1"])
+    assert checked.installment_debits == []
+    assert [f for f in failed if f.startswith("installment_debits")] == [f"installment_debits[{i}]" for i in range(n_debits)]
+    result = rules.run_checks(app, payslips, model.to_statement(checked), [], [f"statement:1:{f}" for f in failed])
+    assert result.route == "analyst"

@@ -316,10 +316,13 @@ def _has_token(quote: str, tokens: tuple[str, ...]) -> bool:
 def verify_quotes(fields, text: str):
     """Return a copy of `fields` keeping only what the document text backs up, and the names that failed.
 
-    A statement line is kept only if its quote is in the text, shows its amount, date and description,
-    carries the right direction marker for its list, and was not already used by an earlier line.
+    A statement line is kept only if its quote fits on one line of the text, shows its amount, date and
+    non-empty description, carries the right direction marker for its list, and was not already used by an
+    earlier line. An installment debit whose quote has an installment word must keep that word in its
+    description, because the rules count a debit only by its description.
     """
     haystack = _normalize(text).casefold()
+    text_lines = [_normalize(line).casefold() for line in text.splitlines()]  # _normalize joins lines
     failed: list[str] = []
     updates: dict[str, Any] = {}
     seen: set[str] = set()
@@ -334,10 +337,18 @@ def verify_quotes(fields, text: str):
             kept = []
             for i, line in enumerate(item):
                 quote = _normalize(line.quote).casefold()
+                description = _normalize(line.description).casefold()
+                cut_short = (
+                    name == "installment_debits"
+                    and _has_token(quote, rules.INSTALLMENT_WORDS)
+                    and not any(w in description.upper() for w in rules.INSTALLMENT_WORDS)
+                )
                 ok = (
-                    quote in haystack
+                    any(quote in source for source in text_lines)
                     and quote not in seen
-                    and _normalize(line.description).casefold() in quote
+                    and description != ""
+                    and description in quote
+                    and not cut_short
                     and _in_quote(quote, value_forms(line.amount))
                     and _in_quote(quote, value_forms(line.date))
                     and _has_token(quote, LINE_MARKERS[name])
