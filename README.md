@@ -34,7 +34,7 @@ The credit rules are in [`loan_agent/policy.md`](loan_agent/policy.md):
 - Interest is 18% per year, with equal monthly installments.
 - Three payslips for three consecutive months are needed, with a bank statement that covers all three. The latest payslip must be from one of the two months before the application date.
 - The employer must be the same on the form, the payslips and the salary transfers.
-- Average payslip pay and average salary transfers may differ by at most 5%.
+- Average payslip net pay and average salary transfers may differ by at most 5%.
 - The employee must have worked there at least 12 months.
 - Total monthly installments, including the new one, may be at most 35% of verified income. Verified income is the smaller of the two averages. Installments are the larger of the declared amount and the amount found in the bank statement.
 - The loan may be at most 10 times verified income.
@@ -84,6 +84,7 @@ The workflow was run on 32 synthetic applications, 3 times each (96 runs).
 ## Known limits
 
 - **Four targets were missed in baseline-2.** Route: 97.9% against 100%. False flags: 5.6% against ≤ 5%. Quote check: 99.8% against 100%. p95 latency: 60.2 seconds against a 30 second goal. The three failing runs each happened in 1 of 3 repetitions. All three went to the analyst, and none was auto-approved. The plan was to record misses and not tune on the test set, so they are left as they are. The three failures are listed in [baseline-2](evals/runs/baseline-2.md).
+- **The memo filter also dropped some true sentences.** While recording the demo, a sentence like "Rp30.000.000 for a 24-month tenor" was dropped, because the filter did not accept "24-month". This hit 23 of 233 memo sentences in baseline-2. Nothing false reached the analyst, but the analyst lost true lines. It is fixed in [`loan_agent/memo.py`](loan_agent/memo.py); the table above was measured before the fix.
 - **The quote check shows where a value came from, not that it is the right field.** In one run the model read the employee's name ("Nama Karyawan") as the employer. The quote was real, so only the cross-document employer check caught it.
 - **The data is synthetic.** [`loan_agent/synth.py`](loan_agent/synth.py) makes two payslip templates and two bank statement templates. Real documents vary much more.
 - **Scanned PDFs are not read.** There is no OCR. A PDF with too little text is treated as unreadable, and the applicant is asked to upload again.
