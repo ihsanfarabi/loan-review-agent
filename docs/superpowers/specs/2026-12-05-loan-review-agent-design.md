@@ -253,7 +253,7 @@ Python memeriksa setiap `quote`: kutipannya harus ada di teks dokumen, dan nilai
 
 Target berikut ditulis sebelum kode dan tidak diubah setelah melihat hasil.
 
-**Dataset.** Ada 30 pemohon sintetis dengan seed tetap. `synth.py` membuat PDF beserta `truth.yaml` yang berisi nilai benar, rute yang benar, dan cek yang harus gagal.
+**Dataset.** Ada 32 pemohon sintetis dengan seed tetap. `synth.py` membuat PDF beserta `truth.yaml` yang berisi nilai benar, rute yang benar, dan cek yang harus gagal.
 
 | Kelompok | Jumlah | Rute benar |
 |---|---|---|

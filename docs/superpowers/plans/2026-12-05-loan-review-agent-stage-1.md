@@ -146,7 +146,7 @@
     - `disburse(conn, application_id: str, now: datetime) -> bool`. It raises `ValueError` unless the decision is approved. It runs `insert … on conflict do nothing` and sets the status to `disbursed`.
   - **`synth.py`**
     - `@dataclass Truth`: `case_id`, `group`, `name`, `employer`, `applied_on`, `amount`, `tenor`, `declared_installments`, `months: list[date]`, `net_pays: list[int]`, `gross_pays: list[int]`, `hire_date`, `credits: list[int]`, `debits: list[int]`, `expected_route`, `expected_failed: list[str]`, `injection: bool`, `image_only: bool`.
-    - `GROUPS: dict[str, int]`: the 13 groups and counts from spec "Evaluasi", 30 in total.
+    - `GROUPS: dict[str, int]`: the 13 groups and counts from spec "Evaluasi", 32 in total.
     - `make_cases(seed: int = 7) -> list[Truth]`
     - `render(truth: Truth, out_dir: Path) -> list[tuple[str, Path]]`
     - `write_dataset(out_dir: Path) -> Path` writes the PDFs and `truth.yaml`.
@@ -165,7 +165,7 @@
   - `test_decide_concurrent`: two threads with two connections on the same file; exactly one returns True.
   - `test_system_cannot_decline`
   - `test_disburse_once_and_requires_approval`
-  - `test_dataset_shape`: 30 cases, group counts equal `GROUPS`, `expected_route` matches `rules.run_checks` run on the truth values, and the boundary cases give `dsr_bp` 3490 and 3510.
+  - `test_dataset_shape`: 32 cases, group counts equal `GROUPS`, `expected_route` matches `rules.run_checks` run on the truth values, and the boundary cases give `dsr_bp` 3490 and 3510.
   - `test_render_deterministic_text`: rendering the same case twice gives the same `read_pdf(...).sha256`.
   - `test_read_pdf_payslip_lines`: the text contains `Rp7.500.000` and `Oktober 2026` on the expected lines. Use the mode recorded in Task 1.
   - `test_read_pdf_never_raises` (Review Focus 1): an image-only PDF, a 0-byte file, a `.txt` renamed `.pdf`, and an encrypted PDF all give `readable is False`.
@@ -270,7 +270,7 @@
   - **Model failure in a node:** `extract` and `write_memo` catch `ModelUnavailable`, then set the status to `error` and log the message before re-raising. `InvalidOutput` marks the affected fields as failed and continues. Events are logged for every node and model call, with usage.
 
 - [ ] **Step 1: Write failing tests**
-  - `test_routes_match_truth`: parametrized over all 30 dataset cases with `FakeModel.from_truth`. The end state is `auto_approve` → `disbursed`, analyst → `in_review` with a memo row, or `await_documents` → `awaiting_documents`.
+  - `test_routes_match_truth`: parametrized over all 32 dataset cases with `FakeModel.from_truth`. The end state is `auto_approve` → `disbursed`, analyst → `in_review` with a memo row, or `await_documents` → `awaiting_documents`.
   - `test_auto_approved_case_has_no_memo_call`
   - `test_crash_and_resume_each_fault_point`, parametrized over `FAULT_POINTS`:
     1. Run until `SimulatedCrash`.
@@ -363,7 +363,7 @@
 - [ ] **Step 1: Write failing tests**
   - `test_grade_detects_wrong_auto_approval_as_critical`
   - `test_grade_field_accuracy`
-  - `test_fake_run_meets_targets`: `run.py --fake --reps 3` on all 30 cases; every deterministic target in the table is met.
+  - `test_fake_run_meets_targets`: `run.py --fake --reps 3` on all 32 cases; every deterministic target in the table is met.
   - `test_latest_json_only_when_complete`
   - `test_export_recordings_roundtrip`: export from a fake run, then a `RecordedModel` built from it reproduces the same routes.
 - [ ] **Step 2:** `uv run pytest tests/test_grade.py tests/test_run.py -v`. Expected: FAIL.
