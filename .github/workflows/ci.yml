@@ -15,5 +15,6 @@ jobs:
         with:
           python-version: "3.14"
           version: latest-known
+      - run: uv run --locked ruff check .
       - run: uv run --locked pytest -q -m "not slow"
       - run: uv run --locked pytest -q -m slow
