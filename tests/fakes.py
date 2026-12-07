@@ -1,8 +1,4 @@
-"""Stand-ins for the model: a scripted Anthropic client and a model that answers from the truth."""
-
-import anthropic
-import httpx2
-from anthropic.types import Message, TextBlock, Usage
+"""Stand-ins for the model: a scripted Chat Completions client and a model that answers from the truth."""
 
 from loan_agent import synth
 from loan_agent.model import (
@@ -17,33 +13,21 @@ from loan_agent.model import (
 USAGE = {"cost_usd": 0.0, "input_tokens": 0, "output_tokens": 0}
 
 
-class FakeAnthropic:
-    """Replays prepared responses (or raises prepared exceptions) from `messages.create`."""
+class FakeChat:
+    """Replays prepared replies from `ask`, like ChatCompletions.ask; each reply is (text, finish_reason)."""
 
-    def __init__(self, *responses):
-        self.responses = list(responses)
+    def __init__(self, *replies):
+        self.replies = list(replies)
         self.calls: list[dict] = []
-        self.messages = self
 
-    def create(self, **request):
-        self.calls.append(request)
-        response = self.responses.pop(0)
-        if isinstance(response, Exception):
-            raise response
-        return response
+    def ask(self, model, system, content, name, schema):
+        self.calls.append({"model": model, "system": system, "content": content, "name": name, "schema": schema})
+        text, finish = self.replies.pop(0)
+        return text, {"cost_usd": 0.01, "input_tokens": 100, "output_tokens": 20}, finish
 
 
-def say(text):
-    return Message.model_construct(
-        id="msg", type="message", role="assistant", model="fake", stop_reason="end_turn",
-        content=[TextBlock.model_construct(type="text", text=text)],
-        usage=Usage.model_construct(input_tokens=100, output_tokens=20, cost=0.01),
-    )  # fmt: skip
-
-
-def status_error(kind, status):
-    response = httpx2.Response(status, request=httpx2.Request("POST", "https://example.com"))
-    return kind("Error", response=response, body=None)
+def say(text, finish="stop"):
+    return text, finish
 
 
 def _cut(text: str, *needles: str, last: bool = False) -> str:
@@ -141,4 +125,4 @@ class FakeModel:
         return Memo(sentences=sentences), dict(USAGE)
 
 
-__all__ = ["FakeAnthropic", "FakeModel", "say", "status_error", "anthropic"]
+__all__ = ["FakeChat", "FakeModel", "say"]

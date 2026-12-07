@@ -126,8 +126,7 @@ def test_recorded_model_hit_and_miss(tmp_path):
 
 
 def test_default_model_without_key(monkeypatch):
-    monkeypatch.delenv("ANTHROPIC_AUTH_TOKEN", raising=False)
-    monkeypatch.delenv("OPENCODE_API_KEY", raising=False)
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     assert isinstance(model.default_model(), RecordedModel)
 
 

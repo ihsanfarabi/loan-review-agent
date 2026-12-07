@@ -100,7 +100,6 @@ The workflow was run on 32 synthetic applications, 3 times each (96 runs).
 - **The data is synthetic.** [`loan_agent/synth.py`](loan_agent/synth.py) makes two payslip templates and two bank statement templates. Real documents vary much more.
 - **Scanned PDFs are not read.** There is no OCR. A PDF with too little text is treated as unreadable, and the applicant is asked to upload again.
 - **The analyst page has no login.**
-- **A second provider (OpenCode Go) is implemented and tested offline.** It has not been run live.
 
 ## Run it yourself
 
@@ -112,18 +111,15 @@ uv run uvicorn loan_agent.web:create_app --factory
 
 Data is saved in `data/`, or in the folder named by `LOAN_DATA_DIR`.
 
-**Live mode with OpenRouter.** Put these in a local `.env` file. The key is used only when the host of the base URL is `openrouter.ai`. Live use costs API credit.
+**Live mode with OpenRouter.** Put this in a local `.env` file. Live use costs API credit.
 
 ```dotenv
-ANTHROPIC_AUTH_TOKEN=your-openrouter-key
-ANTHROPIC_BASE_URL=https://openrouter.ai/api
+OPENROUTER_API_KEY=your-openrouter-key
 ```
 
 ```bash
 uv run --env-file .env uvicorn loan_agent.web:create_app --factory
 ```
-
-If `OPENCODE_API_KEY` is set, it takes precedence. Documents then go to opencode.ai instead of OpenRouter.
 
 **Run the tests.** They use a scripted model and need no key.
 
