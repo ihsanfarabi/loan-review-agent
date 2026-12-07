@@ -19,9 +19,10 @@ from typing import Annotated
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse
+from opentelemetry import context as otel_context
 from pydantic import BaseModel, Field
 
-from loan_agent import db, graph, review, rules, synth
+from loan_agent import db, graph, review, rules, synth, telemetry
 from loan_agent.model import Model, ModelUnavailable, RecordedModel, default_model
 
 log = logging.getLogger(__name__)
@@ -68,6 +69,7 @@ def create_app(
     executor: Executor | None = None,
     now: Callable[[], datetime] = datetime.now,
 ) -> FastAPI:
+    telemetry.setup()  # exports spans only when OTEL_EXPORTER_OTLP_ENDPOINT is set
     data_dir = Path(os.environ.get("LOAN_DATA_DIR", "data"))
     db_path = Path(db_path or data_dir / "loan.db")
     ckpt_path = Path(ckpt_path or data_dir / "checkpoints.db")
@@ -84,10 +86,21 @@ def create_app(
         with locks_guard:
             return locks.setdefault(app_id, threading.Lock())
 
-    def run_job(app_id: str, work: Callable[[graph.CompiledStateGraph, sqlite3.Connection], None]) -> None:
-        """Run `work` with its own connections. The caller holds the application's lock; it is released here."""
+    def run_job(
+        app_id: str,
+        name: str,
+        work: Callable[[graph.CompiledStateGraph, sqlite3.Connection], None],
+        parent: otel_context.Context | None = None,
+    ) -> None:
+        """Run `work` with its own connections. The caller holds the application's lock; it is released here.
+
+        `parent` is the trace context of the request that started the job, so one trace covers both.
+        """
+        span = telemetry.tracer.start_as_current_span(
+            f"job {name}", context=parent, attributes={"loan.application_id": app_id}
+        )
         try:
-            with closing(db.connect(db_path)) as conn:
+            with span, closing(db.connect(db_path)) as conn:
                 saver = graph.open_checkpointer(ckpt_path)
                 try:
                     deps = graph.Deps(conn, app.state.model, now)
@@ -115,10 +128,10 @@ def create_app(
         except Exception:
             log.exception("Could not record the failure of %s", app_id)
 
-    def submit(app_id: str, work) -> None:
+    def submit(app_id: str, name: str, work) -> None:
         """Hand a job to the executor. The lock is already held and the job releases it."""
         try:
-            executor.submit(run_job, app_id, work)
+            executor.submit(run_job, app_id, name, work, otel_context.get_current())
         except BaseException:
             lock_for(app_id).release()
             raise
@@ -136,7 +149,7 @@ def create_app(
                 if row[0] == "processing" and g.get_state(graph.config_for(app_id)).created_at is None:
                     graph.start(g, app_id)
 
-            run_job(app_id, work)
+            run_job(app_id, "recover", work)
 
     @asynccontextmanager
     async def lifespan(_: FastAPI):
@@ -209,7 +222,7 @@ def create_app(
                     path.unlink(missing_ok=True)
                 raise
         lock_for(app_id).acquire()  # a new id: nobody else can hold it
-        submit(app_id, lambda g, c: graph.start(g, app_id))
+        submit(app_id, "start", lambda g, c: graph.start(g, app_id))
         return {"id": app_id}
 
     @app.post("/api/demo/{case_id}", status_code=202)
@@ -236,7 +249,7 @@ def create_app(
                     raise
             app.state.demos[case_id] = app_id
         lock_for(app_id).acquire()
-        submit(app_id, lambda g, c: graph.start(g, app_id))
+        submit(app_id, "start", lambda g, c: graph.start(g, app_id))
         return {"id": app_id}
 
     @app.post("/api/applications/{app_id}/documents", status_code=202)
@@ -274,7 +287,7 @@ def create_app(
         except BaseException:
             lock_for(app_id).release()
             raise
-        submit(app_id, lambda g, c: graph.resume_documents(g, c, app_id))
+        submit(app_id, "resume_documents", lambda g, c: graph.resume_documents(g, c, app_id))
         return {"id": app_id}
 
     @app.post("/api/applications/{app_id}/retry", status_code=202)
@@ -298,7 +311,7 @@ def create_app(
             else:
                 graph.retry(g, app_id)
 
-        submit(app_id, work)
+        submit(app_id, "retry", work)
         return {"id": app_id}
 
     @app.get("/api/applications/{app_id}")
@@ -409,7 +422,7 @@ def create_app(
         except BaseException:
             lock_for(app_id).release()
             raise
-        submit(app_id, lambda g, c: graph.resume_decision(g, app_id))
+        submit(app_id, "resume_decision", lambda g, c: graph.resume_decision(g, app_id))
         return {"id": app_id}
 
     return app

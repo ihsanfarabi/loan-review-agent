@@ -1,0 +1,6 @@
+# Send only what the image needs. This also keeps .env and local data out of builds.
+*
+!pyproject.toml
+!uv.lock
+!loan_agent
+**/__pycache__

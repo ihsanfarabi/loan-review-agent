@@ -129,6 +129,14 @@ def test_http_error_message_is_added_to_unavailable():
     assert "HTTP 404" in str(raised.value) and "No endpoints found" in str(raised.value)
 
 
+def test_rejected_credentials_show_the_provider_reason():
+    http, _ = mock_status(401, {"error": {"message": "User not found."}})
+    with pytest.raises(ModelUnavailable) as raised:
+        ChatCompletionsModel(openrouter("k", http=http), "m").write_memo({})
+    assert "credentials are missing or invalid" in str(raised.value)
+    assert "HTTP 401: User not found." in str(raised.value)
+
+
 def test_http_error_message_is_cut_to_200_characters():
     http, _ = mock_status(400, {"error": {"message": "x" * 500}})
     with pytest.raises(ModelUnavailable) as raised:

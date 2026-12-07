@@ -78,10 +78,41 @@ def test_export_recordings_roundtrip(full, tmp_path):
         assert result["passed"], (case_id, result["critical"], result["failures"])
 
 
+def test_report_shows_where_the_time_goes(full):
+    out, report = full
+    rows = {r["stage"]: r for r in report["metrics"]["stages"]}
+    assert list(rows) == ["ingest", "extract", "one extract call", "check", "write_memo", "total"]
+    assert rows["total"]["count"] == 32 * 3
+    assert rows["one extract call"]["count"] >= 3 * rows["extract"]["count"]
+    assert rows["write_memo"]["count"] < rows["total"]["count"]  # auto-approved runs write no memo
+    assert all(r["p50"] <= r["p95"] for r in rows.values())
+    text = (out / "runs" / "t.md").read_text()
+    assert "## Where the time goes" in text and "| one extract call |" in text
+
+
+def test_stage_times_come_from_the_spans_of_one_case():
+    from types import SimpleNamespace as NS
+
+    def span(name, start, end, trace=1, **attributes):
+        return NS(name=name, start_time=start * 10**9, end_time=end * 10**9, context=NS(trace_id=trace), attributes=attributes)
+
+    spans = [
+        span("node extract", 0, 3, **{"loan.node": "extract"}),
+        span("extract payslip", 0, 2, **{"gen_ai.usage.output_tokens": 900}),
+        span("extract statement", 0, 3, **{"gen_ai.usage.output_tokens": 1200}),
+        span("node extract", 5, 6, **{"loan.node": "extract"}),  # again, after a re-upload
+        span("node extract", 0, 9, trace=2, **{"loan.node": "extract"}),  # another case
+        span("node await_analyst", 6, 7, **{"loan.node": "await_analyst"}),
+    ]
+    stages = evals_run.stage_times(spans, 1)
+    assert stages == {"extract": 4.0, "extract_calls": [2.0, 3.0], "extract_tokens": [900, 1200], "memo_tokens": []}
+
+
 def test_p95_formula():
     assert evals_run.p95([float(i) for i in range(1, 21)]) == 19.0
     assert evals_run.p95([3.0]) == 3.0
     assert math.isclose(summarize([])["p95_seconds"], 0)
+    assert evals_run.percentile([1.0, 2.0, 3.0, 4.0], 0.5) == 2.0
 
 
 # --- judge ---------------------------------------------------------------------------------------

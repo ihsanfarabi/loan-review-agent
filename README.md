@@ -6,7 +6,7 @@ This is a workflow, not a free agent. The model is used at two points only: read
 
 ![A clean small application is approved and paid out automatically. A second application, with an installment hidden in the bank statement, goes to the analyst queue with the installment line quoted. The server is restarted, the analyst approves, and the loan is disbursed.](docs/demo.gif)
 
-The demo runs on recorded model answers, so it needs no API key.
+The demo runs on recorded model answers, so it needs no API key. **[Try it live on Azure](https://loan-review-agent.wittyforest-41dd2039.southeastasia.azurecontainerapps.io/)**: pick a demo applicant. The first request after a quiet spell can take a few seconds while the app starts.
 
 ## How it works
 
@@ -60,33 +60,62 @@ A double click is also safe. The web API refuses a second request for the same a
 
 In the first paid run, 8 of 9 memos for income mismatches named the right check and then explained it wrongly. The memo writer had never been shown what the check means. The judge had. After one shared policy text was given to both, 57 of 57 memos passed. [Read the case study](docs/case-study.md).
 
+## Case study: where the 60 seconds went
+
+The first full run took 60.2 seconds at p95 against a 30 second goal. Before changing anything, every step was traced with OpenTelemetry: one span per graph node, per model task and per HTTP call to the model, with token counts and cost but never document text or names. The evaluation now keeps those spans and writes a "Where the time goes" table into each report.
+
+The traced run of the old code ([traced-before](evals/runs/traced-before.md)) showed where the time went:
+
+| Stage | p50 | p95 | Output tokens per call |
+| --- | --- | --- | --- |
+| extract (4 documents, one after another) | 28.5 s | 65.4 s | |
+| one extract call | 4.6 s | 27.0 s | 1454 |
+| write_memo | 4.0 s | 12.2 s | 718 |
+| everything else | under 0.1 s | under 0.1 s | |
+| total | 32.1 s | 69.2 s | |
+
+Extraction was nearly all of it, and it called the model for each document in turn. The documents do not depend on each other, so they are now read at the same time, up to four at once ([`loan_agent/graph.py`](loan_agent/graph.py)). The worker threads only call the model. Every answer is then saved in one transaction, in document order, so a crash and resume still never pays twice for an answer it already stored. If one document fails, the answers for the others are kept, and Retry reads only the one that is missing.
+
+The same evaluation on the new code ([traced-after](evals/runs/traced-after.md)):
+
+| Stage | Before p50 | After p50 | Before p95 | After p95 |
+| --- | --- | --- | --- | --- |
+| extract | 28.5 s | 13.3 s | 65.4 s | 53.4 s |
+| one extract call | 4.6 s | 4.3 s | 27.0 s | 26.7 s |
+| write_memo | 4.0 s | 4.3 s | 12.2 s | 11.2 s |
+| total | 32.1 s | **16.4 s** | 69.2 s | **53.4 s** |
+
+The typical application is now twice as fast. The p95 is still well above 30 seconds, and the trace shows why: extraction now takes as long as its slowest call, and 1 call in 20 takes more than 27 seconds. Those calls spend about 1,400 output tokens, mostly the model's reasoning. Running in parallel cannot remove that. Cutting it means a shorter reasoning budget, a second request when one runs long, or a faster model. Each changes cost or answers, so each needs its own evaluation run. Accuracy did not drop: every measure in the table below is the same or better.
+
 ## Evaluation
 
 The workflow was run on 32 synthetic applications, 3 times each (96 runs).
 
 | Measure | Result | Target |
 | --- | --- | --- |
-| Critical fields exactly right (money, dates, employer) | 99.8% (1601 of 1605) | ≥ 97% |
-| Fields that pass the quote check | 99.8% (2068 of 2073) | 100% |
+| Critical fields exactly right (money, dates, employer) | 99.8% (1602 of 1605) | ≥ 97% |
+| Fields that pass the quote check | 99.9% (2070 of 2073) | 100% |
 | Wrong auto-approvals | 0 | 0 (critical) |
-| Correct route | 97.9% | 100% |
-| Planted discrepancies detected | 98.3% (59 of 60) | ≥ 95% |
-| False flags on clean cases | 5.6% (2 of 36) | ≤ 5% |
+| Correct route | 100.0% | 100% |
+| Planted discrepancies detected | 100.0% (60 of 60) | ≥ 95% |
+| False flags on clean cases | 0.0% (0 of 36) | ≤ 5% |
 | Unsupported memo sentences that reach the analyst | 0 | 0 |
-| Memo is faithful and names every failed check | 57 of 57 | ≥ 90% |
-| Cost per application | $0.0034 | Recorded (goal ≤ US$0.01) |
-| Latency p95 to a decision or the queue | 60.2 seconds | Recorded (goal ≤ 30 seconds) |
+| Memo is faithful and names every failed check | 54 of 54 | ≥ 90% |
+| Cost per application | $0.0037 | Recorded (goal ≤ US$0.01) |
+| Latency p95 to a decision or the queue | 53.4 seconds | Recorded (goal ≤ 30 seconds) |
 
 - **Models.** `deepseek/deepseek-v4.1-flash-1017` reads the documents and writes the memo. `qwen/qwen3.8-flash` is the judge. Both are called through OpenRouter Chat Completions with a strict JSON schema.
 - **Who graded what.** Python grades the fields, the routes, the checks, the final database state and whether each memo sentence is supported by the facts. The judge grades only whether a memo is faithful and names every failed check. The judge was first tested on 10 memos labelled by hand ([`evals/check_judge.py`](evals/check_judge.py)). It reached 10 of 10 after three prompt revisions on the same 10 memos (5/10, 8/10, then 10/10).
 - **Cost.** Cost per application includes the judge's cost.
 - **The demo hides the model's mistakes.** The recorded answers come from passed runs, so the demo does not show the model's mistakes.
-- **Reports.** [baseline-2](evals/runs/baseline-2.md) is the run in the table. [baseline](evals/runs/baseline.md) is the first run. It stopped halfway when the account ran out of credit. [Saved results](evals/results/latest.json).
+- **Reports.** [traced-after](evals/runs/traced-after.md) is the run in the table, on the current code. [traced-before](evals/runs/traced-before.md) is the same code before parallel extraction. [baseline-2](evals/runs/baseline-2.md) is the earlier run, before the fixes listed under Known limits. [baseline](evals/runs/baseline.md) is the first run. It stopped halfway when the account ran out of credit. [Saved results](evals/results/latest.json).
 
 ## Known limits
 
-- **Four targets were missed in baseline-2.** Route: 97.9% against 100%. False flags: 5.6% against ≤ 5%. Quote check: 99.8% against 100%. p95 latency: 60.2 seconds against a 30 second goal. The three failing runs each happened in 1 of 3 repetitions. All three went to the analyst, and none was auto-approved. The plan was to record misses and not tune on the test set, so they are left as they are. The three failures are listed in [baseline-2](evals/runs/baseline-2.md). In `hidden_installment-2 #1` the statement period was not extracted, so DSR showed as passed. This is fixed now: DSR fails when the statement period is unknown.
-- **Fixes made after baseline-2.** The table above was measured before all of these fixes.
+- **Two targets are still missed in traced-after.** Quote check: 99.9% against 100%. p95 latency: 53.4 seconds against a 30 second goal (see [where the 60 seconds went](#case-study-where-the-60-seconds-went)). Two runs left a field empty and went to the analyst; none was auto-approved. Two memos were not graded because the judge stopped early, so the memo measure counts 54. The plan was to record misses and not tune on the test set, so they are left as they are. They are listed in [traced-after](evals/runs/traced-after.md).
+- **Latency differs between runs of the same code.** baseline-2 measured 60.2 seconds at p95 and traced-before 69.2 seconds, with only small changes between them. Most of the time is spent waiting for the model provider, so compare runs by stage, not by one number.
+- **A crash while documents are being read can pay for up to four answers again.** Answers are stored only after all four calls return. Before, at most one answer in flight was lost.
+- **Fixes made after baseline-2.** baseline-2 failed four targets: route 97.9%, false flags 5.6%, quote check 99.8% and p95 latency 60.2 seconds. The fixes below came after it, and the table above was measured with all of them.
   - The memo filter dropped some true sentences. While recording the demo, a sentence like "Rp30.000.000 for a 24-month tenor" was dropped, because the filter did not accept "24-month". This hit 23 of 233 memo sentences in baseline-2. Nothing false reached the analyst, but the analyst lost true lines. It is fixed in [`loan_agent/memo.py`](loan_agent/memo.py).
   - A statement line with an empty or cut-short description passed the quote check. The rules count a debit only by its description, so a hidden installment could be ignored. Such a line now fails, and so does a quote that spans two rows of the statement.
   - When the statement period was not extracted, DSR showed as passed. It now fails.
@@ -120,6 +149,28 @@ OPENROUTER_API_KEY=your-openrouter-key
 ```bash
 uv run --env-file .env uvicorn loan_agent.web:create_app --factory
 ```
+
+**Run it in Docker and see the traces.** This starts the app with recorded answers and a [Jaeger](https://www.jaegertracing.io/) UI. Open [localhost:8000](http://localhost:8000), run a demo application, then open [localhost:16686](http://localhost:16686) and pick the service `loan-review-agent`.
+
+```bash
+docker compose up --build
+```
+
+One trace covers one request: the API call, the job it starts, each graph node, and each model task with its token counts and cost. Spans carry ids, document kinds, token counts, costs and timings, never document text or names. Outside Docker, set `OTEL_EXPORTER_OTLP_ENDPOINT` to send spans to any OpenTelemetry collector. Without it, no spans are sent.
+
+**How the demo runs on Azure.** The same image runs on Azure Container Apps in Southeast Asia, with 0.25 CPU and 0.5 GiB, and it scales to zero when no one uses it. It has no API key, so it answers only from the recorded answers. It was deployed with:
+
+```bash
+az containerapp up --name loan-review-agent --resource-group loan-review-demo --location southeastasia --environment loan-review-env --source . --ingress external --target-port 8000
+az containerapp update --name loan-review-agent --resource-group loan-review-demo --cpu 0.25 --memory 0.5Gi --min-replicas 0 --max-replicas 1
+```
+
+`--source .` builds the image in Azure Container Registry. Only the files that `.dockerignore` lets through are sent. Limits of the live demo:
+
+- The SQLite database lives on the container's disk. It is wiped whenever the app scales to zero or is redeployed.
+- The analyst page has no login, so anyone with the link can approve or decline demo applications.
+- Only the demo applicants work. An uploaded PDF fails, because its answers are not in the recording.
+- Traces are not exported on Azure.
 
 **Run the tests.** They use a scripted model and need no key.
 

@@ -18,13 +18,14 @@ from dataclasses import asdict
 from datetime import UTC, datetime
 from pathlib import Path
 
-from loan_agent import synth
+from loan_agent import synth, telemetry
 from loan_agent.model import RECORDINGS, default_model, facts_key, text_key
 
 from .grade import WRONG_AUTO, Grade, grade, memo_of, play, prepare
 from .judge import JUDGE_MODEL, judge_memo, live_judge
 
 HERE = Path(__file__).parent
+STAGES = ("ingest", "extract", "check", "write_memo")  # the graph nodes on the way to a decision or the queue
 
 
 class Recording:
@@ -47,6 +48,26 @@ class Recording:
         return memo, usage
 
 
+def stage_times(spans, trace_id: int) -> dict:
+    """Seconds in each stage of one case, with the seconds and output tokens of each model task, from its spans."""
+
+    def seconds(span) -> float:
+        return (span.end_time - span.start_time) / 1e9
+
+    mine = [s for s in spans if s.context.trace_id == trace_id]
+    out: dict = {}
+    for span in mine:
+        node = span.attributes.get("loan.node")
+        if span.name.startswith("node ") and node in STAGES:
+            out[node] = out.get(node, 0.0) + seconds(span)  # a node runs again after a re-upload
+    extracts = [s for s in mine if s.name.startswith("extract ")]
+    memos = [s for s in mine if s.name == "write_memo"]
+    out["extract_calls"] = [seconds(s) for s in extracts]
+    out["extract_tokens"] = [s.attributes.get("gen_ai.usage.output_tokens", 0) for s in extracts]
+    out["memo_tokens"] = [s.attributes.get("gen_ai.usage.output_tokens", 0) for s in memos]
+    return out
+
+
 def run_case(truth: synth.Truth, rep: int, make_model, judge=None) -> dict:
     """One case on a fresh database and checkpoint, until its first interrupt or its end.
 
@@ -56,13 +77,16 @@ def run_case(truth: synth.Truth, rep: int, make_model, judge=None) -> dict:
         conn, app_id, docs = prepare(truth, workdir)
         model = Recording(make_model(truth, docs))
         error = None
+        spans = telemetry.capture()
         try:
             started = time.monotonic()
-            try:
-                play(conn, app_id, model, workdir)
-            except Exception as exception:
-                error = f"{type(exception).__name__}: {exception}"
+            with telemetry.tracer.start_as_current_span("eval case") as root:
+                try:
+                    play(conn, app_id, model, workdir)
+                except Exception as exception:
+                    error = f"{type(exception).__name__}: {exception}"
             seconds = round(time.monotonic() - started, 3)
+            stages = stage_times(spans.get_finished_spans(), root.get_span_context().trace_id)
             g, route, verdict = Grade(truth.case_id), None, None
             try:
                 status = conn.execute("select status from applications where id = ?", (app_id,)).fetchone()[0]
@@ -106,13 +130,48 @@ def run_case(truth: synth.Truth, rep: int, make_model, judge=None) -> dict:
         "failures": g.failures,
         "grade": asdict(g),
         "judge": asdict(verdict) if verdict else None,
+        "stages": stages,
         "recordings": {"extract": model.extract_log, "memo": model.memo_log},
     }
 
 
-def p95(seconds: list[float]) -> float:
+def percentile(seconds: list[float], share: float) -> float:
+    """The nearest-rank percentile: the smallest value that `share` of the values are at or below."""
     ordered = sorted(seconds)
-    return ordered[math.ceil(0.95 * len(ordered)) - 1] if ordered else 0.0
+    return ordered[math.ceil(share * len(ordered)) - 1] if ordered else 0.0
+
+
+def p95(seconds: list[float]) -> float:
+    return percentile(seconds, 0.95)
+
+
+def stage_summary(runs: list[dict]) -> list[dict]:
+    """p50 and p95 seconds per stage, over the runs that reached it, and mean output tokens per model task."""
+    staged = [r for r in runs if r.get("stages")]
+    rows: list[dict] = []
+
+    def row(stage: str, values: list[float], tokens: list[int] | None = None) -> None:
+        if values:
+            rows.append(
+                {
+                    "stage": stage,
+                    "count": len(values),
+                    "p50": percentile(values, 0.5),
+                    "p95": percentile(values, 0.95),
+                    "output_tokens": sum(tokens) / len(tokens) if tokens else None,
+                }
+            )
+
+    def every(key: str) -> list:
+        return [x for r in staged for x in r["stages"][key]]
+
+    for name in STAGES:
+        tokens = every("memo_tokens") if name == "write_memo" else None
+        row(name, [r["stages"][name] for r in staged if name in r["stages"]], tokens)
+        if name == "extract":
+            row("one extract call", every("extract_calls"), every("extract_tokens"))
+    row("total", [r["grade"]["seconds"] for r in staged])
+    return rows
 
 
 def _rate(part: int, whole: int) -> float | None:
@@ -143,7 +202,27 @@ def summarize(runs: list[dict]) -> dict:
         ),
         "cost_per_application": sum(g["cost_usd"] for g in grades) / len(grades) if grades else 0.0,
         "p95_seconds": p95([g["seconds"] for g in grades]),
+        "stages": stage_summary(runs),
     }
+
+
+def stage_table(rows: list[dict], workers: int) -> list[str]:
+    """The "Where the time goes" section of a report."""
+    if not rows:
+        return []
+    lines = [
+        "## Where the time goes",
+        "",
+        f"Seconds per stage, over the runs that reached it, with {workers} application(s) running at a time.",
+        "Output tokens are the mean per model task and include reasoning tokens.",
+        "",
+        "| Stage | Count | p50 | p95 | Output tokens |",
+        "|---|---|---|---|---|",
+    ]
+    for r in rows:
+        tokens = f"{r['output_tokens']:.0f}" if r["output_tokens"] is not None else ""
+        lines.append(f"| {r['stage']} | {r['count']} | {r['p50']:.1f} s | {r['p95']:.1f} s | {tokens} |")
+    return lines + [""]
 
 
 def is_complete(cases: list[str] | None, reps: int, report: dict) -> bool:
@@ -249,6 +328,7 @@ def main(argv: list[str] | None = None) -> dict:
     log_path = root / "results" / "runs" / f"{started:%Y-%m-%d-%H%M%S}-{name}.jsonl"
     log_path.parent.mkdir(parents=True, exist_ok=True)
     runs = []
+    telemetry.capture()  # install the span store once, before the workers start
     with open(log_path, "w") as log, ThreadPoolExecutor(max_workers=workers) as pool:
         for run in pool.map(lambda job: run_case(job[0], job[1], make_model, judge), jobs):
             run["mode"] = kind
@@ -275,6 +355,7 @@ def main(argv: list[str] | None = None) -> dict:
     }
     rows = table(metrics, judge_note)
     lines = [f"# Evaluation: {name}", "", f"{started:%Y-%m-%d} · {mode} · {args.reps} reps · {len(truths)} cases", "", *rows, ""]
+    lines += stage_table(metrics["stages"], workers)
     bad = [r for r in runs if not r["passed"]]
     if bad:
         lines += ["## Runs that did not pass", ""]
