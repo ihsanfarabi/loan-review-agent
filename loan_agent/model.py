@@ -2,13 +2,11 @@
 
 import hashlib
 import json
-import os
 import re
 from datetime import date
 from pathlib import Path
 from typing import Any, Literal, Protocol
 
-import anthropic
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
 from loan_agent import rules
@@ -18,8 +16,7 @@ EXTRACT_MODEL = "deepseek/deepseek-v4.1-flash-1017"  # An OpenRouter model name;
 RECORDINGS = Path(__file__).parent / "recordings.json"
 POLICY = (Path(__file__).parent / "policy.md").read_text()
 NOT_RECORDED = (
-    "This document needs a live model. Set OPENCODE_API_KEY, "
-    "or ANTHROPIC_AUTH_TOKEN with ANTHROPIC_BASE_URL at openrouter.ai."
+    "This document needs a live model. Set OPENROUTER_API_KEY."
 )
 
 
@@ -155,17 +152,7 @@ UNAVAILABLE = "The assistant is unavailable right now. Please try again."
 
 def explain_error(error: Exception) -> str | None:
     """What to tell the person using the app, or None if this is not a problem with the model API."""
-    if isinstance(error, ModelUnavailable):
-        return error.message
-    # The SDK raises TypeError when no credentials are configured.
-    no_credentials = isinstance(error, TypeError) and "authentication" in str(error)
-    if no_credentials or isinstance(error, (anthropic.AuthenticationError, anthropic.CredentialsError)):
-        return CREDENTIALS
-    if isinstance(error, anthropic.PaymentRequiredError):
-        return NEEDS_CREDIT
-    if isinstance(error, anthropic.AnthropicError):
-        return UNAVAILABLE
-    return None
+    return error.message if isinstance(error, ModelUnavailable) else None
 
 
 # --- Models ------------------------------------------------------------------------------------
@@ -269,8 +256,6 @@ class RecordedModel:
 def default_model() -> Model:
     from loan_agent import providers  # imported here: providers imports this module
 
-    if key := os.environ.get("OPENCODE_API_KEY"):
-        return providers.ChatCompletionsModel(providers.go(key), providers.GO_EXTRACT_MODEL)
     if key := providers.openrouter_key():
         return providers.ChatCompletionsModel(providers.openrouter(key), EXTRACT_MODEL)
     return RecordedModel(RECORDINGS)

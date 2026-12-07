@@ -1,10 +1,7 @@
 """A second model answers the two questions about a memo that code can't check."""
 
 import json
-import os
 from dataclasses import dataclass, field
-
-import anthropic
 
 from loan_agent import providers
 from loan_agent.model import POLICY
@@ -60,33 +57,17 @@ class Verdict:
     usage: dict = field(default_factory=dict)
 
 
-def live_judge() -> tuple[anthropic.Anthropic | providers.ChatCompletions, str] | None:
+def live_judge() -> tuple[providers.ChatCompletions, str] | None:
     """A grading client and its model name, picked like default_model(); None without credentials."""
-    if key := os.environ.get("OPENCODE_API_KEY"):
-        return providers.judge_client(key), providers.GO_JUDGE_MODEL
     if key := providers.openrouter_key():
         return providers.openrouter(key), JUDGE_MODEL
     return None
 
 
-def _ask(client, model: str, material: dict) -> tuple[str | None, float, str | None]:
-    """One request to either kind of client: (answer text or None, cost, why it stopped; "stop" is complete)."""
-    content = json.dumps(material, indent=1)
-    if isinstance(client, providers.ChatCompletions):
-        answer, usage, finish = client.ask(model, INSTRUCTIONS, content, "Verdict", SCHEMA)
-        return answer, usage["cost_usd"], finish
-    response = client.messages.create(
-        model=model,
-        max_tokens=16000,
-        output_config={"format": {"type": "json_schema", "schema": SCHEMA}},
-        system=INSTRUCTIONS,
-        messages=[{"role": "user", "content": content}],
-    )
-    cost = getattr(response.usage, "cost", None) or providers.list_cost(
-        model, response.usage.input_tokens or 0, response.usage.output_tokens or 0
-    )
-    answer = next((block.text for block in response.content if block.type == "text"), None)
-    return answer, cost, "stop" if response.stop_reason == "end_turn" else response.stop_reason
+def _ask(client: providers.ChatCompletions, model: str, material: dict) -> tuple[str | None, float, str | None]:
+    """One request: (answer text or None, cost, why it stopped; "stop" is complete)."""
+    answer, usage, finish = client.ask(model, INSTRUCTIONS, json.dumps(material, indent=1), "Verdict", SCHEMA)
+    return answer, usage["cost_usd"], finish
 
 
 def judge_memo(client, facts: dict, sentences: list[str], *, model: str = JUDGE_MODEL) -> Verdict:

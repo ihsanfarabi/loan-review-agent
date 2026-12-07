@@ -89,24 +89,25 @@ def test_p95_formula():
 import yaml  # noqa: E402
 
 from evals.check_judge import check_judge, load_judge_cases  # noqa: E402
+from evals import judge as judge_module  # noqa: E402
 from evals.judge import JUDGE_MODEL, JudgeError, judge_memo  # noqa: E402
 from loan_agent.memo import memo_facts  # noqa: E402
-from tests.fakes import FakeAnthropic, say  # noqa: E402
+from tests.fakes import FakeChat, say  # noqa: E402
 
 
-def answer(faithful, covers, reason="r"):
-    return say(json.dumps({"reason": reason, "faithful": faithful, "covers_failed_checks": covers}))
+def answer(faithful, covers, reason="r", finish="stop"):
+    return say(json.dumps({"reason": reason, "faithful": faithful, "covers_failed_checks": covers}), finish)
 
 
 def test_judge_memo_reads_the_structured_answer():
-    client = FakeAnthropic(answer(True, False, "misses dsr"))
+    client = FakeChat(answer(True, False, "misses dsr"))
     verdict = judge_memo(client, {"amount": 1}, ["The amount is Rp1."])
     assert (verdict.faithful, verdict.covers_failed_checks, verdict.reason) == (True, False, "misses dsr")
     assert verdict.usage["cost_usd"] == 0.01
     call = client.calls[0]
     assert call["model"] == JUDGE_MODEL
-    assert call["output_config"]["format"]["type"] == "json_schema"
-    assert "Rp1." in call["messages"][0]["content"]
+    assert call["schema"] == judge_module.SCHEMA
+    assert "Rp1." in call["content"]
 
 
 def test_judge_memo_gives_the_policy_to_the_judge_as_reference():
@@ -115,7 +116,7 @@ def test_judge_memo_gives_the_policy_to_the_judge_as_reference():
     import loan_agent
 
     policy = (Path(loan_agent.__file__).parent / "policy.md").read_text()
-    client = FakeAnthropic(answer(True, True))
+    client = FakeChat(answer(True, True))
     judge_memo(client, {}, ["s"])
     system = client.calls[0]["system"]
     assert policy in system
@@ -125,12 +126,10 @@ def test_judge_memo_gives_the_policy_to_the_judge_as_reference():
 
 
 def test_judge_memo_rejects_unusable_answers():
-    stopped = answer(True, True)
-    stopped.stop_reason = "max_tokens"
     with pytest.raises(JudgeError):
-        judge_memo(FakeAnthropic(stopped), {}, [])
+        judge_memo(FakeChat(answer(True, True, finish="length")), {}, [])
     with pytest.raises(JudgeError):
-        judge_memo(FakeAnthropic(say("not json"), say("not json")), {}, [])
+        judge_memo(FakeChat(say("not json"), say("not json")), {}, [])
 
 
 def test_judge_cases_are_balanced_and_use_real_facts():
@@ -147,10 +146,10 @@ def test_judge_cases_are_balanced_and_use_real_facts():
 def test_check_judge_passes_only_when_every_memo_is_labelled_right():
     cases = load_judge_cases()
     right = [answer(c["label"] == "good", c["label"] == "good") for c in cases]
-    assert check_judge(FakeAnthropic(*right))
+    assert check_judge(FakeChat(*right))
     wrong = list(right)
     wrong[0] = answer(False, False)
-    assert not check_judge(FakeAnthropic(*wrong))
+    assert not check_judge(FakeChat(*wrong))
 
 
 # --- fix round 1 ---------------------------------------------------------------------------------
@@ -233,11 +232,11 @@ def test_export_only_makes_no_model_calls(full, tmp_path, monkeypatch):
 
 
 def test_judge_retries_once_on_invalid_output():
-    client = FakeAnthropic(say("not json"), answer(True, True))
+    client = FakeChat(say("not json"), answer(True, True))
     verdict = judge_memo(client, {}, ["s"])
     assert verdict.faithful and len(client.calls) == 2
     assert verdict.usage["cost_usd"] == 0.02
-    client = FakeAnthropic(say("not json"), say('{"reason": "r"}'), answer(True, True))
+    client = FakeChat(say("not json"), say('{"reason": "r"}'), answer(True, True))
     with pytest.raises(JudgeError):
         judge_memo(client, {}, ["s"])
     assert len(client.calls) == 2

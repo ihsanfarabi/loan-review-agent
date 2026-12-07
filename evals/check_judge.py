@@ -34,7 +34,7 @@ def check_judge(client, model: str | None = None) -> bool:
 if __name__ == "__main__":
     judge = live_judge()
     if judge is None:
-        raise SystemExit("No credentials. Set OPENCODE_API_KEY, or ANTHROPIC_AUTH_TOKEN with ANTHROPIC_BASE_URL at openrouter.ai.")
+        raise SystemExit("No credentials. Set OPENROUTER_API_KEY.")
     try:
         raise SystemExit(0 if check_judge(*judge) else 1)
     except Exception as error:
