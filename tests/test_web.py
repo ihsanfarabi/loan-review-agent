@@ -1,10 +1,9 @@
 from concurrent.futures import Executor, Future
 from pathlib import Path
 
-import pytest
 from fastapi.testclient import TestClient
 
-from loan_agent import db, graph, rules, synth
+from loan_agent import db, synth
 from loan_agent.model import NOT_RECORDED, RecordedModel
 from loan_agent.web import create_app
 from tests.conftest import NOW

@@ -88,8 +88,8 @@ def test_p95_formula():
 
 import yaml  # noqa: E402
 
-from evals.check_judge import check_judge, load_judge_cases  # noqa: E402
 from evals import judge as judge_module  # noqa: E402
+from evals.check_judge import check_judge, load_judge_cases  # noqa: E402
 from evals.judge import JUDGE_MODEL, JudgeError, judge_memo  # noqa: E402
 from loan_agent.memo import memo_facts  # noqa: E402
 from tests.fakes import FakeChat, say  # noqa: E402
