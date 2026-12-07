@@ -119,6 +119,8 @@ def test_a_failed_model_call_marks_the_node_and_the_task(tmp_path, dataset, span
     named = by_name(spans())
     assert named["extract payslip"].status.status_code is StatusCode.ERROR
     assert named["node extract"].status.status_code is StatusCode.ERROR
+    assert named["node extract"].attributes["error.type"] == "ModelUnavailable"
+    assert not named["node extract"].events  # no exception message or stack trace leaves the process
 
 
 def test_a_chat_request_is_a_client_span_with_token_counts(spans):

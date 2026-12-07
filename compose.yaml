@@ -5,7 +5,7 @@ services:
   app:
     build: .
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"  # this machine only: the analyst page has no login
     environment:
       OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4318
     volumes:
@@ -15,7 +15,7 @@ services:
   jaeger:
     image: cr.jaegertracing.io/jaegertracing/jaeger:2.23.0
     ports:
-      - "16686:16686"
+      - "127.0.0.1:16686:16686"  # this machine only: the Jaeger UI has no login
 
 volumes:
   loan-data:

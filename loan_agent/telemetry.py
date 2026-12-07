@@ -96,7 +96,8 @@ def traced(node: Callable[[Any], dict]) -> Callable[[Any], dict]:
                 span.set_attribute("loan.interrupted", True)
                 raise
             except BaseException as error:
-                span.record_exception(error)
+                # Only the type: an exception's message can carry document text or names.
+                span.set_attribute("error.type", type(error).__name__)
                 span.set_status(Status(StatusCode.ERROR, type(error).__name__))
                 raise
 
