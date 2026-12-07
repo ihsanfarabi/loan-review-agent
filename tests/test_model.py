@@ -5,7 +5,6 @@ import pytest
 
 from loan_agent import documents, model, rules, synth
 from loan_agent.model import (
-    InvalidOutput,
     LineFields,
     Memo,
     ModelUnavailable,

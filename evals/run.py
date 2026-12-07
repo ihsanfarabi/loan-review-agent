@@ -19,7 +19,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from loan_agent import synth
-from loan_agent.model import RECORDINGS, default_model, text_key, facts_key
+from loan_agent.model import RECORDINGS, default_model, facts_key, text_key
 
 from .grade import WRONG_AUTO, Grade, grade, memo_of, play, prepare
 from .judge import JUDGE_MODEL, judge_memo, live_judge
