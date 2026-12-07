@@ -6,7 +6,7 @@ This is a workflow, not a free agent. The model is used at two points only: read
 
 ![A clean small application is approved and paid out automatically. A second application, with an installment hidden in the bank statement, goes to the analyst queue with the installment line quoted. The server is restarted, the analyst approves, and the loan is disbursed.](docs/demo.gif)
 
-The demo runs on recorded model answers, so it needs no API key. **[Try it live on Azure](https://loan-review-agent.wittyforest-41dd2039.southeastasia.azurecontainerapps.io/)**: pick a demo applicant. The first request after a quiet spell can take a few seconds while the app starts.
+The demo runs on recorded model answers, so it needs no API key.
 
 ## How it works
 
@@ -158,14 +158,14 @@ docker compose up --build
 
 One trace covers one request: the API call, the job it starts, each graph node, and each model task with its token counts and cost. Spans carry ids, document kinds, token counts, costs and timings, never document text or names. Outside Docker, set `OTEL_EXPORTER_OTLP_ENDPOINT` to send spans to any OpenTelemetry collector. Without it, no spans are sent.
 
-**How the demo runs on Azure.** The same image runs on Azure Container Apps in Southeast Asia, with 0.25 CPU and 0.5 GiB, and it scales to zero when no one uses it. It has no API key, so it answers only from the recorded answers. It was deployed with:
+**Deploy the demo to Azure.** The same image runs on Azure Container Apps, with 0.25 CPU and 0.5 GiB, and it scales to zero when no one uses it. Without an API key it answers only from the recorded answers. It was tried with:
 
 ```bash
 az containerapp up --name loan-review-agent --resource-group loan-review-demo --location southeastasia --environment loan-review-env --source . --ingress external --target-port 8000
 az containerapp update --name loan-review-agent --resource-group loan-review-demo --cpu 0.25 --memory 0.5Gi --min-replicas 0 --max-replicas 1
 ```
 
-`--source .` builds the image in Azure Container Registry. Only the files that `.dockerignore` lets through are sent. Limits of the live demo:
+`--source .` builds the image in Azure Container Registry. Only the files that `.dockerignore` lets through are sent. Limits of such a demo:
 
 - The SQLite database lives on the container's disk. It is wiped whenever the app scales to zero or is redeployed.
 - The analyst page has no login, so anyone with the link can approve or decline demo applications.
