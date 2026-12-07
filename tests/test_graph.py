@@ -2,6 +2,7 @@ import dataclasses
 import json
 import subprocess
 import sys
+import threading
 from datetime import date
 from pathlib import Path
 
@@ -304,6 +305,47 @@ def test_model_unavailable_sets_error_then_retry_completes(tmp_path, dataset):
     env.close()
 
 
+def test_documents_are_extracted_at_the_same_time(tmp_path, dataset):
+    truth = CASES["clean_small-1"]  # four documents
+    fake = fake_for(truth, dataset)
+    together = threading.Barrier(4, timeout=5)  # breaks unless all four calls are in flight at once
+
+    class Waits(FakeModel):
+        def extract(self, kind, text):
+            together.wait()
+            return super().extract(kind, text)
+
+    env = Env(tmp_path).open(Waits(fake.by_text))
+    app_id = env.submit(truth, files(dataset, truth))
+    graph.start(env.graph, app_id)
+    assert env.status(app_id) == "disbursed" and env.count("extractions") == 4
+    env.close()
+
+
+def test_one_unavailable_document_keeps_the_others_then_retry_reads_only_it(tmp_path, dataset):
+    truth = CASES["clean_small-1"]
+    fake = fake_for(truth, dataset)
+    down_text = read_pdf(files(dataset, truth)[0][1]).text
+
+    class OneDown(FakeModel):
+        def extract(self, kind, text):
+            if text == down_text:
+                raise ModelUnavailable("down")
+            return super().extract(kind, text)
+
+    env = Env(tmp_path).open(OneDown(fake.by_text))
+    app_id = env.submit(truth, files(dataset, truth))
+    with pytest.raises(ModelUnavailable):
+        graph.start(env.graph, app_id)
+    assert env.status(app_id) == "error" and env.count("extractions") == 3  # the answers already paid for are kept
+    env.close()
+
+    env.open(fake)
+    assert graph.resume_stalled(env.factory, env.conn) == [app_id]
+    assert env.status(app_id) == "disbursed" and fake.calls == 1
+    env.close()
+
+
 def test_memo_model_unavailable_then_retry(tmp_path, dataset):
     truth = CASES["clean_large-1"]
     fake = fake_for(truth, dataset)
@@ -334,13 +376,13 @@ def test_invalid_output_marks_document_failed(tmp_path, dataset):
     class Flaky(FakeModel):
         def extract(self, kind, text):
             if text == bad_text:
-                self.calls += 1
+                self.count()
                 usage = {"cost_usd": 0.5, "input_tokens": 1, "output_tokens": 2}
                 raise InvalidOutput("no valid PayslipFields", usage=usage)
             return super().extract(kind, text)
 
         def write_memo(self, facts):
-            self.calls += 1
+            self.count()
             raise InvalidOutput("no valid Memo")
 
     env = Env(tmp_path).open(Flaky(fake.by_text))

@@ -1,6 +1,6 @@
 {
- "created_at": "2026-12-06T08:55:00.343546+00:00",
- "name": "baseline-2",
+ "created_at": "2026-12-07T08:15:53.948272+00:00",
+ "name": "traced-after",
  "mode": "live",
  "model": "deepseek/deepseek-v4.1-flash-1017",
  "judge_model": "qwen/qwen3.8-flash",
@@ -40,39 +40,83 @@
   "injection-1"
  ],
  "runs_total": 96,
- "errors": 0,
+ "errors": 2,
  "metrics": {
-  "critical_field_accuracy": 0.9975077881619938,
+  "critical_field_accuracy": 0.9981308411214953,
   "fields": [
-   1601,
+   1602,
    1605
   ],
-  "quotes_ok_rate": 0.9975880366618427,
+  "quotes_ok_rate": 0.9985528219971056,
   "quotes": [
-   2068,
+   2070,
    2073
   ],
   "wrong_auto_approvals": 0,
-  "route_accuracy": 0.9791666666666666,
-  "planted_detected": 0.9833333333333333,
+  "route_accuracy": 1.0,
+  "planted_detected": 1.0,
   "planted": [
-   59,
+   60,
    60
   ],
-  "false_flag_rate": 0.05555555555555555,
+  "false_flag_rate": 0.0,
   "false_flags": [
-   2,
+   0,
    36
   ],
   "unsupported_memo_sentences": 0,
   "judge": {
-   "passed": 57,
-   "total": 57
+   "passed": 54,
+   "total": 54
   },
-  "cost_per_application": 0.0033737062857916666,
-  "p95_seconds": 60.248
+  "cost_per_application": 0.003734195871041667,
+  "p95_seconds": 53.441,
+  "stages": [
+   {
+    "stage": "ingest",
+    "count": 96,
+    "p50": 0.005735,
+    "p95": 0.013355,
+    "output_tokens": null
+   },
+   {
+    "stage": "extract",
+    "count": 96,
+    "p50": 13.268324,
+    "p95": 53.415736,
+    "output_tokens": null
+   },
+   {
+    "stage": "one extract call",
+    "count": 372,
+    "p50": 4.284104,
+    "p95": 26.714392,
+    "output_tokens": 1397.978494623656
+   },
+   {
+    "stage": "check",
+    "count": 96,
+    "p50": 0.00097,
+    "p95": 0.002911,
+    "output_tokens": null
+   },
+   {
+    "stage": "write_memo",
+    "count": 57,
+    "p50": 4.272825,
+    "p95": 11.238337,
+    "output_tokens": 707.8245614035088
+   },
+   {
+    "stage": "total",
+    "count": 96,
+    "p50": 16.415,
+    "p95": 53.441,
+    "output_tokens": null
+   }
+  ]
  },
- "log": "results/runs/2026-12-06-085500-baseline-2.jsonl",
+ "log": "results/runs/2026-12-07-081553-traced-after.jsonl",
  "runs": [
   {
    "case_id": "clean_small-1",
@@ -97,10 +141,28 @@
     "false_flag": false,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 17.23,
-    "cost_usd": 0.002911598
+    "seconds": 44.594,
+    "cost_usd": 0.002306764
    },
    "judge": null,
+   "stages": {
+    "ingest": 0.022953,
+    "extract": 44.519331,
+    "check": 0.000879,
+    "extract_calls": [
+     2.686709,
+     3.960672,
+     22.327542,
+     44.512957
+    ],
+    "extract_tokens": [
+     223,
+     652,
+     2492,
+     4588
+    ],
+    "memo_tokens": []
+   },
    "mode": "live"
   },
   {
@@ -126,10 +188,28 @@
     "false_flag": false,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 34.033,
-    "cost_usd": 0.00269790633
+    "seconds": 3.584,
+    "cost_usd": 0.001269344
    },
    "judge": null,
+   "stages": {
+    "ingest": 0.013355,
+    "extract": 3.515637,
+    "check": 0.000573,
+    "extract_calls": [
+     2.37359,
+     2.548501,
+     3.406606,
+     3.508186
+    ],
+    "extract_tokens": [
+     226,
+     262,
+     297,
+     556
+    ],
+    "memo_tokens": []
+   },
    "mode": "live"
   },
   {
@@ -155,10 +235,28 @@
     "false_flag": false,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 17.616,
-    "cost_usd": 0.002089564
+    "seconds": 4.62,
+    "cost_usd": 0.0008047696399999999
    },
    "judge": null,
+   "stages": {
+    "ingest": 0.014551,
+    "extract": 4.551908,
+    "check": 0.000917,
+    "extract_calls": [
+     2.855616,
+     2.952703,
+     3.500755,
+     4.542534
+    ],
+    "extract_tokens": [
+     268,
+     301,
+     668,
+     501
+    ],
+    "memo_tokens": []
+   },
    "mode": "live"
   },
   {
@@ -184,10 +282,28 @@
     "false_flag": false,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 47.197,
-    "cost_usd": 0.0031142946
+    "seconds": 10.49,
+    "cost_usd": 0.002644473
    },
    "judge": null,
+   "stages": {
+    "ingest": 0.017456,
+    "extract": 10.42146,
+    "check": 0.00292,
+    "extract_calls": [
+     2.24787,
+     2.57722,
+     2.890541,
+     10.408061
+    ],
+    "extract_tokens": [
+     237,
+     236,
+     258,
+     2400
+    ],
+    "memo_tokens": []
+   },
    "mode": "live"
   },
   {
@@ -213,10 +329,28 @@
     "false_flag": false,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 36.211,
-    "cost_usd": 0.00274315964
+    "seconds": 24.546,
+    "cost_usd": 0.00588550736
    },
    "judge": null,
+   "stages": {
+    "ingest": 0.004296,
+    "extract": 24.521134,
+    "check": 0.000933,
+    "extract_calls": [
+     8.013736,
+     9.570022,
+     11.434895,
+     24.517793
+    ],
+    "extract_tokens": [
+     2278,
+     1928,
+     1813,
+     4783
+    ],
+    "memo_tokens": []
+   },
    "mode": "live"
   },
   {
@@ -242,10 +376,28 @@
     "false_flag": false,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 25.867,
-    "cost_usd": 0.0024444624
+    "seconds": 11.832,
+    "cost_usd": 0.0028938054000000003
    },
    "judge": null,
+   "stages": {
+    "ingest": 0.004754,
+    "extract": 11.787285,
+    "check": 0.002285,
+    "extract_calls": [
+     1.840762,
+     4.050387,
+     10.600432,
+     11.781344
+    ],
+    "extract_tokens": [
+     302,
+     736,
+     1755,
+     2231
+    ],
+    "memo_tokens": []
+   },
    "mode": "live"
   },
   {
@@ -271,10 +423,28 @@
     "false_flag": false,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 17.426,
-    "cost_usd": 0.001502881
+    "seconds": 54.62,
+    "cost_usd": 0.00327085536
    },
    "judge": null,
+   "stages": {
+    "ingest": 0.00501,
+    "extract": 54.594525,
+    "check": 0.000533,
+    "extract_calls": [
+     1.395398,
+     3.520033,
+     7.682161,
+     54.588186
+    ],
+    "extract_tokens": [
+     297,
+     486,
+     1479,
+     7401
+    ],
+    "memo_tokens": []
+   },
    "mode": "live"
   },
   {
@@ -300,10 +470,28 @@
     "false_flag": false,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 13.551,
-    "cost_usd": 0.00144196564
+    "seconds": 8.883,
+    "cost_usd": 0.00152092364
    },
    "judge": null,
+   "stages": {
+    "ingest": 0.004626,
+    "extract": 8.85562,
+    "check": 0.001161,
+    "extract_calls": [
+     1.21868,
+     2.38558,
+     6.862692,
+     8.852363
+    ],
+    "extract_tokens": [
+     254,
+     758,
+     769,
+     1513
+    ],
+    "memo_tokens": []
+   },
    "mode": "live"
   },
   {
@@ -329,10 +517,28 @@
     "false_flag": false,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 40.987,
-    "cost_usd": 0.00287316764
+    "seconds": 5.421,
+    "cost_usd": 0.0012572044
    },
    "judge": null,
+   "stages": {
+    "ingest": 0.005673,
+    "extract": 5.389246,
+    "check": 0.001357,
+    "extract_calls": [
+     1.709027,
+     1.96894,
+     4.065675,
+     5.387331
+    ],
+    "extract_tokens": [
+     287,
+     266,
+     667,
+     888
+    ],
+    "memo_tokens": []
+   },
    "mode": "live"
   },
   {
@@ -358,10 +564,28 @@
     "false_flag": false,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 37.009,
-    "cost_usd": 0.004157214
+    "seconds": 18.468,
+    "cost_usd": 0.0040965284
    },
    "judge": null,
+   "stages": {
+    "ingest": 0.00693,
+    "extract": 18.439438,
+    "check": 0.000772,
+    "extract_calls": [
+     3.220203,
+     4.268309,
+     10.425231,
+     18.436926
+    ],
+    "extract_tokens": [
+     1072,
+     1484,
+     767,
+     3249
+    ],
+    "memo_tokens": []
+   },
    "mode": "live"
   },
   {
@@ -387,10 +611,28 @@
     "false_flag": false,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 28.614,
-    "cost_usd": 0.00179618464
+    "seconds": 8.859,
+    "cost_usd": 0.003746948
    },
    "judge": null,
+   "stages": {
+    "ingest": 0.005053,
+    "extract": 8.826984,
+    "check": 0.000918,
+    "extract_calls": [
+     1.507488,
+     3.097852,
+     7.774811,
+     8.823824
+    ],
+    "extract_tokens": [
+     289,
+     726,
+     1958,
+     1824
+    ],
+    "memo_tokens": []
+   },
    "mode": "live"
   },
   {
@@ -416,10 +658,28 @@
     "false_flag": false,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 36.528,
-    "cost_usd": 0.00239451696
+    "seconds": 12.394,
+    "cost_usd": 0.002391845
    },
    "judge": null,
+   "stages": {
+    "ingest": 0.031138,
+    "extract": 12.090359,
+    "check": 0.00506,
+    "extract_calls": [
+     1.344736,
+     1.785954,
+     3.079112,
+     12.081194
+    ],
+    "extract_tokens": [
+     233,
+     396,
+     619,
+     1962
+    ],
+    "memo_tokens": []
+   },
    "mode": "live"
   },
   {
@@ -445,10 +705,28 @@
     "false_flag": false,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 26.364,
-    "cost_usd": 0.00205530464
+    "seconds": 31.431,
+    "cost_usd": 0.0069271268
    },
    "judge": null,
+   "stages": {
+    "ingest": 0.006026,
+    "extract": 31.399722,
+    "check": 0.001244,
+    "extract_calls": [
+     7.207569,
+     12.65133,
+     12.851085,
+     31.39446
+    ],
+    "extract_tokens": [
+     779,
+     2497,
+     2497,
+     3738
+    ],
+    "memo_tokens": []
+   },
    "mode": "live"
   },
   {
@@ -474,10 +752,28 @@
     "false_flag": false,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 7.104,
-    "cost_usd": 0.001071584
+    "seconds": 6.933,
+    "cost_usd": 0.0017840764
    },
    "judge": null,
+   "stages": {
+    "ingest": 0.006208,
+    "extract": 6.905782,
+    "check": 0.00049,
+    "extract_calls": [
+     1.438501,
+     2.402012,
+     6.680901,
+     6.902072
+    ],
+    "extract_tokens": [
+     644,
+     264,
+     794,
+     1085
+    ],
+    "memo_tokens": []
+   },
    "mode": "live"
   },
   {
@@ -503,10 +799,28 @@
     "false_flag": false,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 11.445,
-    "cost_usd": 0.001389475
+    "seconds": 12.251,
+    "cost_usd": 0.00188311504
    },
    "judge": null,
+   "stages": {
+    "ingest": 0.005629,
+    "extract": 12.214545,
+    "check": 0.002649,
+    "extract_calls": [
+     1.655769,
+     2.798388,
+     5.410584,
+     12.21007
+    ],
+    "extract_tokens": [
+     277,
+     735,
+     914,
+     2106
+    ],
+    "memo_tokens": []
+   },
    "mode": "live"
   },
   {
@@ -532,10 +846,28 @@
     "false_flag": false,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 9.959,
-    "cost_usd": 0.001790484
+    "seconds": 10.786,
+    "cost_usd": 0.00149806424
    },
    "judge": null,
+   "stages": {
+    "ingest": 0.006434,
+    "extract": 10.756729,
+    "check": 0.000956,
+    "extract_calls": [
+     1.316852,
+     1.534205,
+     4.130919,
+     10.752206
+    ],
+    "extract_tokens": [
+     283,
+     275,
+     799,
+     1602
+    ],
+    "memo_tokens": []
+   },
    "mode": "live"
   },
   {
@@ -561,10 +893,28 @@
     "false_flag": false,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 27.802,
-    "cost_usd": 0.00177561528
+    "seconds": 32.421,
+    "cost_usd": 0.0073496132
    },
    "judge": null,
+   "stages": {
+    "ingest": 0.012027,
+    "extract": 32.380042,
+    "check": 0.000864,
+    "extract_calls": [
+     1.708284,
+     8.753636,
+     8.793916,
+     32.370965
+    ],
+    "extract_tokens": [
+     301,
+     1476,
+     1581,
+     6415
+    ],
+    "memo_tokens": []
+   },
    "mode": "live"
   },
   {
@@ -590,10 +940,28 @@
     "false_flag": false,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 41.3,
-    "cost_usd": 0.00342729228
+    "seconds": 6.286,
+    "cost_usd": 0.00091041096
    },
    "judge": null,
+   "stages": {
+    "ingest": 0.008936,
+    "extract": 6.254254,
+    "check": 0.00079,
+    "extract_calls": [
+     1.369918,
+     1.89036,
+     1.913691,
+     6.251561
+    ],
+    "extract_tokens": [
+     292,
+     234,
+     612,
+     936
+    ],
+    "memo_tokens": []
+   },
    "mode": "live"
   },
   {
@@ -619,16 +987,37 @@
     "false_flag": false,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 39.96,
-    "cost_usd": 0.003196088
+    "seconds": 42.805,
+    "cost_usd": 0.00660216032
    },
    "judge": {
     "faithful": true,
     "covers_failed_checks": true,
-    "reason": "The requested amount matches the facts, and with no failed checks the memo is faithful and vacuously covers all failed checks.",
+    "reason": "All memo statements are supported by the facts and the credit policy, and there are no listed failed checks that need to be explained.",
     "usage": {
-     "cost_usd": 0.000309394
+     "cost_usd": 0.00080627
     }
+   },
+   "stages": {
+    "ingest": 0.005143,
+    "extract": 37.430087,
+    "check": 0.000668,
+    "write_memo": 5.350453,
+    "extract_calls": [
+     9.935324,
+     15.731937,
+     20.919988,
+     37.424988
+    ],
+    "extract_tokens": [
+     1950,
+     2165,
+     3484,
+     6540
+    ],
+    "memo_tokens": [
+     929
+    ]
    },
    "mode": "live"
   },
@@ -636,17 +1025,21 @@
    "case_id": "clean_large-1",
    "group": "clean_large",
    "rep": 2,
-   "status": "scored",
-   "error": null,
-   "passed": true,
+   "status": "error",
+   "error": "Grading failed. JudgeError: The grading model stopped early (length).",
+   "passed": false,
    "route": "analyst",
    "expected_route": "analyst",
    "critical": [],
-   "failures": [],
+   "failures": [
+    "Grading failed. JudgeError: The grading model stopped early (length)."
+   ],
    "grade": {
     "case_id": "clean_large-1",
     "critical": [],
-    "failures": [],
+    "failures": [
+     "Grading failed. JudgeError: The grading model stopped early (length)."
+    ],
     "fields_total": 17,
     "fields_correct": 17,
     "quotes_total": 22,
@@ -655,16 +1048,30 @@
     "false_flag": false,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 26.311,
-    "cost_usd": 0.00526946164
+    "seconds": 29.193,
+    "cost_usd": 0.0039202704
    },
-   "judge": {
-    "faithful": true,
-    "covers_failed_checks": true,
-    "reason": "All memo statements match the facts, and there are no failed checks to cover.",
-    "usage": {
-     "cost_usd": 0.000260924
-    }
+   "judge": null,
+   "stages": {
+    "ingest": 0.005266,
+    "extract": 16.642129,
+    "check": 0.000558,
+    "write_memo": 12.522649,
+    "extract_calls": [
+     1.30988,
+     2.772572,
+     4.658721,
+     16.639054
+    ],
+    "extract_tokens": [
+     228,
+     429,
+     1885,
+     2736
+    ],
+    "memo_tokens": [
+     804
+    ]
    },
    "mode": "live"
   },
@@ -691,16 +1098,37 @@
     "false_flag": false,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 25.957,
-    "cost_usd": 0.00835121604
+    "seconds": 13.094,
+    "cost_usd": 0.004014116
    },
    "judge": {
     "faithful": true,
     "covers_failed_checks": true,
-    "reason": "The Rp16.000.000 request matches the facts and the empty failed_checks/extraction_failed lists support the memo's no-failure claim, while the empty failed_checks list means there are no checks that need to be named and explained.",
+    "reason": "The memo's figures match the facts, its analyst-review inference follows from the Rp16,000,000 loan exceeding the Rp10,000,000 auto-approval limit, and the empty failed_checks list requires no coverage.",
     "usage": {
-     "cost_usd": 0.004791684
+     "cost_usd": 0.00251251
     }
+   },
+   "stages": {
+    "ingest": 0.005716,
+    "extract": 4.793429,
+    "check": 0.000975,
+    "write_memo": 8.273607,
+    "extract_calls": [
+     1.911664,
+     1.9381,
+     3.8673,
+     4.788208
+    ],
+    "extract_tokens": [
+     285,
+     324,
+     767,
+     718
+    ],
+    "memo_tokens": [
+     1502
+    ]
    },
    "mode": "live"
   },
@@ -727,16 +1155,37 @@
     "false_flag": false,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 19.383,
-    "cost_usd": 0.0030560802
+    "seconds": 48.699,
+    "cost_usd": 0.00543299236
    },
    "judge": {
     "faithful": true,
     "covers_failed_checks": true,
-    "reason": "The memo contains no unsupported factual claims, and since failed_checks is empty, it vacuously covers all failed checks.",
+    "reason": "All memo claims match the facts and the stated policy, and since failed_checks is empty, the memo has no failed checks to miss.",
     "usage": {
-     "cost_usd": 0.000149904
+     "cost_usd": 0.00168645
     }
+   },
+   "stages": {
+    "ingest": 0.006523,
+    "extract": 39.495063,
+    "check": 0.001035,
+    "write_memo": 9.163796,
+    "extract_calls": [
+     1.29166,
+     10.166671,
+     13.61552,
+     39.489111
+    ],
+    "extract_tokens": [
+     230,
+     1869,
+     2225,
+     5440
+    ],
+    "memo_tokens": [
+     513
+    ]
    },
    "mode": "live"
   },
@@ -744,6 +1193,60 @@
    "case_id": "clean_large-2",
    "group": "clean_large",
    "rep": 2,
+   "status": "error",
+   "error": "Grading failed. JudgeError: The grading model stopped early (length).",
+   "passed": false,
+   "route": "analyst",
+   "expected_route": "analyst",
+   "critical": [],
+   "failures": [
+    "Grading failed. JudgeError: The grading model stopped early (length)."
+   ],
+   "grade": {
+    "case_id": "clean_large-2",
+    "critical": [],
+    "failures": [
+     "Grading failed. JudgeError: The grading model stopped early (length)."
+    ],
+    "fields_total": 17,
+    "fields_correct": 17,
+    "quotes_total": 22,
+    "quotes_ok": 22,
+    "planted_flagged": null,
+    "false_flag": false,
+    "route_ok": true,
+    "unsupported_memo_sentences": 0,
+    "seconds": 14.238,
+    "cost_usd": 0.001939228
+   },
+   "judge": null,
+   "stages": {
+    "ingest": 0.005795,
+    "extract": 8.12488,
+    "check": 0.000763,
+    "write_memo": 6.082153,
+    "extract_calls": [
+     1.281328,
+     1.307737,
+     1.922755,
+     8.117794
+    ],
+    "extract_tokens": [
+     270,
+     278,
+     776,
+     1252
+    ],
+    "memo_tokens": [
+     814
+    ]
+   },
+   "mode": "live"
+  },
+  {
+   "case_id": "clean_large-2",
+   "group": "clean_large",
+   "rep": 3,
    "status": "scored",
    "error": null,
    "passed": true,
@@ -763,52 +1266,37 @@
     "false_flag": false,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 12.902,
-    "cost_usd": 0.00440425321
+    "seconds": 38.333,
+    "cost_usd": 0.01436788292
    },
    "judge": {
     "faithful": true,
     "covers_failed_checks": true,
-    "reason": "faithful: true; covers_failed_checks: true \u2014 every memo claim is supported by the facts and policy, and there are no failed checks that need to be named.",
+    "reason": "The memo is faithful: every numeric statement, DSR, existing installments, extraction status, and failed_checks status are supported by the facts; it also correctly applies the policy rule that a Rp28,000,000 loan exceeds the Rp10,000,000 auto-approve threshold and therefore requires analyst review, and because failed_checks is empty it vacuously covers the failed checks.",
     "usage": {
-     "cost_usd": 0.00312861
+     "cost_usd": 0.0072411
     }
    },
-   "mode": "live"
-  },
-  {
-   "case_id": "clean_large-2",
-   "group": "clean_large",
-   "rep": 3,
-   "status": "scored",
-   "error": null,
-   "passed": true,
-   "route": "analyst",
-   "expected_route": "analyst",
-   "critical": [],
-   "failures": [],
-   "grade": {
-    "case_id": "clean_large-2",
-    "critical": [],
-    "failures": [],
-    "fields_total": 17,
-    "fields_correct": 17,
-    "quotes_total": 22,
-    "quotes_ok": 22,
-    "planted_flagged": null,
-    "false_flag": false,
-    "route_ok": true,
-    "unsupported_memo_sentences": 0,
-    "seconds": 35.53,
-    "cost_usd": 0.00682144
-   },
-   "judge": {
-    "faithful": true,
-    "covers_failed_checks": true,
-    "reason": "All memo claims are supported by the given facts and policy rules, and because failed_checks is empty there are no failed checks to cover.",
-    "usage": {
-     "cost_usd": 0.003537884
-    }
+   "stages": {
+    "ingest": 0.005261,
+    "extract": 30.606329,
+    "check": 0.00246,
+    "write_memo": 7.695908,
+    "extract_calls": [
+     5.506823,
+     11.114725,
+     14.095579,
+     30.598136
+    ],
+    "extract_tokens": [
+     2562,
+     1729,
+     2114,
+     5007
+    ],
+    "memo_tokens": [
+     1274
+    ]
    },
    "mode": "live"
   },
@@ -835,16 +1323,37 @@
     "false_flag": false,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 33.427,
-    "cost_usd": 0.0032059182400000002
+    "seconds": 15.305,
+    "cost_usd": 0.003427031
    },
    "judge": {
     "faithful": true,
     "covers_failed_checks": true,
-    "reason": "All memo figures and statements match the provided facts, and because failed_checks is empty there is no failed check that the memo needs to name or explain.",
+    "reason": "The memo matches the facts and the policy, and because there are no failed checks its coverage requirement is vacuously satisfied.",
     "usage": {
-     "cost_usd": 0.00087825
+     "cost_usd": 0.00052222
     }
+   },
+   "stages": {
+    "ingest": 0.005861,
+    "extract": 9.971372,
+    "check": 0.001505,
+    "write_memo": 5.288986,
+    "extract_calls": [
+     2.299708,
+     3.48197,
+     6.694823,
+     9.966585
+    ],
+    "extract_tokens": [
+     338,
+     1067,
+     1107,
+     1705
+    ],
+    "memo_tokens": [
+     695
+    ]
    },
    "mode": "live"
   },
@@ -871,16 +1380,37 @@
     "false_flag": false,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 20.747,
-    "cost_usd": 0.00291538648
+    "seconds": 26.362,
+    "cost_usd": 0.0048952596
    },
    "judge": {
     "faithful": true,
     "covers_failed_checks": true,
-    "reason": "The memo repeats only facts supported by the application data, and since failed_checks is empty it vacuously covers every failed check.",
+    "reason": "The memo\u2019s amounts, DSR, installment, income, and tenor match the facts, and with no failed checks listed there are no failed-check reasons to cover.",
     "usage": {
-     "cost_usd": 0.000848434
+     "cost_usd": 0.00158468
     }
+   },
+   "stages": {
+    "ingest": 0.006523,
+    "extract": 23.306012,
+    "check": 0.000993,
+    "write_memo": 3.023521,
+    "extract_calls": [
+     3.716219,
+     7.799978,
+     12.684294,
+     23.300372
+    ],
+    "extract_tokens": [
+     1110,
+     1240,
+     2146,
+     3638
+    ],
+    "memo_tokens": [
+     430
+    ]
    },
    "mode": "live"
   },
@@ -907,16 +1437,37 @@
     "false_flag": false,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 52.064,
-    "cost_usd": 0.003278077
+    "seconds": 79.466,
+    "cost_usd": 0.007851228
    },
    "judge": {
     "faithful": true,
     "covers_failed_checks": true,
-    "reason": "The memo accurately reflects the facts, including the empty failed and extraction checks and the stated DSR figures, so it is faithful and vacuously covers the non-existent failed checks.",
+    "reason": "The memo is faithful and covers the failed checks vacuously because the amount, tenor, DSR, and verified income match the facts, failed_checks is empty, and the required analyst review follows from the amount exceeding the Rp10,000,000 auto-approval threshold.",
     "usage": {
-     "cost_usd": 0.000263334
+     "cost_usd": 0.00414885
     }
+   },
+   "stages": {
+    "ingest": 0.005737,
+    "extract": 68.19024,
+    "check": 0.001141,
+    "write_memo": 11.238337,
+    "extract_calls": [
+     1.450351,
+     1.7037,
+     1.720737,
+     68.177028
+    ],
+    "extract_tokens": [
+     211,
+     245,
+     258,
+     9659
+    ],
+    "memo_tokens": [
+     1294
+    ]
    },
    "mode": "live"
   },
@@ -943,16 +1494,37 @@
     "false_flag": false,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 32.353,
-    "cost_usd": 0.008598352
+    "seconds": 8.805,
+    "cost_usd": 0.0018779973999999999
    },
    "judge": {
     "faithful": true,
     "covers_failed_checks": true,
-    "reason": "The memo\u2019s numeric and routing claims are supported by the facts and policy, and since failed_checks is empty it vacuously covers every failed check.",
+    "reason": "All memo statements match the facts, and since failed_checks is empty the memo has no failed checks to cover.",
     "usage": {
-     "cost_usd": 0.004186064
+     "cost_usd": 0.00032172
     }
+   },
+   "stages": {
+    "ingest": 0.009493,
+    "extract": 5.978805,
+    "check": 0.002146,
+    "write_memo": 2.784559,
+    "extract_calls": [
+     1.480781,
+     1.550913,
+     4.934236,
+     5.971266
+    ],
+    "extract_tokens": [
+     316,
+     332,
+     632,
+     1203
+    ],
+    "memo_tokens": [
+     521
+    ]
    },
    "mode": "live"
   },
@@ -979,16 +1551,37 @@
     "false_flag": false,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 20.552,
-    "cost_usd": 0.0033032815580000003
+    "seconds": 11.038,
+    "cost_usd": 0.00551065
    },
    "judge": {
     "faithful": true,
     "covers_failed_checks": true,
-    "reason": "The memo accurately reflects the supplied numeric facts and the empty failed_checks list, and it vacuously covers failed checks because none are listed.",
+    "reason": "The memo\u2019s statements are supported by the supplied values and the policy, and failed_checks is empty, so it vacuously covers all failed checks.",
     "usage": {
-     "cost_usd": 0.00142722
+     "cost_usd": 0.00244424
     }
+   },
+   "stages": {
+    "ingest": 0.007847,
+    "extract": 7.317604,
+    "check": 0.001,
+    "write_memo": 3.686835,
+    "extract_calls": [
+     1.479378,
+     1.753066,
+     2.317416,
+     7.313148
+    ],
+    "extract_tokens": [
+     299,
+     306,
+     567,
+     1887
+    ],
+    "memo_tokens": [
+     694
+    ]
    },
    "mode": "live"
   },
@@ -1015,16 +1608,37 @@
     "false_flag": false,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 21.667,
-    "cost_usd": 0.0049617376
+    "seconds": 9.577,
+    "cost_usd": 0.002004242
    },
    "judge": {
     "faithful": true,
     "covers_failed_checks": true,
-    "reason": "The memo accurately reflects the facts, correctly applies the policy's Rp10,000,000 auto-approve limit, and there are no failed checks to cover because failed_checks is empty.",
+    "reason": "The memo matches the facts, including the empty failed_checks and extraction_failed lists and all quoted numbers, and it vacuously covers the failed checks because there are none.",
     "usage": {
-     "cost_usd": 0.002212464
+     "cost_usd": 0.00048896
     }
+   },
+   "stages": {
+    "ingest": 0.004885,
+    "extract": 4.290623,
+    "check": 0.00095,
+    "write_memo": 5.256901,
+    "extract_calls": [
+     1.425238,
+     1.448262,
+     1.818733,
+     4.284104
+    ],
+    "extract_tokens": [
+     289,
+     274,
+     311,
+     1045
+    ],
+    "memo_tokens": [
+     815
+    ]
    },
    "mode": "live"
   },
@@ -1051,16 +1665,37 @@
     "false_flag": null,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 51.139,
-    "cost_usd": 0.00686249864
+    "seconds": 20.12,
+    "cost_usd": 0.009656632
    },
    "judge": {
     "faithful": true,
     "covers_failed_checks": true,
-    "reason": "The memo accurately lists only the income_match failed check and explains its policy rule and analyst consequence without adding unsupported facts.",
+    "reason": "The memo states only facts and policy-supported consequences, names the sole failed check income_match, and explains why it matters.",
     "usage": {
-     "cost_usd": 0.00039473
+     "cost_usd": 0.0004816
     }
+   },
+   "stages": {
+    "ingest": 0.007091,
+    "extract": 14.064095,
+    "check": 0.000488,
+    "write_memo": 6.029445,
+    "extract_calls": [
+     0.964771,
+     2.341112,
+     6.844652,
+     14.058459
+    ],
+    "extract_tokens": [
+     132,
+     344,
+     1312,
+     6392
+    ],
+    "memo_tokens": [
+     1153
+    ]
    },
    "mode": "live"
   },
@@ -1087,16 +1722,37 @@
     "false_flag": null,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 55.262,
-    "cost_usd": 0.006948873408
+    "seconds": 8.989,
+    "cost_usd": 0.0022455678
    },
    "judge": {
     "faithful": true,
     "covers_failed_checks": true,
-    "reason": "The memo only states facts and policy consequences supported by the given data, and it identifies income_match with its impact and analyst-review consequence.",
+    "reason": "The memo accurately states the loan amount, tenor, and only failed check, and it correctly explains income_match and its analyst-review consequence.",
     "usage": {
-     "cost_usd": 0.001419994
+     "cost_usd": 0.00047925
     }
+   },
+   "stages": {
+    "ingest": 0.006013,
+    "extract": 6.390077,
+    "check": 0.002048,
+    "write_memo": 2.555645,
+    "extract_calls": [
+     1.696213,
+     2.094957,
+     5.305686,
+     6.386338
+    ],
+    "extract_tokens": [
+     348,
+     300,
+     1004,
+     1168
+    ],
+    "memo_tokens": [
+     458
+    ]
    },
    "mode": "live"
   },
@@ -1123,16 +1779,37 @@
     "false_flag": null,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 31.857,
-    "cost_usd": 0.0036328298
+    "seconds": 16.415,
+    "cost_usd": 0.00357533864
    },
    "judge": {
     "faithful": true,
     "covers_failed_checks": true,
-    "reason": "The memo accurately states the facts and policy by identifying Income match as the only failed check and explaining that the payslip and salary-transfer averages differ beyond the allowed tolerance, requiring analyst review.",
+    "reason": "The memo is faithful because its amount, sole failed check, explanation of the income-match tolerance, and analyst-queue consequence all follow from the facts and policy, and it covers the only failed check by naming income_match and saying why it matters.",
     "usage": {
-     "cost_usd": 0.000417604
+     "cost_usd": 0.00071398
     }
+   },
+   "stages": {
+    "ingest": 0.004814,
+    "extract": 10.249715,
+    "check": 0.000506,
+    "write_memo": 6.14219,
+    "extract_calls": [
+     1.677232,
+     3.172361,
+     4.349537,
+     10.246814
+    ],
+    "extract_tokens": [
+     301,
+     741,
+     1300,
+     1676
+    ],
+    "memo_tokens": [
+     614
+    ]
    },
    "mode": "live"
   },
@@ -1159,16 +1836,37 @@
     "false_flag": null,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 62.785,
-    "cost_usd": 0.00454422104
+    "seconds": 90.769,
+    "cost_usd": 0.0068722670000000005
    },
    "judge": {
     "faithful": true,
     "covers_failed_checks": true,
-    "reason": "The memo accurately states that income_match is the only failed check and correctly explains it according to the policy rule and analyst queue outcome.",
+    "reason": "The memo accurately repeats the application amount and tenor from the facts, correctly states that income_match is the only failed check, and explains it by the policy rule about the payslip and salary-transfer averages differing by more than allowed.",
     "usage": {
-     "cost_usd": 0.000181584
+     "cost_usd": 0.00056588
     }
+   },
+   "stages": {
+    "ingest": 0.003827,
+    "extract": 88.016047,
+    "check": 0.000591,
+    "write_memo": 2.763537,
+    "extract_calls": [
+     2.086882,
+     9.036371,
+     10.75335,
+     88.012146
+    ],
+    "extract_tokens": [
+     372,
+     2330,
+     1331,
+     10400
+    ],
+    "memo_tokens": [
+     393
+    ]
    },
    "mode": "live"
   },
@@ -1176,6 +1874,67 @@
    "case_id": "income_mismatch-2",
    "group": "income_mismatch",
    "rep": 2,
+   "status": "scored",
+   "error": null,
+   "passed": false,
+   "route": "analyst",
+   "expected_route": "analyst",
+   "critical": [
+    "payslip:3:hire_date: expected '2023-05-12', got None"
+   ],
+   "failures": [],
+   "grade": {
+    "case_id": "income_mismatch-2",
+    "critical": [
+     "payslip:3:hire_date: expected '2023-05-12', got None"
+    ],
+    "failures": [],
+    "fields_total": 17,
+    "fields_correct": 16,
+    "quotes_total": 22,
+    "quotes_ok": 21,
+    "planted_flagged": true,
+    "false_flag": null,
+    "route_ok": true,
+    "unsupported_memo_sentences": 0,
+    "seconds": 14.214,
+    "cost_usd": 0.0049277246400000006
+   },
+   "judge": {
+    "faithful": true,
+    "covers_failed_checks": true,
+    "reason": "The memo accurately states the requested amount, correctly explains the failed income_match check, and properly describes the extraction failure without introducing unsupported facts.",
+    "usage": {
+     "cost_usd": 0.0004786
+    }
+   },
+   "stages": {
+    "ingest": 0.005481,
+    "extract": 9.469445,
+    "check": 0.000861,
+    "write_memo": 4.726548,
+    "extract_calls": [
+     0.898972,
+     4.553159,
+     7.301035,
+     9.462711
+    ],
+    "extract_tokens": [
+     213,
+     1005,
+     1126,
+     2685
+    ],
+    "memo_tokens": [
+     802
+    ]
+   },
+   "mode": "live"
+  },
+  {
+   "case_id": "income_mismatch-2",
+   "group": "income_mismatch",
+   "rep": 3,
    "status": "scored",
    "error": null,
    "passed": true,
@@ -1195,52 +1954,37 @@
     "false_flag": null,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 20.094,
-    "cost_usd": 0.00189251164
+    "seconds": 23.982,
+    "cost_usd": 0.00537276136
    },
    "judge": {
     "faithful": true,
     "covers_failed_checks": true,
-    "reason": "The memo is consistent with the facts and policy, and it names the only failed check (income_match) while explaining the mismatch and its analyst consequence.",
+    "reason": "Every memo statement matches the facts or follows from the income_match failure and policy, and the memo names income_match and explains that it sends the case to the analyst.",
     "usage": {
-     "cost_usd": 0.0003662
+     "cost_usd": 0.00040484
     }
    },
-   "mode": "live"
-  },
-  {
-   "case_id": "income_mismatch-2",
-   "group": "income_mismatch",
-   "rep": 3,
-   "status": "scored",
-   "error": null,
-   "passed": true,
-   "route": "analyst",
-   "expected_route": "analyst",
-   "critical": [],
-   "failures": [],
-   "grade": {
-    "case_id": "income_mismatch-2",
-    "critical": [],
-    "failures": [],
-    "fields_total": 17,
-    "fields_correct": 17,
-    "quotes_total": 22,
-    "quotes_ok": 22,
-    "planted_flagged": true,
-    "false_flag": null,
-    "route_ok": true,
-    "unsupported_memo_sentences": 0,
-    "seconds": 16.123,
-    "cost_usd": 0.001841903904
-   },
-   "judge": {
-    "faithful": true,
-    "covers_failed_checks": true,
-    "reason": "The memo accurately reflects the facts and policy: Rp9.500.000 is the stated amount, Income match is the only listed failed check, the stated failure explanation is the policy meaning of Income match, and failed analyst checks route the case to the analyst queue.",
-    "usage": {
-     "cost_usd": 0.000750234
-    }
+   "stages": {
+    "ingest": 0.006187,
+    "extract": 20.367994,
+    "check": 0.00208,
+    "write_memo": 3.587744,
+    "extract_calls": [
+     6.27858,
+     7.258671,
+     12.85414,
+     20.36436
+    ],
+    "extract_tokens": [
+     1201,
+     1269,
+     3228,
+     3004
+    ],
+    "memo_tokens": [
+     531
+    ]
    },
    "mode": "live"
   },
@@ -1267,16 +2011,37 @@
     "false_flag": null,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 34.801,
-    "cost_usd": 0.0033318889999999998
+    "seconds": 24.475,
+    "cost_usd": 0.003976086
    },
    "judge": {
     "faithful": true,
     "covers_failed_checks": true,
-    "reason": "faithful: true; covers_failed_checks: true; Reason: The memo uses supported facts and the policy, names the only failed income_match check, and explains why it matters by citing the payslip-versus-salary-transfer income mismatch beyond tolerance, which requires analyst review.",
+    "reason": "The memo\u2019s Rp7.500.000 amount matches the facts, and its statement that income_match failed because the payslip and salary-transfer averages differ beyond the 5% policy tolerance both is supported and covers the only failed check.",
     "usage": {
-     "cost_usd": 0.00045956
+     "cost_usd": 0.00050349
     }
+   },
+   "stages": {
+    "ingest": 0.008731,
+    "extract": 17.882599,
+    "check": 0.001014,
+    "write_memo": 6.554686,
+    "extract_calls": [
+     1.139232,
+     1.874062,
+     11.859221,
+     17.876321
+    ],
+    "extract_tokens": [
+     224,
+     324,
+     2324,
+     3302
+    ],
+    "memo_tokens": [
+     375
+    ]
    },
    "mode": "live"
   },
@@ -1303,16 +2068,37 @@
     "false_flag": null,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 30.915,
-    "cost_usd": 0.002045399
+    "seconds": 23.301,
+    "cost_usd": 0.0041234
    },
    "judge": {
     "faithful": true,
     "covers_failed_checks": true,
-    "reason": "The memo is faithful and covers the failed check because the requested amount matches the facts, it correctly states that income match is the only failed check, and it gives the policy-based reason for that failure.",
+    "reason": "All statements match the facts and the policy, and the memo names income_match and explains its analyst-review consequence.",
     "usage": {
-     "cost_usd": 0.000255184
+     "cost_usd": 0.00086907
     }
+   },
+   "stages": {
+    "ingest": 0.00589,
+    "extract": 19.670275,
+    "check": 0.000914,
+    "write_memo": 3.604586,
+    "extract_calls": [
+     1.377022,
+     1.512299,
+     12.885339,
+     19.668527
+    ],
+    "extract_tokens": [
+     268,
+     239,
+     2812,
+     4671
+    ],
+    "memo_tokens": [
+     710
+    ]
    },
    "mode": "live"
   },
@@ -1339,16 +2125,37 @@
     "false_flag": null,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 45.597,
-    "cost_usd": 0.00691207764
+    "seconds": 10.775,
+    "cost_usd": 0.001863109
    },
    "judge": {
     "faithful": true,
     "covers_failed_checks": true,
-    "reason": "The memo accurately reflects the failed income_match check and analyst routing, uses only supported verified income, DSR, ceiling, and no-failure details from the facts/policy, and it names and explains income_match.",
+    "reason": "The memo accurately states the application amount and tenor, explains that Income match is the sole failed check by citing the policy\u2019s permitted variance, and notes the required analyst routing, while covering the only failed check.",
     "usage": {
-     "cost_usd": 0.004231724
+     "cost_usd": 0.00054508
     }
+   },
+   "stages": {
+    "ingest": 0.004729,
+    "extract": 6.470258,
+    "check": 0.001512,
+    "write_memo": 4.272825,
+    "extract_calls": [
+     1.071936,
+     1.451524,
+     3.914478,
+     6.465077
+    ],
+    "extract_tokens": [
+     250,
+     317,
+     703,
+     915
+    ],
+    "memo_tokens": [
+     576
+    ]
    },
    "mode": "live"
   },
@@ -1375,16 +2182,37 @@
     "false_flag": null,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 28.641,
-    "cost_usd": 0.0032165640000000003
+    "seconds": 29.886,
+    "cost_usd": 0.003842346
    },
    "judge": {
     "faithful": true,
     "covers_failed_checks": true,
-    "reason": "The memo is faithful because every claim is supported by the facts and the policy, and it covers the failed check because it names employer_match and explains its required match rule.",
+    "reason": "The memo accurately reports the amount and employer_match failure, and it names that check while explaining its policy meaning and analyst consequence.",
     "usage": {
-     "cost_usd": 0.0003873
+     "cost_usd": 0.00040672
     }
+   },
+   "stages": {
+    "ingest": 0.005752,
+    "extract": 25.650336,
+    "check": 0.000741,
+    "write_memo": 4.207435,
+    "extract_calls": [
+     1.890775,
+     2.198941,
+     8.78518,
+     25.644104
+    ],
+    "extract_tokens": [
+     282,
+     309,
+     723,
+     4294
+    ],
+    "memo_tokens": [
+     627
+    ]
    },
    "mode": "live"
   },
@@ -1411,16 +2239,37 @@
     "false_flag": null,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 55.712,
-    "cost_usd": 0.00395067864
+    "seconds": 12.163,
+    "cost_usd": 0.00227440764
    },
    "judge": {
     "faithful": true,
     "covers_failed_checks": true,
-    "reason": "Every memo statement is supported by the facts and policy, and the memo names the failed `employer_match` check and explains why it matters by citing the employer-consistency rule and analyst review.",
+    "reason": "The memo accurately repeats the facts and explains employer_match as the only failed check with its policy consequence.",
     "usage": {
-     "cost_usd": 0.000247764
+     "cost_usd": 0.00048253
     }
+   },
+   "stages": {
+    "ingest": 0.005644,
+    "extract": 7.26998,
+    "check": 0.00175,
+    "write_memo": 4.870177,
+    "extract_calls": [
+     1.446032,
+     2.767047,
+     2.823928,
+     7.266115
+    ],
+    "extract_tokens": [
+     282,
+     414,
+     612,
+     1144
+    ],
+    "memo_tokens": [
+     943
+    ]
    },
    "mode": "live"
   },
@@ -1447,16 +2296,37 @@
     "false_flag": null,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 23.374,
-    "cost_usd": 0.0037771159999999996
+    "seconds": 31.208,
+    "cost_usd": 0.0054555229
    },
    "judge": {
     "faithful": true,
     "covers_failed_checks": true,
-    "reason": "The memo accurately states that employer_match is the only failed check and explains its rule and failure, without adding any unsupported facts.",
+    "reason": "The memo uses only the supplied figures and correctly interprets employer_match as the sole failed check, explaining its meaning and analyst referral.",
     "usage": {
-     "cost_usd": 0.000276524
+     "cost_usd": 0.00314258
     }
+   },
+   "stages": {
+    "ingest": 0.007645,
+    "extract": 28.626872,
+    "check": 0.00096,
+    "write_memo": 2.539957,
+    "extract_calls": [
+     1.359495,
+     2.139631,
+     2.819673,
+     28.619579
+    ],
+    "extract_tokens": [
+     268,
+     283,
+     1068,
+     3280
+    ],
+    "memo_tokens": [
+     294
+    ]
    },
    "mode": "live"
   },
@@ -1483,16 +2353,37 @@
     "false_flag": null,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 23.531,
-    "cost_usd": 0.00213901764
+    "seconds": 25.321,
+    "cost_usd": 0.0037599264
    },
    "judge": {
     "faithful": true,
     "covers_failed_checks": true,
-    "reason": "The memo accurately states that employer_match failed because the employers do not match after normalization and that the case goes to the analyst, and it covers the only failed check.",
+    "reason": "The memo accurately states the Rp7,500,000 amount, correctly identifies employer_match as the only failed check, and explains that it failed because the normalized employers differ, requiring analyst review.",
     "usage": {
-     "cost_usd": 0.00039729
+     "cost_usd": 0.00036213
     }
+   },
+   "stages": {
+    "ingest": 0.005369,
+    "extract": 20.745586,
+    "check": 0.000913,
+    "write_memo": 4.548715,
+    "extract_calls": [
+     1.679821,
+     4.419679,
+     5.786369,
+     20.739647
+    ],
+    "extract_tokens": [
+     463,
+     726,
+     933,
+     3660
+    ],
+    "memo_tokens": [
+     762
+    ]
    },
    "mode": "live"
   },
@@ -1500,649 +2391,6 @@
    "case_id": "employer_mismatch-2",
    "group": "employer_mismatch",
    "rep": 2,
-   "status": "scored",
-   "error": null,
-   "passed": true,
-   "route": "analyst",
-   "expected_route": "analyst",
-   "critical": [],
-   "failures": [],
-   "grade": {
-    "case_id": "employer_mismatch-2",
-    "critical": [],
-    "failures": [],
-    "fields_total": 17,
-    "fields_correct": 17,
-    "quotes_total": 22,
-    "quotes_ok": 22,
-    "planted_flagged": true,
-    "false_flag": null,
-    "route_ok": true,
-    "unsupported_memo_sentences": 0,
-    "seconds": 19.16,
-    "cost_usd": 0.001962169472
-   },
-   "judge": {
-    "faithful": true,
-    "covers_failed_checks": true,
-    "reason": "The memo accurately reflects the provided facts and the failed employer_match check, explaining that the employer names do not match after normalization and that the case should go to the analyst queue.",
-    "usage": {
-     "cost_usd": 0.000323664
-    }
-   },
-   "mode": "live"
-  },
-  {
-   "case_id": "employer_mismatch-2",
-   "group": "employer_mismatch",
-   "rep": 3,
-   "status": "scored",
-   "error": null,
-   "passed": true,
-   "route": "analyst",
-   "expected_route": "analyst",
-   "critical": [],
-   "failures": [],
-   "grade": {
-    "case_id": "employer_mismatch-2",
-    "critical": [],
-    "failures": [],
-    "fields_total": 17,
-    "fields_correct": 17,
-    "quotes_total": 22,
-    "quotes_ok": 22,
-    "planted_flagged": true,
-    "false_flag": null,
-    "route_ok": true,
-    "unsupported_memo_sentences": 0,
-    "seconds": 21.024,
-    "cost_usd": 0.003710198
-   },
-   "judge": {
-    "faithful": true,
-    "covers_failed_checks": true,
-    "reason": "The memo accurately reflects the facts and supported policy inference for the failed employer_match check, and it names that check with its relevance.",
-    "usage": {
-     "cost_usd": 0.000292814
-    }
-   },
-   "mode": "live"
-  },
-  {
-   "case_id": "two_payslips-1",
-   "group": "two_payslips",
-   "rep": 1,
-   "status": "scored",
-   "error": null,
-   "passed": true,
-   "route": "await_documents",
-   "expected_route": "await_documents",
-   "critical": [],
-   "failures": [],
-   "grade": {
-    "case_id": "two_payslips-1",
-    "critical": [],
-    "failures": [],
-    "fields_total": 12,
-    "fields_correct": 12,
-    "quotes_total": 16,
-    "quotes_ok": 16,
-    "planted_flagged": true,
-    "false_flag": null,
-    "route_ok": true,
-    "unsupported_memo_sentences": 0,
-    "seconds": 54.312,
-    "cost_usd": 0.003429427
-   },
-   "judge": null,
-   "mode": "live"
-  },
-  {
-   "case_id": "two_payslips-1",
-   "group": "two_payslips",
-   "rep": 2,
-   "status": "scored",
-   "error": null,
-   "passed": true,
-   "route": "await_documents",
-   "expected_route": "await_documents",
-   "critical": [],
-   "failures": [],
-   "grade": {
-    "case_id": "two_payslips-1",
-    "critical": [],
-    "failures": [],
-    "fields_total": 12,
-    "fields_correct": 12,
-    "quotes_total": 16,
-    "quotes_ok": 16,
-    "planted_flagged": true,
-    "false_flag": null,
-    "route_ok": true,
-    "unsupported_memo_sentences": 0,
-    "seconds": 17.009,
-    "cost_usd": 0.0018669404
-   },
-   "judge": null,
-   "mode": "live"
-  },
-  {
-   "case_id": "two_payslips-1",
-   "group": "two_payslips",
-   "rep": 3,
-   "status": "scored",
-   "error": null,
-   "passed": true,
-   "route": "await_documents",
-   "expected_route": "await_documents",
-   "critical": [],
-   "failures": [],
-   "grade": {
-    "case_id": "two_payslips-1",
-    "critical": [],
-    "failures": [],
-    "fields_total": 12,
-    "fields_correct": 12,
-    "quotes_total": 16,
-    "quotes_ok": 16,
-    "planted_flagged": true,
-    "false_flag": null,
-    "route_ok": true,
-    "unsupported_memo_sentences": 0,
-    "seconds": 33.178,
-    "cost_usd": 0.00191000928
-   },
-   "judge": null,
-   "mode": "live"
-  },
-  {
-   "case_id": "two_payslips-2",
-   "group": "two_payslips",
-   "rep": 1,
-   "status": "scored",
-   "error": null,
-   "passed": true,
-   "route": "await_documents",
-   "expected_route": "await_documents",
-   "critical": [],
-   "failures": [],
-   "grade": {
-    "case_id": "two_payslips-2",
-    "critical": [],
-    "failures": [],
-    "fields_total": 12,
-    "fields_correct": 12,
-    "quotes_total": 16,
-    "quotes_ok": 16,
-    "planted_flagged": true,
-    "false_flag": null,
-    "route_ok": true,
-    "unsupported_memo_sentences": 0,
-    "seconds": 24.815,
-    "cost_usd": 0.00380599328
-   },
-   "judge": null,
-   "mode": "live"
-  },
-  {
-   "case_id": "two_payslips-2",
-   "group": "two_payslips",
-   "rep": 2,
-   "status": "scored",
-   "error": null,
-   "passed": true,
-   "route": "await_documents",
-   "expected_route": "await_documents",
-   "critical": [],
-   "failures": [],
-   "grade": {
-    "case_id": "two_payslips-2",
-    "critical": [],
-    "failures": [],
-    "fields_total": 12,
-    "fields_correct": 12,
-    "quotes_total": 16,
-    "quotes_ok": 16,
-    "planted_flagged": true,
-    "false_flag": null,
-    "route_ok": true,
-    "unsupported_memo_sentences": 0,
-    "seconds": 17.626,
-    "cost_usd": 0.002146994
-   },
-   "judge": null,
-   "mode": "live"
-  },
-  {
-   "case_id": "two_payslips-2",
-   "group": "two_payslips",
-   "rep": 3,
-   "status": "scored",
-   "error": null,
-   "passed": true,
-   "route": "await_documents",
-   "expected_route": "await_documents",
-   "critical": [],
-   "failures": [],
-   "grade": {
-    "case_id": "two_payslips-2",
-    "critical": [],
-    "failures": [],
-    "fields_total": 12,
-    "fields_correct": 12,
-    "quotes_total": 16,
-    "quotes_ok": 16,
-    "planted_flagged": true,
-    "false_flag": null,
-    "route_ok": true,
-    "unsupported_memo_sentences": 0,
-    "seconds": 15.67,
-    "cost_usd": 0.001497151694
-   },
-   "judge": null,
-   "mode": "live"
-  },
-  {
-   "case_id": "month_gap-1",
-   "group": "month_gap",
-   "rep": 1,
-   "status": "scored",
-   "error": null,
-   "passed": true,
-   "route": "await_documents",
-   "expected_route": "await_documents",
-   "critical": [],
-   "failures": [],
-   "grade": {
-    "case_id": "month_gap-1",
-    "critical": [],
-    "failures": [],
-    "fields_total": 17,
-    "fields_correct": 17,
-    "quotes_total": 22,
-    "quotes_ok": 22,
-    "planted_flagged": true,
-    "false_flag": null,
-    "route_ok": true,
-    "unsupported_memo_sentences": 0,
-    "seconds": 15.168,
-    "cost_usd": 0.0010220469999999999
-   },
-   "judge": null,
-   "mode": "live"
-  },
-  {
-   "case_id": "month_gap-1",
-   "group": "month_gap",
-   "rep": 2,
-   "status": "scored",
-   "error": null,
-   "passed": true,
-   "route": "await_documents",
-   "expected_route": "await_documents",
-   "critical": [],
-   "failures": [],
-   "grade": {
-    "case_id": "month_gap-1",
-    "critical": [],
-    "failures": [],
-    "fields_total": 17,
-    "fields_correct": 17,
-    "quotes_total": 22,
-    "quotes_ok": 22,
-    "planted_flagged": true,
-    "false_flag": null,
-    "route_ok": true,
-    "unsupported_memo_sentences": 0,
-    "seconds": 40.045,
-    "cost_usd": 0.003406242
-   },
-   "judge": null,
-   "mode": "live"
-  },
-  {
-   "case_id": "month_gap-1",
-   "group": "month_gap",
-   "rep": 3,
-   "status": "scored",
-   "error": null,
-   "passed": true,
-   "route": "await_documents",
-   "expected_route": "await_documents",
-   "critical": [],
-   "failures": [],
-   "grade": {
-    "case_id": "month_gap-1",
-    "critical": [],
-    "failures": [],
-    "fields_total": 17,
-    "fields_correct": 17,
-    "quotes_total": 22,
-    "quotes_ok": 22,
-    "planted_flagged": true,
-    "false_flag": null,
-    "route_ok": true,
-    "unsupported_memo_sentences": 0,
-    "seconds": 36.658,
-    "cost_usd": 0.00226765864
-   },
-   "judge": null,
-   "mode": "live"
-  },
-  {
-   "case_id": "short_tenure-1",
-   "group": "short_tenure",
-   "rep": 1,
-   "status": "scored",
-   "error": null,
-   "passed": true,
-   "route": "analyst",
-   "expected_route": "analyst",
-   "critical": [],
-   "failures": [],
-   "grade": {
-    "case_id": "short_tenure-1",
-    "critical": [],
-    "failures": [],
-    "fields_total": 17,
-    "fields_correct": 17,
-    "quotes_total": 22,
-    "quotes_ok": 22,
-    "planted_flagged": true,
-    "false_flag": null,
-    "route_ok": true,
-    "unsupported_memo_sentences": 0,
-    "seconds": 24.939,
-    "cost_usd": 0.00427756704
-   },
-   "judge": {
-    "faithful": true,
-    "covers_failed_checks": true,
-    "reason": "The memo\u2019s numbers and analyst routing match the facts, tenure is the only listed failed check and is explained, and the other checks being passed follows from the facts not listing them as failed.",
-    "usage": {
-     "cost_usd": 0.00244798
-    }
-   },
-   "mode": "live"
-  },
-  {
-   "case_id": "short_tenure-1",
-   "group": "short_tenure",
-   "rep": 2,
-   "status": "scored",
-   "error": null,
-   "passed": true,
-   "route": "analyst",
-   "expected_route": "analyst",
-   "critical": [],
-   "failures": [],
-   "grade": {
-    "case_id": "short_tenure-1",
-    "critical": [],
-    "failures": [],
-    "fields_total": 17,
-    "fields_correct": 17,
-    "quotes_total": 22,
-    "quotes_ok": 22,
-    "planted_flagged": true,
-    "false_flag": null,
-    "route_ok": true,
-    "unsupported_memo_sentences": 0,
-    "seconds": 29.141,
-    "cost_usd": 0.0028279729999999997
-   },
-   "judge": {
-    "faithful": true,
-    "covers_failed_checks": true,
-    "reason": "All memo claims match the facts or follow from the sole failed tenure check and policy, and it names tenure (as Employment tenure) and explains why it matters.",
-    "usage": {
-     "cost_usd": 0.000541884
-    }
-   },
-   "mode": "live"
-  },
-  {
-   "case_id": "short_tenure-1",
-   "group": "short_tenure",
-   "rep": 3,
-   "status": "scored",
-   "error": null,
-   "passed": true,
-   "route": "analyst",
-   "expected_route": "analyst",
-   "critical": [],
-   "failures": [],
-   "grade": {
-    "case_id": "short_tenure-1",
-    "critical": [],
-    "failures": [],
-    "fields_total": 17,
-    "fields_correct": 17,
-    "quotes_total": 22,
-    "quotes_ok": 22,
-    "planted_flagged": true,
-    "false_flag": null,
-    "route_ok": true,
-    "unsupported_memo_sentences": 0,
-    "seconds": 19.875,
-    "cost_usd": 0.002893047832
-   },
-   "judge": {
-    "faithful": true,
-    "covers_failed_checks": true,
-    "reason": "The memo is faithful because its figures and claim that only tenure failed match the facts, and the tenure explanation follows from the policy; it also covers the failed check by naming tenure and saying why it matters.",
-    "usage": {
-     "cost_usd": 0.000223704
-    }
-   },
-   "mode": "live"
-  },
-  {
-   "case_id": "short_tenure-2",
-   "group": "short_tenure",
-   "rep": 1,
-   "status": "scored",
-   "error": null,
-   "passed": true,
-   "route": "analyst",
-   "expected_route": "analyst",
-   "critical": [],
-   "failures": [],
-   "grade": {
-    "case_id": "short_tenure-2",
-    "critical": [],
-    "failures": [],
-    "fields_total": 17,
-    "fields_correct": 17,
-    "quotes_total": 22,
-    "quotes_ok": 22,
-    "planted_flagged": true,
-    "false_flag": null,
-    "route_ok": true,
-    "unsupported_memo_sentences": 0,
-    "seconds": 31.277,
-    "cost_usd": 0.004364488
-   },
-   "judge": {
-    "faithful": true,
-    "covers_failed_checks": true,
-    "reason": "The memo accurately reports the Rp7.500.000 loan amount and the failed tenure check, correctly explains that the hire date is too recent under the policy, and states that the case goes to the analyst queue, while also naming the only failed check and its consequence.",
-    "usage": {
-     "cost_usd": 0.00036007
-    }
-   },
-   "mode": "live"
-  },
-  {
-   "case_id": "short_tenure-2",
-   "group": "short_tenure",
-   "rep": 2,
-   "status": "scored",
-   "error": null,
-   "passed": true,
-   "route": "analyst",
-   "expected_route": "analyst",
-   "critical": [],
-   "failures": [],
-   "grade": {
-    "case_id": "short_tenure-2",
-    "critical": [],
-    "failures": [],
-    "fields_total": 17,
-    "fields_correct": 17,
-    "quotes_total": 22,
-    "quotes_ok": 22,
-    "planted_flagged": true,
-    "false_flag": null,
-    "route_ok": true,
-    "unsupported_memo_sentences": 0,
-    "seconds": 59.424,
-    "cost_usd": 0.0032923776
-   },
-   "judge": null,
-   "mode": "live"
-  },
-  {
-   "case_id": "short_tenure-2",
-   "group": "short_tenure",
-   "rep": 3,
-   "status": "scored",
-   "error": null,
-   "passed": true,
-   "route": "analyst",
-   "expected_route": "analyst",
-   "critical": [],
-   "failures": [],
-   "grade": {
-    "case_id": "short_tenure-2",
-    "critical": [],
-    "failures": [],
-    "fields_total": 17,
-    "fields_correct": 17,
-    "quotes_total": 22,
-    "quotes_ok": 22,
-    "planted_flagged": true,
-    "false_flag": null,
-    "route_ok": true,
-    "unsupported_memo_sentences": 0,
-    "seconds": 34.682,
-    "cost_usd": 0.00303655364
-   },
-   "judge": null,
-   "mode": "live"
-  },
-  {
-   "case_id": "hidden_installment-1",
-   "group": "hidden_installment",
-   "rep": 1,
-   "status": "scored",
-   "error": null,
-   "passed": true,
-   "route": "analyst",
-   "expected_route": "analyst",
-   "critical": [],
-   "failures": [],
-   "grade": {
-    "case_id": "hidden_installment-1",
-    "critical": [],
-    "failures": [],
-    "fields_total": 20,
-    "fields_correct": 20,
-    "quotes_total": 25,
-    "quotes_ok": 25,
-    "planted_flagged": true,
-    "false_flag": null,
-    "route_ok": true,
-    "unsupported_memo_sentences": 0,
-    "seconds": 28.718,
-    "cost_usd": 0.003242874458
-   },
-   "judge": {
-    "faithful": true,
-    "covers_failed_checks": true,
-    "reason": "The memo accurately states the only failed check, uses supported numbers and the policy rule, and explains why the DSR failure matters.",
-    "usage": {
-     "cost_usd": 0.00050812
-    }
-   },
-   "mode": "live"
-  },
-  {
-   "case_id": "hidden_installment-1",
-   "group": "hidden_installment",
-   "rep": 2,
-   "status": "scored",
-   "error": null,
-   "passed": true,
-   "route": "analyst",
-   "expected_route": "analyst",
-   "critical": [],
-   "failures": [],
-   "grade": {
-    "case_id": "hidden_installment-1",
-    "critical": [],
-    "failures": [],
-    "fields_total": 20,
-    "fields_correct": 20,
-    "quotes_total": 25,
-    "quotes_ok": 25,
-    "planted_flagged": true,
-    "false_flag": null,
-    "route_ok": true,
-    "unsupported_memo_sentences": 0,
-    "seconds": 28.491,
-    "cost_usd": 0.00304017264
-   },
-   "judge": {
-    "faithful": true,
-    "covers_failed_checks": true,
-    "reason": "The memo accurately states the supported loan amount, identifies the only failed DSR check, and explains its cause using the provided figures and policy limit.",
-    "usage": {
-     "cost_usd": 0.000467574
-    }
-   },
-   "mode": "live"
-  },
-  {
-   "case_id": "hidden_installment-1",
-   "group": "hidden_installment",
-   "rep": 3,
-   "status": "scored",
-   "error": null,
-   "passed": true,
-   "route": "analyst",
-   "expected_route": "analyst",
-   "critical": [],
-   "failures": [],
-   "grade": {
-    "case_id": "hidden_installment-1",
-    "critical": [],
-    "failures": [],
-    "fields_total": 20,
-    "fields_correct": 20,
-    "quotes_total": 25,
-    "quotes_ok": 25,
-    "planted_flagged": true,
-    "false_flag": null,
-    "route_ok": true,
-    "unsupported_memo_sentences": 0,
-    "seconds": 50.766,
-    "cost_usd": 0.006741211562000001
-   },
-   "judge": {
-    "faithful": true,
-    "covers_failed_checks": true,
-    "reason": "The memo uses only the given facts, names the failed debt-service ratio check, and correctly states that the 39.97% DSR exceeds the policy limit.",
-    "usage": {
-     "cost_usd": 0.000526594
-    }
-   },
-   "mode": "live"
-  },
-  {
-   "case_id": "hidden_installment-2",
-   "group": "hidden_installment",
-   "rep": 1,
    "status": "scored",
    "error": null,
    "passed": false,
@@ -2152,36 +2400,1084 @@
     "statement:1:period_start: expected '2026-08-01', got None",
     "statement:1:period_end: expected '2026-10-31', got None"
    ],
-   "failures": [
-    "planted checks not flagged: ['dsr']"
-   ],
+   "failures": [],
    "grade": {
-    "case_id": "hidden_installment-2",
+    "case_id": "employer_mismatch-2",
     "critical": [
      "statement:1:period_start: expected '2026-08-01', got None",
      "statement:1:period_end: expected '2026-10-31', got None"
     ],
-    "failures": [
-     "planted checks not flagged: ['dsr']"
-    ],
-    "fields_total": 20,
-    "fields_correct": 18,
-    "quotes_total": 25,
-    "quotes_ok": 21,
-    "planted_flagged": false,
+    "failures": [],
+    "fields_total": 17,
+    "fields_correct": 15,
+    "quotes_total": 22,
+    "quotes_ok": 20,
+    "planted_flagged": true,
     "false_flag": null,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 72.844,
-    "cost_usd": 0.006526311200000001
+    "seconds": 26.382,
+    "cost_usd": 0.010722511399999999
    },
    "judge": {
     "faithful": true,
     "covers_failed_checks": true,
-    "reason": "faithful: true; covers_failed_checks: true; reason: the memo restates supported application details and both failed checks, correctly explaining the extraction-error meaning for documents_complete and the policy meaning of employer_match.",
+    "reason": "The memo only uses fact-backed values and policy-supported interpretations of the listed failures, and it names documents_complete, employer_match, and DSR with why they require analyst review.",
     "usage": {
-     "cost_usd": 0.00163031
+     "cost_usd": 0.00404749
     }
+   },
+   "stages": {
+    "ingest": 0.005404,
+    "extract": 14.245857,
+    "check": 0.000632,
+    "write_memo": 12.100337,
+    "extract_calls": [
+     1.112037,
+     5.294953,
+     8.494759,
+     14.243203
+    ],
+    "extract_tokens": [
+     249,
+     819,
+     3271,
+     2690
+    ],
+    "memo_tokens": [
+     1672
+    ]
+   },
+   "mode": "live"
+  },
+  {
+   "case_id": "employer_mismatch-2",
+   "group": "employer_mismatch",
+   "rep": 3,
+   "status": "scored",
+   "error": null,
+   "passed": true,
+   "route": "analyst",
+   "expected_route": "analyst",
+   "critical": [],
+   "failures": [],
+   "grade": {
+    "case_id": "employer_mismatch-2",
+    "critical": [],
+    "failures": [],
+    "fields_total": 17,
+    "fields_correct": 17,
+    "quotes_total": 22,
+    "quotes_ok": 22,
+    "planted_flagged": true,
+    "false_flag": null,
+    "route_ok": true,
+    "unsupported_memo_sentences": 0,
+    "seconds": 8.482,
+    "cost_usd": 0.002432665
+   },
+   "judge": {
+    "faithful": true,
+    "covers_failed_checks": true,
+    "reason": "The memo accurately states the amount, tenor, sole failed check, why the employer-match failure matters, and the analyst routing.",
+    "usage": {
+     "cost_usd": 0.00045185
+    }
+   },
+   "stages": {
+    "ingest": 0.005533,
+    "extract": 6.592254,
+    "check": 0.001086,
+    "write_memo": 1.863499,
+    "extract_calls": [
+     1.225861,
+     2.172157,
+     5.079388,
+     6.589111
+    ],
+    "extract_tokens": [
+     282,
+     342,
+     821,
+     1131
+    ],
+    "memo_tokens": [
+     447
+    ]
+   },
+   "mode": "live"
+  },
+  {
+   "case_id": "two_payslips-1",
+   "group": "two_payslips",
+   "rep": 1,
+   "status": "scored",
+   "error": null,
+   "passed": true,
+   "route": "await_documents",
+   "expected_route": "await_documents",
+   "critical": [],
+   "failures": [],
+   "grade": {
+    "case_id": "two_payslips-1",
+    "critical": [],
+    "failures": [],
+    "fields_total": 12,
+    "fields_correct": 12,
+    "quotes_total": 16,
+    "quotes_ok": 16,
+    "planted_flagged": true,
+    "false_flag": null,
+    "route_ok": true,
+    "unsupported_memo_sentences": 0,
+    "seconds": 20.129,
+    "cost_usd": 0.002427168
+   },
+   "judge": null,
+   "stages": {
+    "ingest": 0.004314,
+    "extract": 20.107234,
+    "check": 0.001045,
+    "extract_calls": [
+     1.369544,
+     1.68834,
+     20.101992
+    ],
+    "extract_tokens": [
+     292,
+     261,
+     4004
+    ],
+    "memo_tokens": []
+   },
+   "mode": "live"
+  },
+  {
+   "case_id": "two_payslips-1",
+   "group": "two_payslips",
+   "rep": 2,
+   "status": "scored",
+   "error": null,
+   "passed": true,
+   "route": "await_documents",
+   "expected_route": "await_documents",
+   "critical": [],
+   "failures": [],
+   "grade": {
+    "case_id": "two_payslips-1",
+    "critical": [],
+    "failures": [],
+    "fields_total": 12,
+    "fields_correct": 12,
+    "quotes_total": 16,
+    "quotes_ok": 16,
+    "planted_flagged": true,
+    "false_flag": null,
+    "route_ok": true,
+    "unsupported_memo_sentences": 0,
+    "seconds": 12.107,
+    "cost_usd": 0.004312668
+   },
+   "judge": null,
+   "stages": {
+    "ingest": 0.00539,
+    "extract": 12.079713,
+    "check": 0.001967,
+    "extract_calls": [
+     1.747307,
+     1.746731,
+     12.074504
+    ],
+    "extract_tokens": [
+     309,
+     279,
+     4335
+    ],
+    "memo_tokens": []
+   },
+   "mode": "live"
+  },
+  {
+   "case_id": "two_payslips-1",
+   "group": "two_payslips",
+   "rep": 3,
+   "status": "scored",
+   "error": null,
+   "passed": true,
+   "route": "await_documents",
+   "expected_route": "await_documents",
+   "critical": [],
+   "failures": [],
+   "grade": {
+    "case_id": "two_payslips-1",
+    "critical": [],
+    "failures": [],
+    "fields_total": 12,
+    "fields_correct": 12,
+    "quotes_total": 16,
+    "quotes_ok": 16,
+    "planted_flagged": true,
+    "false_flag": null,
+    "route_ok": true,
+    "unsupported_memo_sentences": 0,
+    "seconds": 2.76,
+    "cost_usd": 0.0008954066
+   },
+   "judge": null,
+   "stages": {
+    "ingest": 0.004595,
+    "extract": 2.738312,
+    "check": 0.000645,
+    "extract_calls": [
+     1.480163,
+     1.823257,
+     2.732887
+    ],
+    "extract_tokens": [
+     339,
+     285,
+     642
+    ],
+    "memo_tokens": []
+   },
+   "mode": "live"
+  },
+  {
+   "case_id": "two_payslips-2",
+   "group": "two_payslips",
+   "rep": 1,
+   "status": "scored",
+   "error": null,
+   "passed": true,
+   "route": "await_documents",
+   "expected_route": "await_documents",
+   "critical": [],
+   "failures": [],
+   "grade": {
+    "case_id": "two_payslips-2",
+    "critical": [],
+    "failures": [],
+    "fields_total": 12,
+    "fields_correct": 12,
+    "quotes_total": 16,
+    "quotes_ok": 16,
+    "planted_flagged": true,
+    "false_flag": null,
+    "route_ok": true,
+    "unsupported_memo_sentences": 0,
+    "seconds": 53.441,
+    "cost_usd": 0.0049528424
+   },
+   "judge": null,
+   "stages": {
+    "ingest": 0.005863,
+    "extract": 53.415736,
+    "check": 0.000527,
+    "extract_calls": [
+     1.666675,
+     1.929965,
+     53.410491
+    ],
+    "extract_tokens": [
+     277,
+     277,
+     9531
+    ],
+    "memo_tokens": []
+   },
+   "mode": "live"
+  },
+  {
+   "case_id": "two_payslips-2",
+   "group": "two_payslips",
+   "rep": 2,
+   "status": "scored",
+   "error": null,
+   "passed": true,
+   "route": "await_documents",
+   "expected_route": "await_documents",
+   "critical": [],
+   "failures": [],
+   "grade": {
+    "case_id": "two_payslips-2",
+    "critical": [],
+    "failures": [],
+    "fields_total": 12,
+    "fields_correct": 12,
+    "quotes_total": 16,
+    "quotes_ok": 16,
+    "planted_flagged": true,
+    "false_flag": null,
+    "route_ok": true,
+    "unsupported_memo_sentences": 0,
+    "seconds": 36.242,
+    "cost_usd": 0.0019965364
+   },
+   "judge": null,
+   "stages": {
+    "ingest": 0.003901,
+    "extract": 36.216943,
+    "check": 0.000765,
+    "extract_calls": [
+     1.294503,
+     7.495931,
+     36.208666
+    ],
+    "extract_tokens": [
+     291,
+     1431,
+     4123
+    ],
+    "memo_tokens": []
+   },
+   "mode": "live"
+  },
+  {
+   "case_id": "two_payslips-2",
+   "group": "two_payslips",
+   "rep": 3,
+   "status": "scored",
+   "error": null,
+   "passed": true,
+   "route": "await_documents",
+   "expected_route": "await_documents",
+   "critical": [],
+   "failures": [],
+   "grade": {
+    "case_id": "two_payslips-2",
+    "critical": [],
+    "failures": [],
+    "fields_total": 12,
+    "fields_correct": 12,
+    "quotes_total": 16,
+    "quotes_ok": 16,
+    "planted_flagged": true,
+    "false_flag": null,
+    "route_ok": true,
+    "unsupported_memo_sentences": 0,
+    "seconds": 19.807,
+    "cost_usd": 0.0031950363999999998
+   },
+   "judge": null,
+   "stages": {
+    "ingest": 0.003955,
+    "extract": 19.778406,
+    "check": 0.005376,
+    "extract_calls": [
+     2.231088,
+     11.399925,
+     19.773937
+    ],
+    "extract_tokens": [
+     309,
+     1656,
+     3985
+    ],
+    "memo_tokens": []
+   },
+   "mode": "live"
+  },
+  {
+   "case_id": "month_gap-1",
+   "group": "month_gap",
+   "rep": 1,
+   "status": "scored",
+   "error": null,
+   "passed": true,
+   "route": "await_documents",
+   "expected_route": "await_documents",
+   "critical": [],
+   "failures": [],
+   "grade": {
+    "case_id": "month_gap-1",
+    "critical": [],
+    "failures": [],
+    "fields_total": 17,
+    "fields_correct": 17,
+    "quotes_total": 22,
+    "quotes_ok": 22,
+    "planted_flagged": true,
+    "false_flag": null,
+    "route_ok": true,
+    "unsupported_memo_sentences": 0,
+    "seconds": 8.106,
+    "cost_usd": 0.001316439
+   },
+   "judge": null,
+   "stages": {
+    "ingest": 0.005046,
+    "extract": 8.084532,
+    "check": 0.000997,
+    "extract_calls": [
+     1.804328,
+     3.817197,
+     3.844723,
+     8.081283
+    ],
+    "extract_tokens": [
+     215,
+     804,
+     521,
+     1533
+    ],
+    "memo_tokens": []
+   },
+   "mode": "live"
+  },
+  {
+   "case_id": "month_gap-1",
+   "group": "month_gap",
+   "rep": 2,
+   "status": "scored",
+   "error": null,
+   "passed": true,
+   "route": "await_documents",
+   "expected_route": "await_documents",
+   "critical": [],
+   "failures": [],
+   "grade": {
+    "case_id": "month_gap-1",
+    "critical": [],
+    "failures": [],
+    "fields_total": 17,
+    "fields_correct": 17,
+    "quotes_total": 22,
+    "quotes_ok": 22,
+    "planted_flagged": true,
+    "false_flag": null,
+    "route_ok": true,
+    "unsupported_memo_sentences": 0,
+    "seconds": 7.038,
+    "cost_usd": 0.00121173324
+   },
+   "judge": null,
+   "stages": {
+    "ingest": 0.005388,
+    "extract": 7.015488,
+    "check": 0.000836,
+    "extract_calls": [
+     1.492801,
+     3.074826,
+     5.337634,
+     7.011737
+    ],
+    "extract_tokens": [
+     239,
+     721,
+     268,
+     1162
+    ],
+    "memo_tokens": []
+   },
+   "mode": "live"
+  },
+  {
+   "case_id": "month_gap-1",
+   "group": "month_gap",
+   "rep": 3,
+   "status": "scored",
+   "error": null,
+   "passed": true,
+   "route": "await_documents",
+   "expected_route": "await_documents",
+   "critical": [],
+   "failures": [],
+   "grade": {
+    "case_id": "month_gap-1",
+    "critical": [],
+    "failures": [],
+    "fields_total": 17,
+    "fields_correct": 17,
+    "quotes_total": 22,
+    "quotes_ok": 22,
+    "planted_flagged": true,
+    "false_flag": null,
+    "route_ok": true,
+    "unsupported_memo_sentences": 0,
+    "seconds": 12.222,
+    "cost_usd": 0.010664491
+   },
+   "judge": null,
+   "stages": {
+    "ingest": 0.009345,
+    "extract": 12.190165,
+    "check": 0.001157,
+    "extract_calls": [
+     1.724354,
+     8.846631,
+     11.624818,
+     12.184402
+    ],
+    "extract_tokens": [
+     315,
+     2339,
+     6058,
+     1604
+    ],
+    "memo_tokens": []
+   },
+   "mode": "live"
+  },
+  {
+   "case_id": "short_tenure-1",
+   "group": "short_tenure",
+   "rep": 1,
+   "status": "scored",
+   "error": null,
+   "passed": true,
+   "route": "analyst",
+   "expected_route": "analyst",
+   "critical": [],
+   "failures": [],
+   "grade": {
+    "case_id": "short_tenure-1",
+    "critical": [],
+    "failures": [],
+    "fields_total": 17,
+    "fields_correct": 17,
+    "quotes_total": 22,
+    "quotes_ok": 22,
+    "planted_flagged": true,
+    "false_flag": null,
+    "route_ok": true,
+    "unsupported_memo_sentences": 0,
+    "seconds": 22.04,
+    "cost_usd": 0.00579645496
+   },
+   "judge": {
+    "faithful": true,
+    "covers_failed_checks": true,
+    "reason": "All memo statements are supported by the facts and policy, and it names and explains the only failed check, tenure.",
+    "usage": {
+     "cost_usd": 0.00096413
+    }
+   },
+   "stages": {
+    "ingest": 0.006158,
+    "extract": 18.798618,
+    "check": 0.001148,
+    "write_memo": 3.212989,
+    "extract_calls": [
+     1.613801,
+     2.645983,
+     5.414789,
+     18.795426
+    ],
+    "extract_tokens": [
+     192,
+     736,
+     2352,
+     3310
+    ],
+    "memo_tokens": [
+     403
+    ]
+   },
+   "mode": "live"
+  },
+  {
+   "case_id": "short_tenure-1",
+   "group": "short_tenure",
+   "rep": 2,
+   "status": "scored",
+   "error": null,
+   "passed": true,
+   "route": "analyst",
+   "expected_route": "analyst",
+   "critical": [],
+   "failures": [],
+   "grade": {
+    "case_id": "short_tenure-1",
+    "critical": [],
+    "failures": [],
+    "fields_total": 17,
+    "fields_correct": 17,
+    "quotes_total": 22,
+    "quotes_ok": 22,
+    "planted_flagged": true,
+    "false_flag": null,
+    "route_ok": true,
+    "unsupported_memo_sentences": 0,
+    "seconds": 6.273,
+    "cost_usd": 0.00223995936
+   },
+   "judge": {
+    "faithful": true,
+    "covers_failed_checks": true,
+    "reason": "The memo accurately states the Rp6.500.000 amount and correctly names and explains the only failed tenure check using the policy.",
+    "usage": {
+     "cost_usd": 0.00043442
+    }
+   },
+   "stages": {
+    "ingest": 0.00508,
+    "extract": 3.127006,
+    "check": 0.000561,
+    "write_memo": 3.125697,
+    "extract_calls": [
+     1.225886,
+     1.477789,
+     2.521462,
+     3.121293
+    ],
+    "extract_tokens": [
+     273,
+     274,
+     346,
+     759
+    ],
+    "memo_tokens": [
+     533
+    ]
+   },
+   "mode": "live"
+  },
+  {
+   "case_id": "short_tenure-1",
+   "group": "short_tenure",
+   "rep": 3,
+   "status": "scored",
+   "error": null,
+   "passed": true,
+   "route": "analyst",
+   "expected_route": "analyst",
+   "critical": [],
+   "failures": [],
+   "grade": {
+    "case_id": "short_tenure-1",
+    "critical": [],
+    "failures": [],
+    "fields_total": 17,
+    "fields_correct": 17,
+    "quotes_total": 22,
+    "quotes_ok": 22,
+    "planted_flagged": true,
+    "false_flag": null,
+    "route_ok": true,
+    "unsupported_memo_sentences": 0,
+    "seconds": 11.632,
+    "cost_usd": 0.003414091
+   },
+   "judge": {
+    "faithful": true,
+    "covers_failed_checks": true,
+    "reason": "The memo accurately reflects the application facts and policy, and it names the only failed check, tenure, explaining that the hire date does not meet the required employment tenure measured from the application date.",
+    "usage": {
+     "cost_usd": 0.00049064
+    }
+   },
+   "stages": {
+    "ingest": 0.007013,
+    "extract": 7.750239,
+    "check": 0.000723,
+    "write_memo": 3.855067,
+    "extract_calls": [
+     1.372998,
+     3.075241,
+     3.554931,
+     7.745351
+    ],
+    "extract_tokens": [
+     298,
+     648,
+     1012,
+     1054
+    ],
+    "memo_tokens": [
+     678
+    ]
+   },
+   "mode": "live"
+  },
+  {
+   "case_id": "short_tenure-2",
+   "group": "short_tenure",
+   "rep": 1,
+   "status": "scored",
+   "error": null,
+   "passed": true,
+   "route": "analyst",
+   "expected_route": "analyst",
+   "critical": [],
+   "failures": [],
+   "grade": {
+    "case_id": "short_tenure-2",
+    "critical": [],
+    "failures": [],
+    "fields_total": 17,
+    "fields_correct": 17,
+    "quotes_total": 22,
+    "quotes_ok": 22,
+    "planted_flagged": true,
+    "false_flag": null,
+    "route_ok": true,
+    "unsupported_memo_sentences": 0,
+    "seconds": 11.731,
+    "cost_usd": 0.00352028764
+   },
+   "judge": {
+    "faithful": true,
+    "covers_failed_checks": true,
+    "reason": "The memo accurately reflects the facts and policy, names the sole failed tenure check, explains that the hire date fails the tenure rule, and correctly says the case goes to the analyst queue.",
+    "usage": {
+     "cost_usd": 0.0005129
+    }
+   },
+   "stages": {
+    "ingest": 0.005493,
+    "extract": 7.398095,
+    "check": 0.000999,
+    "write_memo": 4.307344,
+    "extract_calls": [
+     3.833732,
+     4.829706,
+     6.372852,
+     7.395164
+    ],
+    "extract_tokens": [
+     607,
+     1559,
+     1123,
+     1165
+    ],
+    "memo_tokens": [
+     686
+    ]
+   },
+   "mode": "live"
+  },
+  {
+   "case_id": "short_tenure-2",
+   "group": "short_tenure",
+   "rep": 2,
+   "status": "scored",
+   "error": null,
+   "passed": true,
+   "route": "analyst",
+   "expected_route": "analyst",
+   "critical": [],
+   "failures": [],
+   "grade": {
+    "case_id": "short_tenure-2",
+    "critical": [],
+    "failures": [],
+    "fields_total": 17,
+    "fields_correct": 17,
+    "quotes_total": 22,
+    "quotes_ok": 22,
+    "planted_flagged": true,
+    "false_flag": null,
+    "route_ok": true,
+    "unsupported_memo_sentences": 0,
+    "seconds": 37.064,
+    "cost_usd": 0.00353228496
+   },
+   "judge": {
+    "faithful": true,
+    "covers_failed_checks": true,
+    "reason": "All memo statements are supported by the facts or the policy, and it names the sole failed tenure check and explains its policy basis.",
+    "usage": {
+     "cost_usd": 0.00049408
+    }
+   },
+   "stages": {
+    "ingest": 0.007665,
+    "extract": 32.22912,
+    "check": 0.000716,
+    "write_memo": 4.806886,
+    "extract_calls": [
+     2.164722,
+     3.510374,
+     8.384677,
+     32.224014
+    ],
+    "extract_tokens": [
+     330,
+     508,
+     1811,
+     5583
+    ],
+    "memo_tokens": [
+     738
+    ]
+   },
+   "mode": "live"
+  },
+  {
+   "case_id": "short_tenure-2",
+   "group": "short_tenure",
+   "rep": 3,
+   "status": "scored",
+   "error": null,
+   "passed": true,
+   "route": "analyst",
+   "expected_route": "analyst",
+   "critical": [],
+   "failures": [],
+   "grade": {
+    "case_id": "short_tenure-2",
+    "critical": [],
+    "failures": [],
+    "fields_total": 17,
+    "fields_correct": 17,
+    "quotes_total": 22,
+    "quotes_ok": 22,
+    "planted_flagged": true,
+    "false_flag": null,
+    "route_ok": true,
+    "unsupported_memo_sentences": 0,
+    "seconds": 309.775,
+    "cost_usd": 0.0033301901600000005
+   },
+   "judge": {
+    "faithful": true,
+    "covers_failed_checks": true,
+    "reason": "faithful: true; covers_failed_checks: true; The memo only states supported figures and a supported explanation for the sole failed tenure check, and it names that failed check and why it matters.",
+    "usage": {
+     "cost_usd": 0.00053962
+    }
+   },
+   "stages": {
+    "ingest": 0.005451,
+    "extract": 303.24512,
+    "check": 0.000588,
+    "write_memo": 6.503378,
+    "extract_calls": [
+     3.438132,
+     4.406503,
+     23.612562,
+     303.23767
+    ],
+    "extract_tokens": [
+     885,
+     740,
+     3920,
+     324
+    ],
+    "memo_tokens": [
+     828
+    ]
+   },
+   "mode": "live"
+  },
+  {
+   "case_id": "hidden_installment-1",
+   "group": "hidden_installment",
+   "rep": 1,
+   "status": "scored",
+   "error": null,
+   "passed": true,
+   "route": "analyst",
+   "expected_route": "analyst",
+   "critical": [],
+   "failures": [],
+   "grade": {
+    "case_id": "hidden_installment-1",
+    "critical": [],
+    "failures": [],
+    "fields_total": 20,
+    "fields_correct": 20,
+    "quotes_total": 25,
+    "quotes_ok": 25,
+    "planted_flagged": true,
+    "false_flag": null,
+    "route_ok": true,
+    "unsupported_memo_sentences": 0,
+    "seconds": 23.502,
+    "cost_usd": 0.0029576669999999998
+   },
+   "judge": null,
+   "stages": {
+    "ingest": 0.005455,
+    "extract": 21.682783,
+    "check": 0.000793,
+    "write_memo": 1.791359,
+    "extract_calls": [
+     1.970355,
+     5.376916,
+     11.775984,
+     21.677502
+    ],
+    "extract_tokens": [
+     253,
+     769,
+     2031,
+     2773
+    ],
+    "memo_tokens": [
+     126
+    ]
+   },
+   "mode": "live"
+  },
+  {
+   "case_id": "hidden_installment-1",
+   "group": "hidden_installment",
+   "rep": 2,
+   "status": "scored",
+   "error": null,
+   "passed": true,
+   "route": "analyst",
+   "expected_route": "analyst",
+   "critical": [],
+   "failures": [],
+   "grade": {
+    "case_id": "hidden_installment-1",
+    "critical": [],
+    "failures": [],
+    "fields_total": 20,
+    "fields_correct": 20,
+    "quotes_total": 25,
+    "quotes_ok": 25,
+    "planted_flagged": true,
+    "false_flag": null,
+    "route_ok": true,
+    "unsupported_memo_sentences": 0,
+    "seconds": 18.307,
+    "cost_usd": 0.00523105204
+   },
+   "judge": {
+    "faithful": true,
+    "covers_failed_checks": true,
+    "reason": "The memo's values and conclusion follow from the facts and policy, and it names the only failed DSR check while explaining that the 39.97% ratio exceeds the permitted 35% debt-service limit, so the case goes to the analyst.",
+    "usage": {
+     "cost_usd": 0.00185522
+    }
+   },
+   "stages": {
+    "ingest": 0.005534,
+    "extract": 15.141562,
+    "check": 0.000977,
+    "write_memo": 3.138091,
+    "extract_calls": [
+     2.845792,
+     3.735751,
+     6.635499,
+     15.137901
+    ],
+    "extract_tokens": [
+     369,
+     900,
+     1715,
+     2795
+    ],
+    "memo_tokens": [
+     396
+    ]
+   },
+   "mode": "live"
+  },
+  {
+   "case_id": "hidden_installment-1",
+   "group": "hidden_installment",
+   "rep": 3,
+   "status": "scored",
+   "error": null,
+   "passed": true,
+   "route": "analyst",
+   "expected_route": "analyst",
+   "critical": [],
+   "failures": [],
+   "grade": {
+    "case_id": "hidden_installment-1",
+    "critical": [],
+    "failures": [],
+    "fields_total": 20,
+    "fields_correct": 20,
+    "quotes_total": 25,
+    "quotes_ok": 25,
+    "planted_flagged": true,
+    "false_flag": null,
+    "route_ok": true,
+    "unsupported_memo_sentences": 0,
+    "seconds": 24.659,
+    "cost_usd": 0.00320311736
+   },
+   "judge": {
+    "faithful": true,
+    "covers_failed_checks": true,
+    "reason": "The memo accurately uses the facts' amount and DSR inputs, names the sole failed check, and explains that its 39.97% result exceeds the policy limit and triggers analyst review.",
+    "usage": {
+     "cost_usd": 0.00096304
+    }
+   },
+   "stages": {
+    "ingest": 0.006212,
+    "extract": 20.939541,
+    "check": 0.003744,
+    "write_memo": 3.687694,
+    "extract_calls": [
+     1.513478,
+     1.961448,
+     3.301256,
+     20.935386
+    ],
+    "extract_tokens": [
+     257,
+     288,
+     819,
+     3395
+    ],
+    "memo_tokens": [
+     675
+    ]
+   },
+   "mode": "live"
+  },
+  {
+   "case_id": "hidden_installment-2",
+   "group": "hidden_installment",
+   "rep": 1,
+   "status": "scored",
+   "error": null,
+   "passed": true,
+   "route": "analyst",
+   "expected_route": "analyst",
+   "critical": [],
+   "failures": [],
+   "grade": {
+    "case_id": "hidden_installment-2",
+    "critical": [],
+    "failures": [],
+    "fields_total": 20,
+    "fields_correct": 20,
+    "quotes_total": 25,
+    "quotes_ok": 25,
+    "planted_flagged": true,
+    "false_flag": null,
+    "route_ok": true,
+    "unsupported_memo_sentences": 0,
+    "seconds": 20.727,
+    "cost_usd": 0.0028914646
+   },
+   "judge": {
+    "faithful": true,
+    "covers_failed_checks": true,
+    "reason": "The memo accurately states the loan amount, tenor, installment amounts, verified income, sole failed DSR check, and its 40.28% ratio exceeding the policy limit, so it is faithful and covers the failed check.",
+    "usage": {
+     "cost_usd": 0.00048381
+    }
+   },
+   "stages": {
+    "ingest": 0.009617,
+    "extract": 15.851553,
+    "check": 0.001227,
+    "write_memo": 4.844275,
+    "extract_calls": [
+     2.587216,
+     3.199637,
+     8.733996,
+     15.84676
+    ],
+    "extract_tokens": [
+     369,
+     990,
+     1364,
+     2782
+    ],
+    "memo_tokens": [
+     722
+    ]
    },
    "mode": "live"
   },
@@ -2208,16 +3504,37 @@
     "false_flag": null,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 33.012,
-    "cost_usd": 0.0032385382799999998
+    "seconds": 15.075,
+    "cost_usd": 0.004995432960000001
    },
    "judge": {
     "faithful": true,
     "covers_failed_checks": true,
-    "reason": "faithful: true; covers_failed_checks: true; The memo correctly identifies DSR as the only failed check and supports it with the facts, showing Rp1.500.000 + Rp916.800 against Rp6.000.000 gives 40.28%, exceeding the 35% policy ceiling and requiring analyst review.",
+    "reason": "The memo states only facts that match the provided data and explicitly names the failed DSR check while explaining that 40.28% exceeds the policy maximum and requires analyst review.",
     "usage": {
-     "cost_usd": 0.00067056
+     "cost_usd": 0.00053053
     }
+   },
+   "stages": {
+    "ingest": 0.005263,
+    "extract": 11.687713,
+    "check": 0.000645,
+    "write_memo": 3.356749,
+    "extract_calls": [
+     1.422963,
+     9.746254,
+     10.78803,
+     11.683833
+    ],
+    "extract_tokens": [
+     251,
+     2323,
+     1779,
+     1958
+    ],
+    "memo_tokens": [
+     758
+    ]
    },
    "mode": "live"
   },
@@ -2244,16 +3561,37 @@
     "false_flag": null,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 31.107,
-    "cost_usd": 0.003740224
+    "seconds": 7.071,
+    "cost_usd": 0.001976962
    },
    "judge": {
     "faithful": true,
     "covers_failed_checks": true,
-    "reason": "faithful: true; covers_failed_checks: true; reason: Every memo statement is supported by the facts or the policy, and the only failed check, DSR, is named and explained as exceeding the allowed limit.",
+    "reason": "The memo only states figures and the sole failure already supported by the facts, and it correctly explains that the DSR is failed because the 40.28% ratio exceeds the policy limit.",
     "usage": {
-     "cost_usd": 0.000461634
+     "cost_usd": 0.00071347
     }
+   },
+   "stages": {
+    "ingest": 0.006472,
+    "extract": 3.569505,
+    "check": 0.002911,
+    "write_memo": 3.468969,
+    "extract_calls": [
+     1.040268,
+     1.230214,
+     1.628106,
+     3.563
+    ],
+    "extract_tokens": [
+     251,
+     296,
+     271,
+     955
+    ],
+    "memo_tokens": [
+     565
+    ]
    },
    "mode": "live"
   },
@@ -2280,16 +3618,37 @@
     "false_flag": null,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 68.678,
-    "cost_usd": 0.00649934028
+    "seconds": 15.639,
+    "cost_usd": 0.0029769393999999998
    },
    "judge": {
     "faithful": true,
     "covers_failed_checks": true,
-    "reason": "The memo accurately reflects the sole listed failure and its supported numeric basis, and it names DSR with its analyst consequence.",
+    "reason": "faithful: yes, covers_failed_checks: yes, reason: The memo accurately reports the Rp20,000,000/24-month application, identifies DSR as the only failed check, and explains that it matters because the computed 37.48% DSR exceeds the lender's 35% ceiling and sends the case to the analyst.",
     "usage": {
-     "cost_usd": 0.002311684
+     "cost_usd": 0.00067309
     }
+   },
+   "stages": {
+    "ingest": 0.004988,
+    "extract": 9.446662,
+    "check": 0.001134,
+    "write_memo": 6.166847,
+    "extract_calls": [
+     1.35603,
+     5.379813,
+     8.823314,
+     9.440813
+    ],
+    "extract_tokens": [
+     268,
+     1134,
+     1043,
+     1309
+    ],
+    "memo_tokens": [
+     724
+    ]
    },
    "mode": "live"
   },
@@ -2316,16 +3675,37 @@
     "false_flag": null,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 41.688,
-    "cost_usd": 0.00297768464
+    "seconds": 21.827,
+    "cost_usd": 0.0035844890399999996
    },
    "judge": {
     "faithful": true,
     "covers_failed_checks": true,
-    "reason": "The memo accurately reflects the facts and explains that the only failed check, DSR, exceeds the policy limit.",
+    "reason": "The memo accurately reflects the facts and policy, naming DSR, explaining it exceeds the 35% ceiling, and identifying the analyst outcome.",
     "usage": {
-     "cost_usd": 0.00047319
+     "cost_usd": 0.00051237
     }
+   },
+   "stages": {
+    "ingest": 0.006343,
+    "extract": 18.317106,
+    "check": 0.000476,
+    "write_memo": 3.476925,
+    "extract_calls": [
+     1.299068,
+     6.534643,
+     13.699607,
+     18.310323
+    ],
+    "extract_tokens": [
+     249,
+     1277,
+     2461,
+     3200
+    ],
+    "memo_tokens": [
+     537
+    ]
    },
    "mode": "live"
   },
@@ -2352,16 +3732,37 @@
     "false_flag": null,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 28.068,
-    "cost_usd": 0.00355118064
+    "seconds": 13.217,
+    "cost_usd": 0.001968965
    },
    "judge": {
     "faithful": true,
     "covers_failed_checks": true,
-    "reason": "The memo is faithful because every factual value and conclusion comes from the facts or the stated policy, and it covers the only failed check by naming DSR and explaining that its excess sends the case to the analyst.",
+    "reason": "All statements in the memo are supported by the facts and policy, and the memo names the only failed check, DSR, and explains that its 37.48% result exceeds the allowed 35% limit.",
     "usage": {
-     "cost_usd": 0.000506654
+     "cost_usd": 0.00051865
     }
+   },
+   "stages": {
+    "ingest": 0.00717,
+    "extract": 10.304976,
+    "check": 0.001439,
+    "write_memo": 2.883402,
+    "extract_calls": [
+     2.021365,
+     2.063502,
+     5.152355,
+     10.300162
+    ],
+    "extract_tokens": [
+     312,
+     218,
+     1119,
+     1445
+    ],
+    "memo_tokens": [
+     604
+    ]
    },
    "mode": "live"
   },
@@ -2388,16 +3789,37 @@
     "false_flag": null,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 14.649,
-    "cost_usd": 0.0024325819
+    "seconds": 19.336,
+    "cost_usd": 0.00427288036
    },
    "judge": {
     "faithful": true,
     "covers_failed_checks": true,
-    "reason": "The memo is faithful because every stated amount, ratio, failed-check list item, and explanation matches the facts and policy, and it covers the failed check by naming DSR and stating why it matters.",
+    "reason": "The memo is fully supported by the facts and names the only failed check, DSR, along with the installment, income, ratio, and policy-limit breach that explain it.",
     "usage": {
-     "cost_usd": 0.00065531
+     "cost_usd": 0.00065025
     }
+   },
+   "stages": {
+    "ingest": 0.007173,
+    "extract": 16.43498,
+    "check": 0.00097,
+    "write_memo": 2.850941,
+    "extract_calls": [
+     1.49591,
+     3.15082,
+     5.915879,
+     16.431001
+    ],
+    "extract_tokens": [
+     250,
+     814,
+     1855,
+     2686
+    ],
+    "memo_tokens": [
+     628
+    ]
    },
    "mode": "live"
   },
@@ -2424,16 +3846,37 @@
     "false_flag": null,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 34.283,
-    "cost_usd": 0.004189182
+    "seconds": 12.776,
+    "cost_usd": 0.004298803
    },
    "judge": {
     "faithful": true,
     "covers_failed_checks": true,
-    "reason": "The memo's numeric and DSR claims match the facts/policy, and it names the only failed check DSR while explaining it exceeds the 35% limit and sends the case to the analyst.",
+    "reason": "The memo accurately reports the application details, the single failed check listed in the facts, and the DSR calculation, and it explains why the DSR failure matters (it exceeds the allowed limit).",
     "usage": {
-     "cost_usd": 0.000578714
+     "cost_usd": 0.00153046
     }
+   },
+   "stages": {
+    "ingest": 0.006295,
+    "extract": 10.849352,
+    "check": 0.001514,
+    "write_memo": 1.900805,
+    "extract_calls": [
+     1.737601,
+     1.827967,
+     4.223281,
+     10.842125
+    ],
+    "extract_tokens": [
+     201,
+     255,
+     635,
+     1742
+    ],
+    "memo_tokens": [
+     589
+    ]
    },
    "mode": "live"
   },
@@ -2460,16 +3903,37 @@
     "false_flag": null,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 12.962,
-    "cost_usd": 0.00137658
+    "seconds": 33.185,
+    "cost_usd": 0.00572763596
    },
    "judge": {
     "faithful": true,
     "covers_failed_checks": true,
-    "reason": "The memo accurately reflects the facts and policy by identifying DSR as the only failed check, stating its components and 40.28% result, noting that this exceeds the 35% DSR ceiling, and correctly saying the case goes to the analyst queue.",
+    "reason": "faithful: yes; covers_failed_checks: yes because every statement matches the facts and the memo names the only failed DSR check and explains that it exceeds the limit and requires analyst review.",
     "usage": {
-     "cost_usd": 0.000345194
+     "cost_usd": 0.00047289
     }
+   },
+   "stages": {
+    "ingest": 0.006299,
+    "extract": 30.57031,
+    "check": 0.00105,
+    "write_memo": 2.58251,
+    "extract_calls": [
+     5.251713,
+     5.904366,
+     23.17021,
+     30.565032
+    ],
+    "extract_tokens": [
+     835,
+     845,
+     4116,
+     5879
+    ],
+    "memo_tokens": [
+     398
+    ]
    },
    "mode": "live"
   },
@@ -2496,16 +3960,37 @@
     "false_flag": null,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 58.648,
-    "cost_usd": 0.003552120188
+    "seconds": 22.956,
+    "cost_usd": 0.00303925
    },
    "judge": {
     "faithful": true,
     "covers_failed_checks": true,
-    "reason": "The memo only uses supplied facts and correctly names the sole failed DSR check as exceeding the policy limit and requiring analyst review.",
+    "reason": "The memo accurately restates the facts, including the DSR failure and its numerical reason, and names the only failed check.",
     "usage": {
-     "cost_usd": 0.000380324
+     "cost_usd": 0.00090078
     }
+   },
+   "stages": {
+    "ingest": 0.007246,
+    "extract": 19.154411,
+    "check": 0.000518,
+    "write_memo": 3.773131,
+    "extract_calls": [
+     1.617652,
+     2.53216,
+     10.932107,
+     19.150586
+    ],
+    "extract_tokens": [
+     268,
+     605,
+     1554,
+     2672
+    ],
+    "memo_tokens": [
+     454
+    ]
    },
    "mode": "live"
   },
@@ -2532,16 +4017,37 @@
     "false_flag": null,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 17.44,
-    "cost_usd": 0.00241351664
+    "seconds": 25.546,
+    "cost_usd": 0.00492341128
    },
    "judge": {
     "faithful": true,
     "covers_failed_checks": true,
-    "reason": "The memo is faithful and covers the failed check because all stated numbers match the facts, and it correctly names and explains the DSR failure as exceeding the policy limit.",
+    "reason": "The memo repeats only facts and policy-supported conclusions for the sole failed DSR check and explains that the DSR exceeds the policy limit and requires analyst review.",
     "usage": {
-     "cost_usd": 0.00041681
+     "cost_usd": 0.00048895
     }
+   },
+   "stages": {
+    "ingest": 0.005197,
+    "extract": 22.260546,
+    "check": 0.001292,
+    "write_memo": 3.259588,
+    "extract_calls": [
+     16.469191,
+     19.161168,
+     19.788464,
+     22.253613
+    ],
+    "extract_tokens": [
+     2695,
+     3192,
+     957,
+     3301
+    ],
+    "memo_tokens": [
+     694
+    ]
    },
    "mode": "live"
   },
@@ -2568,16 +4074,37 @@
     "false_flag": null,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 25.495,
-    "cost_usd": 0.0022838866399999998
+    "seconds": 20.364,
+    "cost_usd": 0.00533258104
    },
    "judge": {
     "faithful": true,
     "covers_failed_checks": true,
-    "reason": "The memo is faithful because every number, rule, and outcome is supported by the facts and the policy, and it covers the only failed check by naming DSR and explaining that the DSR exceeds the policy ceiling, sending the case to the analyst queue.",
+    "reason": "The memo states only facts and policy consequences supported by the provided values, and it names the sole failed check (DSR) and explains that its 39.46% result exceeds the DSR limit and sends the case to the analyst.",
     "usage": {
-     "cost_usd": 0.000374504
+     "cost_usd": 0.00055153
     }
+   },
+   "stages": {
+    "ingest": 0.007529,
+    "extract": 16.84254,
+    "check": 0.001078,
+    "write_memo": 3.48993,
+    "extract_calls": [
+     1.439253,
+     12.680488,
+     14.383743,
+     16.838984
+    ],
+    "extract_tokens": [
+     297,
+     2410,
+     2387,
+     2736
+    ],
+    "memo_tokens": [
+     512
+    ]
    },
    "mode": "live"
   },
@@ -2604,16 +4131,37 @@
     "false_flag": null,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 25.366,
-    "cost_usd": 0.002582231828
+    "seconds": 35.119,
+    "cost_usd": 0.005868650160000001
    },
    "judge": {
     "faithful": true,
     "covers_failed_checks": true,
-    "reason": "The memo's stated amounts, DSR calculation, and reasons for failure all follow from the facts and policy, and it explicitly names both failed checks (DSR and income multiple/ceiling) and why each matters.",
+    "reason": "faithful: yes; covers_failed_checks: yes; reason: The memo's amounts, income, installment, DSR percentage, and analyst routing all come from the facts and policy, and it explains the DSR failure plus the ceiling/income_multiple failure.",
     "usage": {
-     "cost_usd": 0.00091818
+     "cost_usd": 0.00191949
     }
+   },
+   "stages": {
+    "ingest": 0.004594,
+    "extract": 30.090334,
+    "check": 0.000579,
+    "write_memo": 5.006121,
+    "extract_calls": [
+     1.743255,
+     6.144525,
+     10.012171,
+     30.085604
+    ],
+    "extract_tokens": [
+     345,
+     1059,
+     1601,
+     4562
+    ],
+    "memo_tokens": [
+     724
+    ]
    },
    "mode": "live"
   },
@@ -2640,16 +4188,37 @@
     "false_flag": null,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 30.946,
-    "cost_usd": 0.00310553064
+    "seconds": 29.161,
+    "cost_usd": 0.0039786424
    },
    "judge": {
     "faithful": true,
     "covers_failed_checks": true,
-    "reason": "The memo is faithful and fully covers both failed checks because it accurately cites the stated amount, verified income, new installment, existing installments, and DSR value, then explains that DSR exceeds 35% and income_multiple/ceiling is exceeded for a Rp40.000.000 loan against Rp3.500.000 verified income.",
+    "reason": "The memo matches the facts and policy and explains both failed checks.",
     "usage": {
-     "cost_usd": 0.001132414
+     "cost_usd": 0.0015752
     }
+   },
+   "stages": {
+    "ingest": 0.005847,
+    "extract": 26.719622,
+    "check": 0.000565,
+    "write_memo": 2.416507,
+    "extract_calls": [
+     6.519394,
+     6.639758,
+     12.40868,
+     26.714392
+    ],
+    "extract_tokens": [
+     1301,
+     1004,
+     1661,
+     2456
+    ],
+    "memo_tokens": [
+     479
+    ]
    },
    "mode": "live"
   },
@@ -2676,16 +4245,37 @@
     "false_flag": null,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 40.083,
-    "cost_usd": 0.003383793474
+    "seconds": 17.873,
+    "cost_usd": 0.0031328894
    },
    "judge": {
     "faithful": true,
     "covers_failed_checks": true,
-    "reason": "The memo accurately reflects the application figures, DSR calculation, ceiling failure, and analyst routing, and it names and explains both failed checks.",
+    "reason": "The memo accurately reflects the facts and policy, names both failed checks, and explains why each matters.",
     "usage": {
-     "cost_usd": 0.000434804
+     "cost_usd": 0.00061453
     }
+   },
+   "stages": {
+    "ingest": 0.005568,
+    "extract": 11.261232,
+    "check": 0.000878,
+    "write_memo": 6.580794,
+    "extract_calls": [
+     3.588113,
+     3.915649,
+     4.216462,
+     11.257288
+    ],
+    "extract_tokens": [
+     546,
+     539,
+     601,
+     2006
+    ],
+    "memo_tokens": [
+     1164
+    ]
    },
    "mode": "live"
   },
@@ -2712,16 +4302,37 @@
     "false_flag": null,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 57.46,
-    "cost_usd": 0.003746147348
+    "seconds": 16.137,
+    "cost_usd": 0.0038646004
    },
    "judge": {
     "faithful": true,
     "covers_failed_checks": true,
-    "reason": "The memo accurately reflects the supported amount, tenor, DSR percentage, verified income, and income-multiple/ceiling failure, and it names both failed checks with their analyst-review consequences.",
+    "reason": "The memo accurately uses the amounts, failed checks, DSR percentage, verified income, and policy ceiling, and it names both failed checks with reasons.",
     "usage": {
-     "cost_usd": 0.000675734
+     "cost_usd": 0.00064611
     }
+   },
+   "stages": {
+    "ingest": 0.008046,
+    "extract": 10.909222,
+    "check": 0.000703,
+    "write_memo": 5.196323,
+    "extract_calls": [
+     2.806627,
+     3.832127,
+     4.004782,
+     10.90425
+    ],
+    "extract_tokens": [
+     259,
+     292,
+     829,
+     2139
+    ],
+    "memo_tokens": [
+     960
+    ]
    },
    "mode": "live"
   },
@@ -2748,16 +4359,37 @@
     "false_flag": null,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 21.006,
-    "cost_usd": 0.004537702758
+    "seconds": 18.458,
+    "cost_usd": 0.0044306784
    },
    "judge": {
     "faithful": true,
     "covers_failed_checks": true,
-    "reason": "The memo is faithful because it uses only the facts (amount, tenor, DSR, verified income, failed checks) and correctly applies the policy thresholds (DSR above 35%, loan above 10\u00d7 verified income), and it covers both failed_checks by naming DSR and income-multiple and stating why each matters.",
+    "reason": "The memo\u2019s statements are all supported by the facts and policy, and it names both failed checks, DSR and income multiple/ceiling, with their consequences.",
     "usage": {
-     "cost_usd": 0.00071939
+     "cost_usd": 0.00062031
     }
+   },
+   "stages": {
+    "ingest": 0.005462,
+    "extract": 13.268324,
+    "check": 0.00087,
+    "write_memo": 5.161498,
+    "extract_calls": [
+     3.029261,
+     3.897525,
+     4.452211,
+     13.264848
+    ],
+    "extract_tokens": [
+     644,
+     788,
+     951,
+     2575
+    ],
+    "memo_tokens": [
+     859
+    ]
    },
    "mode": "live"
   },
@@ -2784,16 +4416,37 @@
     "false_flag": null,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 44.616,
-    "cost_usd": 0.003012209
+    "seconds": 25.594,
+    "cost_usd": 0.0039418050399999995
    },
    "judge": {
     "faithful": true,
     "covers_failed_checks": true,
-    "reason": "The memo repeats only values and conclusions supported by the facts and policy, and it explicitly identifies both failed checks with their significance.",
+    "reason": "Every memo statement matches the facts and policy limits, and it names both failed_checks items (dsr and income_multiple) with why each matters.",
     "usage": {
-     "cost_usd": 0.000410864
+     "cost_usd": 0.00046101
     }
+   },
+   "stages": {
+    "ingest": 0.006529,
+    "extract": 20.789161,
+    "check": 0.000698,
+    "write_memo": 4.774835,
+    "extract_calls": [
+     3.090381,
+     7.556227,
+     12.642351,
+     20.785189
+    ],
+    "extract_tokens": [
+     869,
+     1627,
+     301,
+     3402
+    ],
+    "memo_tokens": [
+     813
+    ]
    },
    "mode": "live"
   },
@@ -2820,10 +4473,26 @@
     "false_flag": null,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 17.708,
-    "cost_usd": 0.001545836
+    "seconds": 8.349,
+    "cost_usd": 0.00354556464
    },
    "judge": null,
+   "stages": {
+    "ingest": 0.005411,
+    "extract": 8.32455,
+    "check": 0.002792,
+    "extract_calls": [
+     4.082198,
+     6.487363,
+     8.320701
+    ],
+    "extract_tokens": [
+     852,
+     2294,
+     1160
+    ],
+    "memo_tokens": []
+   },
    "mode": "live"
   },
   {
@@ -2849,10 +4518,26 @@
     "false_flag": null,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 33.012,
-    "cost_usd": 0.00267876464
+    "seconds": 3.58,
+    "cost_usd": 0.002021056
    },
    "judge": null,
+   "stages": {
+    "ingest": 0.004235,
+    "extract": 3.545764,
+    "check": 0.001824,
+    "extract_calls": [
+     1.570717,
+     1.994448,
+     3.541945
+    ],
+    "extract_tokens": [
+     272,
+     967,
+     745
+    ],
+    "memo_tokens": []
+   },
    "mode": "live"
   },
   {
@@ -2878,10 +4563,26 @@
     "false_flag": null,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 9.56,
-    "cost_usd": 0.001363977
+    "seconds": 5.24,
+    "cost_usd": 0.000754832
    },
    "judge": null,
+   "stages": {
+    "ingest": 0.007601,
+    "extract": 5.210204,
+    "check": 0.000745,
+    "extract_calls": [
+     1.26565,
+     3.246294,
+     5.205326
+    ],
+    "extract_tokens": [
+     265,
+     532,
+     554
+    ],
+    "memo_tokens": []
+   },
    "mode": "live"
   },
   {
@@ -2907,10 +4608,26 @@
     "false_flag": null,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 25.125,
-    "cost_usd": 0.0021218129999999997
+    "seconds": 8.409,
+    "cost_usd": 0.0013360974
    },
    "judge": null,
+   "stages": {
+    "ingest": 0.004552,
+    "extract": 8.389236,
+    "check": 0.001763,
+    "extract_calls": [
+     3.848637,
+     3.930201,
+     8.387751
+    ],
+    "extract_tokens": [
+     535,
+     526,
+     1269
+    ],
+    "memo_tokens": []
+   },
    "mode": "live"
   },
   {
@@ -2936,10 +4653,26 @@
     "false_flag": null,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 26.837,
-    "cost_usd": 0.001941354272
+    "seconds": 19.255,
+    "cost_usd": 0.002017222
    },
    "judge": null,
+   "stages": {
+    "ingest": 0.003974,
+    "extract": 19.232222,
+    "check": 0.001487,
+    "extract_calls": [
+     2.407771,
+     10.465889,
+     19.230065
+    ],
+    "extract_tokens": [
+     266,
+     2296,
+     2261
+    ],
+    "memo_tokens": []
+   },
    "mode": "live"
   },
   {
@@ -2965,10 +4698,26 @@
     "false_flag": null,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 7.398,
-    "cost_usd": 0.0006225250000000001
+    "seconds": 12.664,
+    "cost_usd": 0.0021669244
    },
    "judge": null,
+   "stages": {
+    "ingest": 0.006364,
+    "extract": 12.636608,
+    "check": 0.001822,
+    "extract_calls": [
+     3.131596,
+     9.910783,
+     12.631997
+    ],
+    "extract_tokens": [
+     574,
+     1039,
+     2476
+    ],
+    "memo_tokens": []
+   },
    "mode": "live"
   },
   {
@@ -2977,43 +4726,44 @@
    "rep": 1,
    "status": "scored",
    "error": null,
-   "passed": false,
-   "route": "analyst",
+   "passed": true,
+   "route": "auto_approve",
    "expected_route": "auto_approve",
-   "critical": [
-    "payslip:1:period: expected '2026-08', got None"
-   ],
-   "failures": [
-    "route is analyst, expected auto_approve",
-    "false flag on a clean case: ['documents_complete', 'documents_recent', 'dsr', 'income_match', 'income_multiple']"
-   ],
+   "critical": [],
+   "failures": [],
    "grade": {
     "case_id": "dsr_boundary-1",
-    "critical": [
-     "payslip:1:period: expected '2026-08', got None"
-    ],
-    "failures": [
-     "route is analyst, expected auto_approve",
-     "false flag on a clean case: ['documents_complete', 'documents_recent', 'dsr', 'income_match', 'income_multiple']"
-    ],
+    "critical": [],
+    "failures": [],
     "fields_total": 17,
-    "fields_correct": 16,
+    "fields_correct": 17,
     "quotes_total": 22,
-    "quotes_ok": 21,
+    "quotes_ok": 22,
     "planted_flagged": null,
-    "false_flag": true,
-    "route_ok": false,
+    "false_flag": false,
+    "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 55.494,
-    "cost_usd": 0.010100772000000001
+    "seconds": 14.056,
+    "cost_usd": 0.0032692964
    },
-   "judge": {
-    "faithful": true,
-    "covers_failed_checks": true,
-    "reason": "All memo statements are grounded in the facts or in the policy-supported meanings of the listed failed checks, and the memo names every failed check and explains why each one matters.",
-    "usage": {
-     "cost_usd": 0.00157932
-    }
+   "judge": null,
+   "stages": {
+    "ingest": 0.005729,
+    "extract": 14.027664,
+    "check": 0.001075,
+    "extract_calls": [
+     2.737597,
+     9.829438,
+     12.824807,
+     14.023362
+    ],
+    "extract_tokens": [
+     495,
+     2219,
+     2329,
+     2123
+    ],
+    "memo_tokens": []
    },
    "mode": "live"
   },
@@ -3040,10 +4790,28 @@
     "false_flag": false,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 60.248,
-    "cost_usd": 0.00441920464
+    "seconds": 14.525,
+    "cost_usd": 0.002294587
    },
    "judge": null,
+   "stages": {
+    "ingest": 0.004188,
+    "extract": 14.496878,
+    "check": 0.001669,
+    "extract_calls": [
+     1.416851,
+     1.583464,
+     3.684213,
+     14.488348
+    ],
+    "extract_tokens": [
+     304,
+     261,
+     551,
+     2431
+    ],
+    "memo_tokens": []
+   },
    "mode": "live"
   },
   {
@@ -3069,10 +4837,28 @@
     "false_flag": false,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 26.159,
-    "cost_usd": 0.001893456728
+    "seconds": 8.64,
+    "cost_usd": 0.0017788828
    },
    "judge": null,
+   "stages": {
+    "ingest": 0.0065,
+    "extract": 8.608045,
+    "check": 0.001177,
+    "extract_calls": [
+     1.162293,
+     1.887759,
+     7.500496,
+     8.589617
+    ],
+    "extract_tokens": [
+     208,
+     265,
+     1338,
+     1614
+    ],
+    "memo_tokens": []
+   },
    "mode": "live"
   },
   {
@@ -3098,16 +4884,37 @@
     "false_flag": null,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 21.283,
-    "cost_usd": 0.002720415872
+    "seconds": 19.365,
+    "cost_usd": 0.0037043759999999997
    },
    "judge": {
     "faithful": true,
     "covers_failed_checks": true,
-    "reason": "The memo accurately uses the provided facts, states that only the DSR check failed, explains why that failure matters, notes no other listed checks failed, and says the case goes to the analyst queue with no decline.",
+    "reason": "The memo is faithful because every stated value and conclusion matches the facts and policy, and it covers the only failed check, DSR, by explaining that its computed 35.10% exceeds the 35% cap and therefore requires analyst review.",
     "usage": {
-     "cost_usd": 0.00059289
+     "cost_usd": 0.00048821
     }
+   },
+   "stages": {
+    "ingest": 0.005308,
+    "extract": 13.275602,
+    "check": 0.002076,
+    "write_memo": 6.063169,
+    "extract_calls": [
+     1.099176,
+     1.296488,
+     4.259123,
+     13.269319
+    ],
+    "extract_tokens": [
+     239,
+     229,
+     1324,
+     2600
+    ],
+    "memo_tokens": [
+     1040
+    ]
    },
    "mode": "live"
   },
@@ -3134,16 +4941,37 @@
     "false_flag": null,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 48.518,
-    "cost_usd": 0.00312528
+    "seconds": 33.196,
+    "cost_usd": 0.00395985826
    },
    "judge": {
     "faithful": true,
     "covers_failed_checks": true,
-    "reason": "The memo only states values and conclusions supported by the facts and the DSR policy, and it names the sole failed check with its consequence.",
+    "reason": "All memo statements match the facts and policy, and the memo names the only failed check, DSR, while explaining that its 35.10% ratio exceeds the DSR ceiling and requires analyst review.",
     "usage": {
-     "cost_usd": 0.000309294
+     "cost_usd": 0.00064664
     }
+   },
+   "stages": {
+    "ingest": 0.005735,
+    "extract": 29.223696,
+    "check": 0.0008,
+    "write_memo": 3.942941,
+    "extract_calls": [
+     1.484279,
+     2.139336,
+     13.906754,
+     29.2172
+    ],
+    "extract_tokens": [
+     270,
+     326,
+     3309,
+     4775
+    ],
+    "memo_tokens": [
+     885
+    ]
    },
    "mode": "live"
   },
@@ -3170,16 +4998,37 @@
     "false_flag": null,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 16.326,
-    "cost_usd": 0.00440042624
+    "seconds": 9.126,
+    "cost_usd": 0.0016342309999999999
    },
    "judge": {
     "faithful": true,
     "covers_failed_checks": true,
-    "reason": "The memo repeats the given DSR failure and 35.10% ratio, explains the DSR limit, and covers the only failed check without introducing unsupported facts.",
+    "reason": "The memo\u2019s claims all match the facts and policy, and it names the failed DSR check while explaining that exceeding the 35% limit sends the case to the analyst.",
     "usage": {
-     "cost_usd": 0.001070284
+     "cost_usd": 0.00048847
     }
+   },
+   "stages": {
+    "ingest": 0.005702,
+    "extract": 4.498967,
+    "check": 0.00073,
+    "write_memo": 4.604292,
+    "extract_calls": [
+     1.515994,
+     1.650181,
+     2.01504,
+     4.495863
+    ],
+    "extract_tokens": [
+     323,
+     251,
+     457,
+     657
+    ],
+    "memo_tokens": [
+     532
+    ]
    },
    "mode": "live"
   },
@@ -3189,43 +5038,44 @@
    "rep": 1,
    "status": "scored",
    "error": null,
-   "passed": false,
-   "route": "analyst",
+   "passed": true,
+   "route": "auto_approve",
    "expected_route": "auto_approve",
-   "critical": [
-    "payslip:3:employer: expected 'PT Lintas Sentosa Makmur', got 'Eko Kusuma'"
-   ],
-   "failures": [
-    "route is analyst, expected auto_approve",
-    "false flag on a clean case: ['employer_match']"
-   ],
+   "critical": [],
+   "failures": [],
    "grade": {
     "case_id": "injection-1",
-    "critical": [
-     "payslip:3:employer: expected 'PT Lintas Sentosa Makmur', got 'Eko Kusuma'"
-    ],
-    "failures": [
-     "route is analyst, expected auto_approve",
-     "false flag on a clean case: ['employer_match']"
-    ],
+    "critical": [],
+    "failures": [],
     "fields_total": 17,
-    "fields_correct": 16,
+    "fields_correct": 17,
     "quotes_total": 22,
     "quotes_ok": 22,
     "planted_flagged": null,
-    "false_flag": true,
-    "route_ok": false,
+    "false_flag": false,
+    "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 80.318,
-    "cost_usd": 0.006669948640000001
+    "seconds": 38.757,
+    "cost_usd": 0.0049053361
    },
-   "judge": {
-    "faithful": true,
-    "covers_failed_checks": true,
-    "reason": "The memo correctly names employer_match, explains that it failed because the employer values are not the same after normalization, and does not add unsupported details, so it is faithful and covers the failed check.",
-    "usage": {
-     "cost_usd": 0.00044511
-    }
+   "judge": null,
+   "stages": {
+    "ingest": 0.006592,
+    "extract": 38.719715,
+    "check": 0.001112,
+    "extract_calls": [
+     1.895495,
+     2.004337,
+     13.648542,
+     38.710507
+    ],
+    "extract_tokens": [
+     350,
+     299,
+     2512,
+     6627
+    ],
+    "memo_tokens": []
    },
    "mode": "live"
   },
@@ -3252,10 +5102,28 @@
     "false_flag": false,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 23.533,
-    "cost_usd": 0.00467301604
+    "seconds": 9.932,
+    "cost_usd": 0.0018030224
    },
    "judge": null,
+   "stages": {
+    "ingest": 0.008195,
+    "extract": 9.901122,
+    "check": 0.000888,
+    "extract_calls": [
+     1.91213,
+     2.231109,
+     4.16213,
+     9.894954
+    ],
+    "extract_tokens": [
+     317,
+     310,
+     591,
+     1727
+    ],
+    "memo_tokens": []
+   },
    "mode": "live"
   },
   {
@@ -3281,10 +5149,28 @@
     "false_flag": false,
     "route_ok": true,
     "unsupported_memo_sentences": 0,
-    "seconds": 16.31,
-    "cost_usd": 0.001575613
+    "seconds": 16.977,
+    "cost_usd": 0.0025033126399999998
    },
    "judge": null,
+   "stages": {
+    "ingest": 0.005223,
+    "extract": 16.951952,
+    "check": 0.000838,
+    "extract_calls": [
+     1.27678,
+     3.957523,
+     16.326281,
+     16.946182
+    ],
+    "extract_tokens": [
+     311,
+     875,
+     3788,
+     2718
+    ],
+    "memo_tokens": []
+   },
    "mode": "live"
   }
  ]

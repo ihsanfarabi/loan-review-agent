@@ -4,6 +4,7 @@ import json
 import os
 
 import httpx
+from opentelemetry.trace import SpanKind, Status, StatusCode
 from pydantic import BaseModel
 
 from loan_agent.model import (
@@ -17,6 +18,7 @@ from loan_agent.model import (
     ModelUnavailable,
     ask_twice,
 )
+from loan_agent.telemetry import record_usage, tracer
 
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 USER_AGENT = "loan-review-agent/0.1"
@@ -42,7 +44,7 @@ class ChatCompletions:
         except httpx.HTTPStatusError as error:
             status = error.response.status_code
             if status in (401, 403):
-                raise ModelUnavailable(CREDENTIALS) from error
+                raise ModelUnavailable(f"{CREDENTIALS} (HTTP {status}{_detail(error.response)})") from error
             if status == 402:
                 raise ModelUnavailable(NEEDS_CREDIT) from error
             raise ModelUnavailable(f"{UNAVAILABLE} (HTTP {status}{_detail(error.response)})") from error
@@ -55,24 +57,44 @@ class ChatCompletions:
     def ask(self, model: str, system: str, content: str, name: str, schema: dict) -> tuple[str | None, dict, str | None]:
         """One request. Returns (answer text or None, usage, finish_reason)."""
         json_schema = {"name": name, "schema": schema} | ({"strict": True} if self.strict else {})
-        data = self._post(
-            {
-                "model": model,
-                "max_tokens": 16000,
-                "messages": [{"role": "system", "content": system}, {"role": "user", "content": content}],
-                "response_format": {"type": "json_schema", "json_schema": json_schema},
-                **self.extra,
-            }
-        )
-        usage = data.get("usage") or {}
-        input_tokens, output_tokens = usage.get("prompt_tokens") or 0, usage.get("completion_tokens") or 0
-        cost = usage.get("cost") or 0.0
-        try:
-            choice = data["choices"][0]
-            answer, finish = choice["message"]["content"], choice.get("finish_reason")
-        except (KeyError, IndexError, TypeError):
-            answer, finish = None, None
-        return answer, {"cost_usd": cost, "input_tokens": input_tokens, "output_tokens": output_tokens}, finish
+        attributes = {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": model,
+            "server.address": httpx.URL(self.url).host,
+        }
+        with tracer.start_as_current_span(
+            f"chat {model}",
+            kind=SpanKind.CLIENT,
+            attributes=attributes,
+            record_exception=False,
+            set_status_on_exception=False,
+        ) as span:
+            try:
+                data = self._post(
+                    {
+                        "model": model,
+                        "max_tokens": 16000,
+                        "messages": [{"role": "system", "content": system}, {"role": "user", "content": content}],
+                        "response_format": {"type": "json_schema", "json_schema": json_schema},
+                        **self.extra,
+                    }
+                )
+            except ModelUnavailable as error:
+                span.set_status(Status(StatusCode.ERROR, error.message))
+                raise
+            usage = data.get("usage") or {}
+            input_tokens, output_tokens = usage.get("prompt_tokens") or 0, usage.get("completion_tokens") or 0
+            cost = usage.get("cost") or 0.0
+            try:
+                choice = data["choices"][0]
+                answer, finish = choice["message"]["content"], choice.get("finish_reason")
+            except (KeyError, IndexError, TypeError):
+                answer, finish = None, None
+            usage = {"cost_usd": cost, "input_tokens": input_tokens, "output_tokens": output_tokens}
+            record_usage(span, usage)
+            if finish:
+                span.set_attribute("gen_ai.response.finish_reasons", [finish])
+        return answer, usage, finish
 
 
 def _detail(response: httpx.Response) -> str:

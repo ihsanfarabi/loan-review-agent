@@ -1,0 +1,21 @@
+# The app and a Jaeger UI for its traces. No API key is passed, so the app answers from recorded model answers.
+#   docker compose up --build
+#   app: http://localhost:8000   traces: http://localhost:16686
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"  # this machine only: the analyst page has no login
+    environment:
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4318
+    volumes:
+      - loan-data:/data
+    depends_on:
+      - jaeger
+  jaeger:
+    image: cr.jaegertracing.io/jaegertracing/jaeger:2.23.0
+    ports:
+      - "127.0.0.1:16686:16686"  # this machine only: the Jaeger UI has no login
+
+volumes:
+  loan-data:

@@ -4,9 +4,11 @@ loan.db holds what is known about an application; the checkpoint database only r
 Every node may run again from its start after a crash, so every write is idempotent.
 """
 
+import contextvars
 import json
 import sqlite3
 from collections.abc import Callable, Iterator
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import date, datetime
@@ -17,6 +19,7 @@ from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.state import CompiledStateGraph
 from langgraph.types import Command, interrupt
+from opentelemetry.trace import Status, StatusCode
 
 from loan_agent import db, memo, review, rules
 from loan_agent.documents import read_pdf
@@ -30,6 +33,7 @@ from loan_agent.model import (
     to_statement,
     verify_quotes,
 )
+from loan_agent.telemetry import record_usage, traced, tracer
 
 
 class LoanState(TypedDict):
@@ -55,6 +59,7 @@ FAULT_POINTS = ("extract:after_insert", "check:after_upsert", "auto_approve:afte
 PAYSLIP_FIELDS = ("employer", "period", "hire_date", "net_pay")
 STATEMENT_FIELDS = ("period_start", "period_end", "salary_credits[", "installment_debits[")
 INVALID = {"invalid": True}
+EXTRACT_WORKERS = 4  # documents read at once; an application has at most 6
 
 
 # --- Storage -----------------------------------------------------------------------------------
@@ -168,8 +173,47 @@ def _model_failed(deps: Deps, app_id: str, node: str, error: ModelUnavailable) -
         db.log_event(deps.conn, app_id, "error", {"node": node, "message": error.message})
 
 
+def _read_document(deps: Deps, doc: dict) -> tuple[dict, dict, dict]:
+    """Extract one document and check its quotes. Runs on a worker thread, so it must not use deps.conn.
+
+    Returns what to store, the usage, and the event to log. ModelUnavailable is raised to the caller.
+    """
+    event = {"node": "extract", "document_id": doc["id"], "kind": doc["kind"]}
+    try:
+        with _model_span(deps, f"extract {doc['kind']}", document_id=doc["id"], kind=doc["kind"]) as span:
+            try:
+                fields, usage = deps.model.extract(doc["kind"], doc["text"])
+            except InvalidOutput as error:
+                record_usage(span, error.usage)
+                raise
+            record_usage(span, usage)
+    except InvalidOutput as error:
+        return INVALID, error.usage or {}, {**event, "invalid": True}
+    checked, failed = verify_quotes(fields, doc["text"])
+    return {"fields": checked.model_dump(mode="json"), "failed": failed}, usage, {**event, "failed": failed}
+
+
 def _clear_error(conn: sqlite3.Connection, app_id: str) -> None:
     conn.execute("update applications set status = 'processing' where id = ? and status = 'error'", (app_id,))
+
+
+@contextmanager
+def _model_span(deps: Deps, name: str, *, document_id: str | None = None, kind: str | None = None):
+    """A span around one model task. An answer that stays invalid after the retry is marked, not an error."""
+    attributes = {"gen_ai.request.model": deps.model.name}
+    if document_id is not None:
+        attributes |= {"loan.document_id": document_id, "loan.document_kind": kind}
+    with tracer.start_as_current_span(
+        name, attributes=attributes, record_exception=False, set_status_on_exception=False
+    ) as span:
+        try:
+            yield span
+        except InvalidOutput:
+            span.set_attribute("loan.invalid_output", True)
+            raise
+        except BaseException as error:
+            span.set_status(Status(StatusCode.ERROR, type(error).__name__))
+            raise
 
 
 # --- Graph -------------------------------------------------------------------------------------
@@ -200,27 +244,35 @@ def build_graph(deps: Deps, checkpointer) -> CompiledStateGraph:
             " where d.application_id = ? and d.readable = 1 and e.document_id is null order by d.rowid",
             (app_id,),
         ).fetchall()
-        for row in rows:
-            try:
-                fields, usage = deps.model.extract(row["kind"], row["text"])
-                checked, failed = verify_quotes(fields, row["text"])
-                stored = {"fields": checked.model_dump(mode="json"), "failed": failed}
-                event = {"node": "extract", "document_id": row["id"], "kind": row["kind"], "failed": failed}
-            except InvalidOutput as error:
-                usage = error.usage or {}
-                stored = INVALID
-                event = {"node": "extract", "document_id": row["id"], "kind": row["kind"], "invalid": True}
-            except ModelUnavailable as error:
-                _model_failed(deps, app_id, "extract", error)
-                raise
+        # 1. Read every document at once. The worker threads only call the model; they never touch the database.
+        docs = [dict(row) for row in rows]
+        results: list[tuple[dict, dict, dict, dict]] = []
+        failure: BaseException | None = None
+        if docs:
+            with ThreadPoolExecutor(max_workers=min(EXTRACT_WORKERS, len(docs))) as pool:
+                # Each task gets its own copy of the context, so its spans stay under this node's span.
+                futures = [pool.submit(contextvars.copy_context().run, _read_document, deps, doc) for doc in docs]
+            for doc, future in zip(docs, futures):
+                try:
+                    results.append((doc, *future.result()))
+                except Exception as error:
+                    failure = failure or error
+        # 2. Keep every answer that came back, paid for already, in one transaction in document order.
+        if results:
             with _tx(conn):
-                conn.execute(
-                    "insert into extractions(document_id, fields_json, model, usage_json) values (?,?,?,?)"
-                    " on conflict(document_id) do nothing",
-                    (row["id"], json.dumps(stored), deps.model.name, json.dumps(usage)),
-                )
-                db.log_event(conn, app_id, "model_call", {**event, "model": deps.model.name, "usage": usage})
+                for doc, stored, usage, event in results:
+                    conn.execute(
+                        "insert into extractions(document_id, fields_json, model, usage_json) values (?,?,?,?)"
+                        " on conflict(document_id) do nothing",
+                        (doc["id"], json.dumps(stored), deps.model.name, json.dumps(usage)),
+                    )
+                    db.log_event(conn, app_id, "model_call", {**event, "model": deps.model.name, "usage": usage})
             deps.fault("extract:after_insert")
+        # 3. A document that could not be read stops the run here; Retry reads only the documents still missing.
+        if isinstance(failure, ModelUnavailable):
+            _model_failed(deps, app_id, "extract", failure)
+        if failure is not None:
+            raise failure
         db.log_event(conn, app_id, "node", {"node": "extract", "extracted": len(rows)})
         return {}
 
@@ -262,7 +314,13 @@ def build_graph(deps: Deps, checkpointer) -> CompiledStateGraph:
         result = rules.run_checks(app, payslips, statement, unreadable, failed)
         facts = memo.memo_facts(app, result, payslips, statement)
         try:
-            answer, usage = deps.model.write_memo(facts)
+            with _model_span(deps, "write_memo") as span:
+                try:
+                    answer, usage = deps.model.write_memo(facts)
+                except InvalidOutput as error:
+                    record_usage(span, error.usage)
+                    raise
+                record_usage(span, usage)
             kept, dropped = memo.filter_memo(answer, facts)
             event = {"node": "write_memo", "kept": len(kept), "dropped": len(dropped)}
         except InvalidOutput as error:
@@ -324,7 +382,7 @@ def build_graph(deps: Deps, checkpointer) -> CompiledStateGraph:
     g = StateGraph(LoanState)
     nodes = (ingest, extract, check, await_documents, write_memo, await_analyst, auto_approve, after_decision, disburse)
     for node in nodes:
-        g.add_node(node.__name__, node)
+        g.add_node(node.__name__, traced(node))
     g.add_edge(START, "ingest")
     g.add_edge("ingest", "extract")
     g.add_edge("extract", "check")

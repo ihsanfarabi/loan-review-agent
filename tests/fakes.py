@@ -1,5 +1,7 @@
 """Stand-ins for the model: a scripted Chat Completions client and a model that answers from the truth."""
 
+import threading
+
 from loan_agent import synth
 from loan_agent.model import (
     LineFields,
@@ -55,6 +57,11 @@ class FakeModel:
     def __init__(self, by_text: dict[str, PayslipFields | StatementFields]):
         self.by_text = by_text
         self.calls = 0
+        self.lock = threading.Lock()  # the graph extracts documents on several threads at once
+
+    def count(self) -> None:
+        with self.lock:
+            self.calls += 1
 
     @classmethod
     def from_truth(cls, truth: synth.Truth, docs: dict[str, str], wrong: dict | None = None) -> "FakeModel":
@@ -112,11 +119,11 @@ class FakeModel:
         return fields
 
     def extract(self, kind, text):
-        self.calls += 1
+        self.count()
         return self.by_text[text], dict(USAGE)
 
     def write_memo(self, facts):
-        self.calls += 1
+        self.count()
         sentences = [f"The requested amount is Rp{facts['amount']:,}.".replace(",", ".")]
         if facts.get("dsr_percent"):
             sentences.append(f"The debt service ratio is {facts['dsr_percent']}.")
