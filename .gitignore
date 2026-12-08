@@ -8,3 +8,7 @@ __pycache__/
 .pytest_cache/
 .superpowers/
 spikes/
+.claude/
+docs/superpowers/
+.DS_Store
+*.swp
