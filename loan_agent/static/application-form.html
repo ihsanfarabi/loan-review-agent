@@ -1,0 +1,16 @@
+<h2>Apply</h2>
+<form id="form">
+  <label for="name">Full name</label><input id="name" name="name" required maxlength="100">
+  <label for="employer">Employer</label><input id="employer" name="employer" required maxlength="100">
+  <label for="amount">Amount (Rp 5,000,000 to 50,000,000)</label>
+  <input id="amount" name="amount" type="number" min="5000000" max="50000000" required>
+  <label for="tenor">Tenor in months (6 to 36)</label>
+  <input id="tenor" name="tenor" type="number" min="6" max="36" required>
+  <label for="declared_installments">Existing monthly installments (Rp)</label>
+  <input id="declared_installments" name="declared_installments" type="number" min="0" value="0" required>
+  <label for="payslips">Payslips, PDF (the last 3 months)</label>
+  <input id="payslips" name="payslips" type="file" accept=".pdf" multiple>
+  <label for="statement">Bank statement, PDF</label>
+  <input id="statement" name="statement" type="file" accept=".pdf">
+  <p><button type="submit">Submit application</button></p>
+</form>

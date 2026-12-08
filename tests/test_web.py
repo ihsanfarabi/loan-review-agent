@@ -1,4 +1,5 @@
 from concurrent.futures import Executor, Future
+from contextlib import closing
 from pathlib import Path
 
 from fastapi.testclient import TestClient
@@ -247,9 +248,48 @@ def test_startup_recovers_unstarted_application(tmp_path, dataset):
         assert status(client, app_id)["status"] == "disbursed"
 
 
+def test_public_demo_only_accepts_synthetic_cases(tmp_path, monkeypatch):
+    monkeypatch.setenv("LOAN_PUBLIC_DEMO", "1")
+    monkeypatch.setenv("LOAN_DATA_DIR", str(tmp_path))
+    monkeypatch.setenv("OPENROUTER_API_KEY", "unused-test-key")
+    truth = CASES["clean_small-1"]
+    with closing(db.connect(tmp_path / "loan.db")) as local_db:
+        application, *_ = synth.truth_inputs(truth)
+        local_id = db.create_application(local_db, application, truth.name, NOW)
+
+    with TestClient(create_app(executor=SyncExecutor(), now=lambda: NOW)) as client:
+        page = client.get("/")
+        assert page.headers["X-Model-Mode"] == "recorded"
+        assert "Hidden installment" in page.text and '<form' not in page.text and 'type="file"' not in page.text
+        assert client.get(f"/api/applications/{local_id}").status_code == 404
+        paths = client.get("/openapi.json").json()["paths"]
+        assert "/api/applications" not in paths and "/api/applications/{app_id}/documents" not in paths
+
+        pdf = {"statement": ("synthetic.pdf", b"%PDF example", "application/pdf")}
+        assert client.post("/api/applications", data=form(truth), files=pdf).status_code == 404
+        assert client.post("/api/demo/unknown-case").status_code == 404
+        storage = tmp_path / "public-demo"
+        assert not list((storage / "uploads").iterdir())
+        with closing(db.connect(storage / "loan.db")) as public_db:
+            assert public_db.execute("select count(*) from applications").fetchone()[0] == 0
+
+        waiting_id = client.post("/api/demo/two_payslips-1").json()["id"]
+        assert status(client, waiting_id)["status"] == "awaiting_documents"
+        assert client.post(f"/api/applications/{waiting_id}/documents", files=pdf).status_code == 404
+        assert status(client, waiting_id)["status"] == "awaiting_documents"
+
+        review_id = client.post("/api/demo/hidden_installment-1").json()["id"]
+        assert status(client, review_id)["status"] == "in_review"
+        assert [row["id"] for row in client.get("/api/queue").json()] == [review_id]
+        clean_id = client.post("/api/demo/clean_small-1").json()["id"]
+        assert status(client, clean_id)["status"] == "disbursed"
+
+
 def test_pages_are_served(tmp_path):
     app, client, _ = make(tmp_path, RecordedModel(tmp_path / "missing.json"))
-    assert "text/html" in client.get("/").headers["content-type"]
+    page = client.get("/")
+    assert "text/html" in page.headers["content-type"]
+    assert '<form id="form"' in page.text and '<form id="more"' in page.text
     assert "text/html" in client.get("/review").headers["content-type"]
     assert client.get("/api/applications/APP-NOPE").status_code == 404
     assert client.get("/api/queue").headers["X-Model-Mode"] == "recorded"
