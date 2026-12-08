@@ -6,7 +6,7 @@ This is a workflow, not a free agent. The model is used at two points only: read
 
 ![A clean small application is approved and paid out automatically. A second application, with an installment hidden in the bank statement, goes to the analyst queue with the installment line quoted. The server is restarted, the analyst approves, and the loan is disbursed.](docs/demo.gif)
 
-The demo runs on recorded model answers, so it needs no API key.
+[Try the live demo](https://loan-review-agent.whitecoast-2986f0bb.southeastasia.azurecontainerapps.io/). Choose a built-in applicant to run the workflow with recorded model answers. See the [demo limits](#demo-limits).
 
 ## How it works
 
@@ -165,7 +165,11 @@ az containerapp up --name loan-review-agent --resource-group loan-review-demo --
 az containerapp update --name loan-review-agent --resource-group loan-review-demo --cpu 0.25 --memory 0.5Gi --min-replicas 0 --max-replicas 1
 ```
 
-`--source .` builds the image in Azure Container Registry. Only the files that `.dockerignore` lets through are sent. Limits of such a demo:
+`--source .` builds the image in Azure Container Registry. Only the files that `.dockerignore` lets through are sent.
+
+<a id="demo-limits"></a>
+
+Limits of such a demo:
 
 - The SQLite database lives on the container's disk. It is wiped whenever the app scales to zero or is redeployed.
 - The analyst page has no login, so anyone with the link can approve or decline demo applications.
