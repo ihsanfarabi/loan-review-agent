@@ -6,7 +6,7 @@ This is a workflow, not a free agent. The model is used at two points only: read
 
 ![A clean small application is approved and paid out automatically. A second application, with an installment hidden in the bank statement, goes to the analyst queue with the installment line quoted. The server is restarted, the analyst approves, and the loan is disbursed.](docs/demo.gif)
 
-[Try the live demo](https://loan-review-agent.whitecoast-2986f0bb.southeastasia.azurecontainerapps.io/). Choose a built-in applicant to run the workflow with recorded model answers. See the [demo limits](#demo-limits).
+[Try the live demo](https://loan-review-agent.whitecoast-2986f0bb.southeastasia.azurecontainerapps.io/). Choose **Hidden installment** to send a synthetic case to an analyst, or **Clean, up to Rp10 million** to see an automatic payout. See the [demo limits](#demo-limits).
 
 ## How it works
 
@@ -158,10 +158,10 @@ docker compose up --build
 
 One trace covers one request: the API call, the job it starts, each graph node, and each model task with its token counts and cost. Spans carry ids, document kinds, token counts, costs and timings, never document text or names. Outside Docker, set `OTEL_EXPORTER_OTLP_ENDPOINT` to send spans to any OpenTelemetry collector. Without it, no spans are sent.
 
-**Deploy the demo to Azure.** The same image runs on Azure Container Apps, with 0.25 CPU and 0.5 GiB, and it scales to zero when no one uses it. Without an API key it answers only from the recorded answers. It was tried with:
+**Deploy the demo to Azure.** The same image runs on Azure Container Apps, with 0.25 CPU and 0.5 GiB, and it scales to zero when no one uses it. Set `LOAN_PUBLIC_DEMO=1` to serve only built-in synthetic applicants with recorded answers. This mode uses its own data directory and omits both document upload endpoints.
 
 ```bash
-az containerapp up --name loan-review-agent --resource-group loan-review-demo --location southeastasia --environment loan-review-env --source . --ingress external --target-port 8000
+az containerapp up --name loan-review-agent --resource-group loan-review-demo --location southeastasia --environment loan-review-env --source . --ingress external --target-port 8000 --env-vars LOAN_PUBLIC_DEMO=1
 az containerapp update --name loan-review-agent --resource-group loan-review-demo --cpu 0.25 --memory 0.5Gi --min-replicas 0 --max-replicas 1
 ```
 
@@ -173,7 +173,7 @@ Limits of such a demo:
 
 - The SQLite database lives on the container's disk. It is wiped whenever the app scales to zero or is redeployed.
 - The analyst page has no login, so anyone with the link can approve or decline demo applications.
-- Only the demo applicants work. An uploaded PDF fails, because its answers are not in the recording.
+- Only built-in synthetic cases can be submitted. A case with missing documents shows what the applicant would need to supply.
 - Traces are not exported on Azure.
 
 **Run the tests.** They use a scripted model and need no key.

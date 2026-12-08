@@ -17,13 +17,13 @@ from datetime import datetime
 from pathlib import Path
 from typing import Annotated
 
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
-from fastapi.responses import FileResponse
+from fastapi import APIRouter, FastAPI, File, Form, HTTPException, UploadFile
+from fastapi.responses import FileResponse, HTMLResponse
 from opentelemetry import context as otel_context
 from pydantic import BaseModel, Field
 
 from loan_agent import db, graph, review, rules, synth, telemetry
-from loan_agent.model import Model, ModelUnavailable, RecordedModel, default_model
+from loan_agent.model import RECORDINGS, Model, ModelUnavailable, RecordedModel, default_model
 
 log = logging.getLogger(__name__)
 
@@ -71,6 +71,12 @@ def create_app(
 ) -> FastAPI:
     telemetry.setup()  # exports spans only when OTEL_EXPORTER_OTLP_ENDPOINT is set
     data_dir = Path(os.environ.get("LOAN_DATA_DIR", "data"))
+    demo_setting = os.environ.get("LOAN_PUBLIC_DEMO", "0")
+    if demo_setting not in {"0", "1"}:
+        raise ValueError("LOAN_PUBLIC_DEMO must be 0 or 1.")
+    public_demo = demo_setting == "1"
+    if public_demo:
+        data_dir = data_dir / "public-demo"
     db_path = Path(db_path or data_dir / "loan.db")
     ckpt_path = Path(ckpt_path or data_dir / "checkpoints.db")
     upload_dir = Path(upload_dir or data_dir / "uploads")
@@ -159,7 +165,7 @@ def create_app(
             executor.shutdown(wait=False, cancel_futures=True)
 
     app = FastAPI(title="KTA loan review", lifespan=lifespan)
-    app.state.model = model or default_model()
+    app.state.model = RecordedModel(RECORDINGS) if public_demo else (model or default_model())
     app.state.lock_for = lock_for
     app.state.demos = {}  # case_id -> application id of the latest demo started for it
     demos_guard = threading.Lock()
@@ -187,9 +193,20 @@ def create_app(
 
     # --- Pages -----------------------------------------------------------------------------
 
-    @app.get("/")
+    page = (STATIC / "apply.html").read_text()
+    for slot, filename in (("application form", "application-form.html"), ("replacement form", "replacement-form.html")):
+        fragment = "" if public_demo else (STATIC / filename).read_text()
+        page = page.replace(f"<!-- {slot} -->", fragment)
+    banner = ""
+    if public_demo:
+        banner = "Public demo with synthetic applicants and recorded model responses."
+    elif isinstance(app.state.model, RecordedModel):
+        banner = "Recorded model responses"
+    page = page.replace("<!-- model mode -->", f'<div class="banner">{banner}</div>' if banner else "")
+
+    @app.get("/", response_class=HTMLResponse)
     def apply_page():
-        return FileResponse(STATIC / "apply.html", headers={"Cache-Control": "no-cache"})
+        return HTMLResponse(page, headers={"Cache-Control": "no-cache"})
 
     @app.get("/review")
     def review_page():
@@ -197,7 +214,9 @@ def create_app(
 
     # --- Applicant API -----------------------------------------------------------------------
 
-    @app.post("/api/applications", status_code=202)
+    uploads_router = APIRouter()
+
+    @uploads_router.post("/api/applications", status_code=202)
     def create(
         name: Annotated[str, Form(min_length=1, max_length=100)],
         employer: Annotated[str, Form(min_length=1, max_length=100)],
@@ -252,7 +271,7 @@ def create_app(
         submit(app_id, "start", lambda g, c: graph.start(g, app_id))
         return {"id": app_id}
 
-    @app.post("/api/applications/{app_id}/documents", status_code=202)
+    @uploads_router.post("/api/applications/{app_id}/documents", status_code=202)
     def add_documents(
         app_id: str,
         payslips: Annotated[list[UploadFile], File()] = [],
@@ -289,6 +308,9 @@ def create_app(
             raise
         submit(app_id, "resume_documents", lambda g, c: graph.resume_documents(g, c, app_id))
         return {"id": app_id}
+
+    if not public_demo:
+        app.include_router(uploads_router)
 
     @app.post("/api/applications/{app_id}/retry", status_code=202)
     def retry(app_id: str):

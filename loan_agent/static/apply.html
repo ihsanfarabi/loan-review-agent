@@ -21,27 +21,13 @@
 </head>
 <body>
 <h1>KTA loan application</h1>
-<div id="mode" class="banner hidden">Recorded model responses</div>
+<!-- model mode -->
 <p><a href="/review">Analyst view</a></p>
 
-<h2>Apply</h2>
-<form id="form">
-  <label for="name">Full name</label><input id="name" name="name" required maxlength="100">
-  <label for="employer">Employer</label><input id="employer" name="employer" required maxlength="100">
-  <label for="amount">Amount (Rp 5,000,000 to 50,000,000)</label>
-  <input id="amount" name="amount" type="number" min="5000000" max="50000000" required>
-  <label for="tenor">Tenor in months (6 to 36)</label>
-  <input id="tenor" name="tenor" type="number" min="6" max="36" required>
-  <label for="declared_installments">Existing monthly installments (Rp)</label>
-  <input id="declared_installments" name="declared_installments" type="number" min="0" value="0" required>
-  <label for="payslips">Payslips, PDF (the last 3 months)</label>
-  <input id="payslips" name="payslips" type="file" accept=".pdf" multiple>
-  <label for="statement">Bank statement, PDF</label>
-  <input id="statement" name="statement" type="file" accept=".pdf">
-  <p><button type="submit">Submit application</button></p>
-</form>
+<!-- application form -->
 
-<h2>Demo applicants</h2>
+<h2>Synthetic demo applicants</h2>
+<p>Choose a case. Try <strong>Hidden installment</strong> to see why an application goes to an analyst.</p>
 <div id="demos"></div>
 
 <div id="panel" class="hidden">
@@ -49,15 +35,7 @@
   <p>Application <strong id="app-id"></strong>: <strong id="status"></strong></p>
   <div id="error" class="error hidden"></div>
   <div id="missing" class="hidden"></div>
-  <div id="resubmit" class="hidden">
-    <form id="more">
-      <label for="more-payslips">Missing or replacement payslips</label>
-      <input id="more-payslips" name="payslips" type="file" accept=".pdf" multiple>
-      <label for="more-statement">Missing or replacement statement</label>
-      <input id="more-statement" name="statement" type="file" accept=".pdf">
-      <p><button type="submit">Upload documents</button></p>
-    </form>
-  </div>
+<!-- replacement form -->
   <button id="retry" class="hidden" type="button">Retry</button>
   <div id="message"></div>
   <table id="checks" class="hidden"><thead><tr><th>Check</th><th>Result</th><th>Value</th></tr></thead><tbody></tbody></table>
@@ -65,10 +43,11 @@
 
 <script>
 const DEMOS = [
+  ["hidden_installment", "Hidden installment"],
   ["clean_small", "Clean, up to Rp10 million"], ["clean_large", "Clean, above Rp10 million"],
   ["income_mismatch", "Payslip differs from salary credits"], ["employer_mismatch", "Employer mismatch"],
   ["two_payslips", "Only 2 payslips"], ["month_gap", "Month gap"], ["short_tenure", "Short employment"],
-  ["hidden_installment", "Hidden installment"], ["dsr_declared", "High declared installments"],
+  ["dsr_declared", "High declared installments"],
   ["income_multiple", "Loan above 10x income"], ["image_only", "Image-only PDF"],
   ["dsr_boundary", "DSR boundary"], ["injection", "Injection text in statement"],
 ];
@@ -109,13 +88,13 @@ function render(d) {
   $("error").textContent = d.error || "";
   show($("retry"), d.status === "error");
   const waiting = d.status === "awaiting_documents";
-  show($("resubmit"), waiting);
+  if ($("resubmit")) show($("resubmit"), waiting);
   show($("missing"), waiting);
   const missing = $("missing");
   missing.replaceChildren();
   if (waiting) {
     const p = document.createElement("p");
-    p.textContent = "We need more documents:";
+    p.textContent = $("resubmit") ? "We need more documents:" : "This case pauses here. The missing documents are listed below.";
     const ul = document.createElement("ul");
     for (const m of d.missing) { const li = document.createElement("li"); li.textContent = m; ul.append(li); }
     missing.append(p, ul);
@@ -144,7 +123,7 @@ function render(d) {
   if (["disbursed", "declined"].includes(d.status)) clearInterval(timer);
 }
 
-$("form").addEventListener("submit", async (e) => {
+$("form")?.addEventListener("submit", async (e) => {
   e.preventDefault();
   const data = new FormData();
   for (const k of ["name", "employer", "amount", "tenor", "declared_installments"]) data.append(k, $(k).value);
@@ -153,7 +132,7 @@ $("form").addEventListener("submit", async (e) => {
   try { track((await send("/api/applications", data)).id); } catch (err) { alert(err.message); }
 });
 
-$("more").addEventListener("submit", async (e) => {
+$("more")?.addEventListener("submit", async (e) => {
   e.preventDefault();
   const data = new FormData();
   for (const f of $("more-payslips").files) data.append("payslips", f);
@@ -177,7 +156,6 @@ for (const [group, label] of DEMOS) {
   });
   $("demos").append(b);
 }
-fetch("/api/queue").then((r) => show($("mode"), r.headers.get("X-Model-Mode") === "recorded"));
 </script>
 </body>
 </html>
