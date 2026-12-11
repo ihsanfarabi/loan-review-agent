@@ -2,6 +2,7 @@ from concurrent.futures import Executor, Future
 from contextlib import closing
 from pathlib import Path
 
+import pytest
 from fastapi.testclient import TestClient
 
 from loan_agent import db, synth
@@ -260,6 +261,7 @@ def test_public_demo_only_accepts_synthetic_cases(tmp_path, monkeypatch):
     with TestClient(create_app(executor=SyncExecutor(), now=lambda: NOW)) as client:
         page = client.get("/")
         assert page.headers["X-Model-Mode"] == "recorded"
+        assert "Public demo with synthetic applicants and recorded model responses." in page.text
         assert "Hidden installment" in page.text and '<form' not in page.text and 'type="file"' not in page.text
         assert client.get(f"/api/applications/{local_id}").status_code == 404
         paths = client.get("/openapi.json").json()["paths"]
@@ -285,16 +287,30 @@ def test_public_demo_only_accepts_synthetic_cases(tmp_path, monkeypatch):
         assert status(client, clean_id)["status"] == "disbursed"
 
 
+def test_invalid_public_demo_setting_raises(tmp_path, monkeypatch):
+    monkeypatch.setenv("LOAN_DATA_DIR", str(tmp_path))
+    for bad in ("", "true", "2"):
+        monkeypatch.setenv("LOAN_PUBLIC_DEMO", bad)
+        with pytest.raises(ValueError, match="LOAN_PUBLIC_DEMO must be 0 or 1"):
+            create_app(executor=SyncExecutor(), now=lambda: NOW)
+
+
 def test_pages_are_served(tmp_path):
     app, client, _ = make(tmp_path, RecordedModel(tmp_path / "missing.json"))
     page = client.get("/")
     assert "text/html" in page.headers["content-type"]
+    assert '<div class="banner">Recorded model responses</div>' in page.text
     assert '<form id="form"' in page.text and '<form id="more"' in page.text
     assert "text/html" in client.get("/review").headers["content-type"]
     assert client.get("/api/applications/APP-NOPE").status_code == 404
     assert client.get("/api/queue").headers["X-Model-Mode"] == "recorded"
     assert "innerHTML" not in (Path(__file__).parents[1] / "loan_agent/static/apply.html").read_text()
     assert "innerHTML" not in (Path(__file__).parents[1] / "loan_agent/static/review.html").read_text()
+
+    _, live_client, _ = make(tmp_path / "live", FakeModel({}))
+    live_page = live_client.get("/")
+    assert live_page.headers["X-Model-Mode"] == "live"
+    assert '<div class="banner">' not in live_page.text
 
 
 def test_repeated_demo_409_while_processing(tmp_path, dataset):

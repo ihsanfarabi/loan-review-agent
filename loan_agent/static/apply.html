@@ -120,7 +120,7 @@ function render(d) {
     body.append(tr);
   }
   show($("checks"), d.checks.length > 0);
-  if (["disbursed", "declined"].includes(d.status)) clearInterval(timer);
+  if (["disbursed", "declined"].includes(d.status) || (waiting && !$("resubmit"))) clearInterval(timer);
 }
 
 $("form")?.addEventListener("submit", async (e) => {
